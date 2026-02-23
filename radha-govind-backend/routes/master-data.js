@@ -170,7 +170,7 @@ module.exports.downloadCsv = (pool) => {
     };
 
     const mapped = tableMap[String(table).toLowerCase()] || table;
-    // console.log("mapped table:", mapped);
+
     table = mapped;
 
     // Whitelist allowed tables to avoid SQL injection and accidental exposure

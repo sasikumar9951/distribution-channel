@@ -65,12 +65,7 @@ const analyticsRouterFactory = (pool) => {
         );
       }
 
-      // console.log(
-      //   "Quotation analytics query - date filter:",
-      //   dateFilter,
-      //   "params:",
-      //   params
-      // );
+
 
       // Get overall summary FIRST to check if there's any data
       const summaryQuery = `
@@ -90,7 +85,7 @@ const analyticsRouterFactory = (pool) => {
       `;
 
       const summaryResult = await pool.query(summaryQuery, params);
-      // console.log("Quotation summary result:", summaryResult.rows[0]);
+
 
       // Get quotation metrics by time period
       const query = `
@@ -116,11 +111,7 @@ const analyticsRouterFactory = (pool) => {
       `;
 
       const result = await pool.query(query, params);
-      // console.log(
-      //   "Quotation timeseries result rows:",
-      //   result.rowCount,
-      //   result.rows
-      // );
+
 
       res.json({
         timeseries: result.rows,

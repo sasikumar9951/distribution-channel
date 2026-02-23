@@ -114,18 +114,18 @@ const pollImap = async (pool) => {
           fallback.imap.tlsOptions = Object.assign(
             {},
             fallback.imap.tlsOptions,
-            {
-              rejectUnauthorized: false,
+            try {
+              const fallback = JSON.parse(JSON.stringify(imapConfig));
+              fallback.imap = fallback.imap || {};
+              fallback.imap.tlsOptions = { ...fallback.imap.tlsOptions, rejectUnauthorized: false };
+              connection = await Imap.connect(fallback);
+            } catch (error_) {
+              console.warn(
+                "⚠️  IMAP Error after retrying with relaxed TLS:",
+                error_?.message || error_
+              );
+              return;
             }
-          );
-          connection = await Imap.connect(fallback);
-        } catch (err2) {
-          console.warn(
-            "⚠️  IMAP Error after retrying with relaxed TLS:",
-            err2.message || err2
-          );
-          return;
-        }
       } else {
         console.warn(
           "⚠️  IMAP Error: self-signed certificate. To bypass set IMAP_ALLOW_SELF_SIGNED=true in .env (not recommended for production)."
