@@ -12,17 +12,17 @@ module.exports = (pool) => {
 
       // 1. Total Customers
       const partyQuery = await client.query("SELECT COUNT(*) FROM party_list");
-      const totalCustomers = parseInt(partyQuery.rows[0].count || 0);
+      const totalCustomers = Number.parseInt(partyQuery.rows[0].count || 0);
 
       // 2. Total Orders (Freight)
       const freightQuery = await client.query(
         "SELECT COUNT(*) FROM freight_list"
       );
-      const totalOrders = parseInt(freightQuery.rows[0].count || 0);
+      const totalOrders = Number.parseInt(freightQuery.rows[0].count || 0);
 
       // 3. Total Manufacturers (Plants)
       const plantQuery = await client.query("SELECT COUNT(*) FROM plant_list");
-      const totalManufacturers = parseInt(plantQuery.rows[0].count || 0);
+      const totalManufacturers = Number.parseInt(plantQuery.rows[0].count || 0);
 
       // 4. Saved Routes (Quotations/Plans)
       // Note: Table illana 0 nu varum (Safety check)
@@ -31,7 +31,7 @@ module.exports = (pool) => {
         const routeQuery = await client.query(
           "SELECT COUNT(*) FROM saved_routes"
         );
-        totalSavedRoutes = parseInt(routeQuery.rows[0].count || 0);
+        totalSavedRoutes = Number.parseInt(routeQuery.rows[0].count || 0);
       } catch (e) {
         console.warn("Saved Routes table might be missing");
       }
@@ -42,7 +42,7 @@ module.exports = (pool) => {
         const pendingQuery = await client.query(
           "SELECT COUNT(*) FROM quotations WHERE status != 'Draft'"
         );
-        pendingQuotations = parseInt(pendingQuery.rows[0].count || 0);
+        pendingQuotations = Number.parseInt(pendingQuery.rows[0].count || 0);
       } catch (e) {
         console.warn(
           "Quotations table might be missing or pending query failed"
@@ -56,7 +56,7 @@ module.exports = (pool) => {
           SELECT SUM(CAST(NULLIF(regexp_replace(pmt::text, '[^0-9.]', '', 'g'), '') AS NUMERIC)) 
           FROM freight_list
         `);
-        totalRevenue = parseInt(revenueQuery.rows[0].sum || 0);
+        totalRevenue = Number.parseInt(revenueQuery.rows[0].sum || 0);
       } catch (e) {
         console.error("Revenue Calculation Error:", e.message);
       }

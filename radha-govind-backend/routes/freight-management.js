@@ -104,13 +104,13 @@ module.exports = (pool) => {
       }
 
       const countResult = await pool.query(countQuery, countParams);
-      const totalCount = parseInt(countResult.rows[0].count || 0);
+      const totalCount = Number.parseInt(countResult.rows[0].count || 0);
 
       res.json({
         data: result.rows,
         pagination: {
-          page: parseInt(page),
-          limit: parseInt(limit),
+          page: Number.parseInt(page),
+          limit: Number.parseInt(limit),
           total: totalCount,
           pages: Math.ceil(totalCount / limit),
         },

@@ -35,7 +35,7 @@ module.exports = (pool) => {
   router.get("/", lenientLimiter, async (req, res) => {
     try {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 35 - paginated database query
-      const page = parseInt(req.query.page) || 1;
+      const page = Number.parseInt(req.query.page) || 1;
       const limit = 100;
       const offset = (page - 1) * limit;
       const client = await pool.connect();
@@ -49,7 +49,7 @@ module.exports = (pool) => {
       const countResult = await client.query(
         "SELECT COUNT(*) FROM freight_list"
       );
-      const totalRecords = parseInt(countResult.rows[0].count);
+      const totalRecords = Number.parseInt(countResult.rows[0].count);
 
       client.release();
 
@@ -209,14 +209,11 @@ module.exports = (pool) => {
   // 3. CALCULATE FREIGHT COST (Python Integration)
   router.post("/calculate", moderateLimiter, async (req, res) => {
     const {
-      route_id,
       distance_km,
       fuel_price,
       vehicle_type,
       driver_wage,
       trip_expenses,
-      load_weight_tonnes,
-      return_load_probability,
     } = req.body;
 
     // Validate required inputs
@@ -336,8 +333,6 @@ module.exports = (pool) => {
       fuel_price,
       driver_wage,
       trip_expenses,
-      load_weight_tonnes,
-      return_load_probability,
     } = req.body;
 
     if (!distance_km || !vehicle_type) {

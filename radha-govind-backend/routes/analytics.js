@@ -487,7 +487,7 @@ module.exports = (pool) => {
     try {
       const { days = 30 } = req.query;
       const startDate = new Date();
-      startDate.setDate(startDate.getDate() - parseInt(days));
+      startDate.setDate(startDate.getDate() - Number.parseInt(days));
 
       const summaryQuery = `
         SELECT 
@@ -502,7 +502,7 @@ module.exports = (pool) => {
       const result = await pool.query(summaryQuery, [startDate]);
 
       res.json({
-        period_days: parseInt(days),
+        period_days: Number.parseInt(days),
         period_start: startDate,
         period_end: new Date(),
         summary: result.rows[0],

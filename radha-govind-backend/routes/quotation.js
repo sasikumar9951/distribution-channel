@@ -670,7 +670,7 @@ module.exports = (pool) => {
                   pricingSectionY + 10
                 );
               const fmtPrice = opts.price
-                ? parseInt(opts.price).toLocaleString("en-IN")
+                ? Number.parseInt(opts.price).toLocaleString("en-IN")
                 : "0";
               doc
                 .fontSize(24)
@@ -1195,7 +1195,7 @@ module.exports = (pool) => {
       }
 
       // Verify quotation_id matches
-      if (tokenValid.quotationId !== parseInt(quotationId)) {
+      if (tokenValid.quotationId !== Number.parseInt(quotationId)) {
         return res.status(403).json({
           error: "Token does not match this quotation",
         });
@@ -1331,7 +1331,7 @@ module.exports = (pool) => {
         [quotationId]
       );
 
-      const totalRecipients = parseInt(rcRes.rows[0].total);
+      const totalRecipients = Number.parseInt(rcRes.rows[0].total);
       const approvedCount = fbRes.rows.filter(
         (fb) => fb.feedback_type === "Approve"
       ).length;
@@ -1680,8 +1680,8 @@ module.exports = (pool) => {
       res.json({
         status: "ok",
         database: "connected",
-        quotations_total: parseInt(quotationCount.rows[0].count),
-        pending_reminders: parseInt(pendingReminders.rows[0].count),
+        quotations_total: Number.parseInt(quotationCount.rows[0].count),
+        pending_reminders: Number.parseInt(pendingReminders.rows[0].count),
         timestamp: new Date().toISOString(),
       });
     } catch (err) {
@@ -1712,7 +1712,7 @@ module.exports = (pool) => {
          FROM quotations q
          ORDER BY updated_at DESC
          LIMIT $1`,
-        [parseInt(limit)]
+        [Number.parseInt(limit)]
       );
 
       // Get failure summary

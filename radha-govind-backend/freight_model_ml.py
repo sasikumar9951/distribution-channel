@@ -47,7 +47,7 @@ def load_data(engine):
 
     # Heuristic feature candidates
     cand_numeric = [c for c in cols if any(x in c.lower() for x in ("dist", "distance", "km", "fuel", "driver", "trip", "expense", "weight", "tonne", "amount", "price", "qty", "quantity"))]
-    cand_cat = [c for c in cols if any(x in c.lower() for x in ("vehicle", "type", "vehicle_type", "vtype", "transport", "party", "items"))]
+    # Removed unused variable cand_cat
 
     # Try to find a target column (actual cost)
     target_candidates = [c for c in cols if any(x in c.lower() for x in ("pmt", "payment", "actual", "total", "cost", "charge", "amount", "price"))]
@@ -64,7 +64,7 @@ def load_data(engine):
                 target = t
                 print(f"✓ Using target column: {target}")
                 break
-        except Exception as e:
+        except Exception:
             continue
 
     if target is None:
@@ -122,7 +122,7 @@ def train_and_save():
 
     print(f"🧮 Training on {len(X)} rows and {X.shape[1]} features...")
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-    model = RandomForestRegressor(n_estimators=100, random_state=42)
+    model = RandomForestRegressor(n_estimators=100, random_state=42, min_samples_leaf=1, max_features='auto')
     model.fit(X_train, y_train)
 
     preds = model.predict(X_test)

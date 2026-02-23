@@ -13,7 +13,7 @@ async function pollImap(pool) {
     IMAP_PASS,
     IMAP_TLS,
     IMAP_ALLOW_SELF_SIGNED,
-    GMAIL_USER,
+    // GMAIL_USER removed (unused)
     GMAIL_CLIENT_ID,
     GMAIL_CLIENT_SECRET,
     GMAIL_REFRESH_TOKEN,

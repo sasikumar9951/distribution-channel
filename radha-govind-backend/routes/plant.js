@@ -108,8 +108,8 @@ module.exports = (pool) => {
 
       if (nearbyPlants.length > 0) {
         const sliced = nearbyPlants.slice(
-          parseInt(offset),
-          parseInt(offset) + parseInt(limit)
+          Number.parseInt(offset),
+          Number.parseInt(offset) + Number.parseInt(limit)
         );
         suggestions.push({
           source: "INTERNAL_DB",

@@ -12,7 +12,7 @@ module.exports = (pool) => {
   router.get("/", lenientLimiter, async (req, res) => {
     try {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 12
-      const page = parseInt(req.query.page) || 1;
+      const page = Number.parseInt(req.query.page) || 1;
       const limit = 100;
       const offset = (page - 1) * limit;
       const client = await pool.connect();
@@ -28,7 +28,7 @@ module.exports = (pool) => {
       const dataResult = await client.query(dataQuery, [limit, offset]);
       const countQuery = "SELECT COUNT(*) FROM party_list";
       const countResult = await client.query(countQuery);
-      const totalCount = parseInt(countResult.rows[0].count);
+      const totalCount = Number.parseInt(countResult.rows[0].count);
       client.release();
       res.json({ data: dataResult.rows, totalCount: totalCount });
     } catch (err) {
@@ -44,10 +44,8 @@ module.exports = (pool) => {
   router.get("/suggest-manufacturer", lenientLimiter, async (req, res) => {
     // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 43
     const destination = req.query.destination;
-    const lat = req.query.lat; // optional lat
-    const lng = req.query.lng; // optional lng
-    const limit = parseInt(req.query.limit) || 10;
-    const offset = parseInt(req.query.offset) || 0;
+    const limit = Number.parseInt(req.query.limit) || 10;
+    const offset = Number.parseInt(req.query.offset) || 0;
     const state = req.query.state || null;
 
     if (!destination)
@@ -106,7 +104,7 @@ module.exports = (pool) => {
         countQ,
         dbParams.slice(0, dbParams.length - 2)
       );
-      const total = parseInt(countRes.rows[0] ? countRes.rows[0].count : 0);
+      const total = Number.parseInt(countRes.rows[0] ? countRes.rows[0].count : 0);
 
       if (dbRes.rows.length > 0) {
         client.release();
@@ -143,7 +141,7 @@ module.exports = (pool) => {
           mdCountQ,
           mdParams.slice(0, mdParams.length - 2)
         );
-        const mdTotal = parseInt(
+        const mdTotal = Number.parseInt(
           mdCountRes.rows[0] ? mdCountRes.rows[0].count : 0
         );
         if (mdRes.rows.length > 0) {

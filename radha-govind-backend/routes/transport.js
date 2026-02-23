@@ -9,7 +9,7 @@ module.exports = (pool) => {
   // 1. GET ALL TRANSPORTERS
   router.get("/", lenientLimiter, async (req, res) => {
     try {
-      const page = parseInt(req.query.page) || 1;
+      const page = Number.parseInt(req.query.page) || 1;
       const limit = 100;
       const offset = (page - 1) * limit;
 
@@ -35,7 +35,7 @@ module.exports = (pool) => {
 
       res.json({
         data: dataResult.rows,
-        totalCount: parseInt(countResult.rows[0].count),
+        totalCount: Number.parseInt(countResult.rows[0].count),
       });
     } catch (err) {
       console.error("Error in GET /api/transport:", err);

@@ -72,8 +72,8 @@ module.exports = (pool) => {
   router.get("/", lenientLimiter, async (req, res) => {
     try {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 72
-      const page = parseInt(req.query.page) || 1;
-      const limit = parseInt(req.query.limit) || 10;
+      const page = Number.parseInt(req.query.page) || 1;
+      const limit = Number.parseInt(req.query.limit) || 10;
       const offset = (page - 1) * limit;
 
       const client = await pool.connect();
@@ -89,10 +89,10 @@ module.exports = (pool) => {
 
       res.json({
         data: dataResult.rows,
-        totalCount: parseInt(countResult.rows[0].count || 0),
+        totalCount: Number.parseInt(countResult.rows[0].count || 0),
         page,
         limit,
-        totalPages: Math.ceil(parseInt(countResult.rows[0].count || 0) / limit),
+        totalPages: Math.ceil(Number.parseInt(countResult.rows[0].count || 0) / limit),
       });
     } catch (err) {
       console.error("Error fetching routes:", err);

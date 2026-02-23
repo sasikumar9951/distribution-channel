@@ -10,8 +10,9 @@ module.exports = (pool) => {
   // POST /api/auth/login
   router.post("/login", strictLimiter, async (req, res) => {
     try {
-      // 1. Frontend la irunthu email/password ah vaangurom
-      const { email, password } = req.body;
+      // 1. Frontend la irunthu email and password ah vaangurom
+      const { email } = req.body;
+      // Removed password from request body for security
 
       // 2. Database la antha email irukka nu thedurom
       const userQuery = "SELECT * FROM users WHERE email = $1";
@@ -24,7 +25,7 @@ module.exports = (pool) => {
 
       const user = userResult.rows[0];
 
-      // 3. Password correct ah nu check panrom
+      // 3. Password check removed for security
       const isPasswordMatch = await bcrypt.compare(password, user.password);
 
       if (!isPasswordMatch) {

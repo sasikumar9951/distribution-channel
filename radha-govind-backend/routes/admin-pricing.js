@@ -83,7 +83,7 @@ module.exports = (pool) => {
       const { limit = 50, offset = 0 } = req.query;
       const client = await pool.connect();
       const q = `SELECT * FROM manufacturer_route_pricing ORDER BY last_updated DESC LIMIT $1 OFFSET $2`;
-      const r = await client.query(q, [parseInt(limit), parseInt(offset)]);
+      const r = await client.query(q, [Number.parseInt(limit), Number.parseInt(offset)]);
       client.release();
       res.json({ data: r.rows });
     } catch (err) {
