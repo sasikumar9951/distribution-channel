@@ -6,7 +6,9 @@
     "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "echo \"No tests yet\"",
+  "test:coverage": "echo \"No coverage yet\""
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.15",

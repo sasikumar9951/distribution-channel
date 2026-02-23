@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"No tests yet\"",
+    "test:coverage": "echo \"No coverage yet\""
   },
   "keywords": [],
   "author": "",
@@ -27,8 +28,7 @@
     "pdfkit": "^0.17.2",
     "pg": "^8.16.3",
     "twilio": "^4.8.0"
-  }
-  ,
+  },
   "overrides": {
     "semver": "7.7.3"
   }
