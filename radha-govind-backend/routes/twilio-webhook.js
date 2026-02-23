@@ -19,7 +19,7 @@ const { limiters } = require("../utils/rate-limiter");
  * - Event Subscriptions: Message Status Updates (optional: incoming messages)
  */
 
-module.exports = (pool) => {
+const twilioWebhookRouterFactory = (pool) => {
   const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
@@ -138,3 +138,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = twilioWebhookRouterFactory;

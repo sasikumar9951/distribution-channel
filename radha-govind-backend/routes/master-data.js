@@ -197,15 +197,15 @@ module.exports.downloadCsv = (pool) => {
         .concat(
           rows.map((r) =>
             headers
-              .map(
-                (h) =>
-                  `"${
-                    r[h] !== null && r[h] !== undefined
-                      ? String(r[h]).replace(/"/g, '""')
-                      : ""
-                  }"`,
-              )
-              .join(","),
+                .map(
+                  (h) =>
+                    `"${
+                      r[h] !== null && r[h] !== undefined
+                        ? String(r[h]).replaceAll('"', '""')
+                        : ""
+                    }"`,
+                )
+                .join(","),
           ),
         )
         .join("\n");

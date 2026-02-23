@@ -1,7 +1,7 @@
 const express = require("express");
 const { limiters } = require("../utils/rate-limiter");
 const router = express.Router();
-const crypto = require("crypto");
+const crypto = require("node:crypto");
 
 module.exports = (pool) => {
   const lenientLimiter = limiters.lenient();

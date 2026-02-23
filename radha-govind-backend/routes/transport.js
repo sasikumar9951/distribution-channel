@@ -2,7 +2,7 @@ const express = require("express");
 const { limiters } = require("../utils/rate-limiter");
 const router = express.Router();
 
-module.exports = (pool) => {
+const transportRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -144,3 +144,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = transportRouterFactory;

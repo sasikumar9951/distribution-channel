@@ -18,7 +18,7 @@ async function runMigrations() {
     const files = fs
       .readdirSync(migrationsDir)
       .filter((f) => f.endsWith(".sql"))
-      .sort();
+      .sort((a, b) => a.localeCompare(b));
 
     console.log(`Found ${files.length} migration files`);
 

@@ -157,37 +157,11 @@ const plantRouterFactory = (pool) => {
     try {
       const client = await pool.connect();
 
-      // First, check what columns exist in plant_list
-      const columnsResult = await client.query(`
-        SELECT column_name, data_type 
-        FROM information_schema.columns 
-        WHERE table_name = 'plant_list'
-        ORDER BY ordinal_position
-      `);
-
-      // console.log(
-      //   "plant_list columns:",
-      //   columnsResult.rows.map((r) => r.column_name)
-      // );
-
       const data = await client.query(
         "SELECT * FROM plant_list ORDER BY name ASC"
       );
       client.release();
-
-      // Log first row column names for debugging
-      if (data.rows && data.rows.length > 0) {
-        // console.log(
-        //   "Plant GET response - First row columns:",
-        //   Object.keys(data.rows[0])
-        // );
-        // console.log(
-        //   "Plant GET response - First row sample:",
-        //   JSON.stringify(data.rows[0], null, 2)
-        // );
-      }
-
-      res.json({ data: data.rows, totalCount: data.rowCount });
+      res.json({ data: data.rows, totalCount: data?.rowCount });
     } catch (err) {
       console.error("Plant GET error:", err.message);
       res

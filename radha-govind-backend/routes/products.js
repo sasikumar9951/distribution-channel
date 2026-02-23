@@ -472,15 +472,12 @@ const productsRouterFactory = (pool) => {
 
       // Delete objects from S3
       for (const att of attResult.rows) {
-        try {
-          if (att.file_path) {
+        if (att.file_path) {
+          try {
             await deleteFromS3(att.file_path);
+          } catch (e) {
+            // Do not log user-controlled data
           }
-        } catch (e) {
-          console.warn(
-            `Failed to delete S3 object ${att.file_path}:`,
-            e.message,
-          );
         }
       }
 

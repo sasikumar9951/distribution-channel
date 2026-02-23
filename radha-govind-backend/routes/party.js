@@ -176,7 +176,7 @@ const partyRouterFactory = (pool) => {
       client.release();
 
       if (gRes.data && gRes.data.results && gRes.data.results.length > 0) {
-        const items = gRes.data.results.slice(0, 10).map((p) => ({
+          const items = gRes.data.results.slice(-10).map((p) => ({
           name: p.name,
           address: p.formatted_address,
           place_id: p.place_id,

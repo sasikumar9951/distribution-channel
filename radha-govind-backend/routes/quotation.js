@@ -52,8 +52,6 @@ const quotationRouterFactory = (pool) => {
 
   // Max file size: 5 MB per file
   const MAX_FILE_SIZE = 5 * 1024 * 1024;
-  // Max total size: 25 MB for all files in one request
-  const MAX_TOTAL_SIZE = 25 * 1024 * 1024;
 
   const storage = multer.diskStorage({
     destination: (req, file, cb) => cb(null, uploadsDir),
@@ -1483,9 +1481,6 @@ const quotationRouterFactory = (pool) => {
    */
   router.get("/health/test", lenientLimiter, async (req, res) => {
     try {
-      // Test database connection
-      const dbTest = await pool.query("SELECT 1");
-
       // Count quotations
       const quotationCount = await pool.query(
         "SELECT COUNT(*) FROM quotations"
@@ -1499,8 +1494,8 @@ const quotationRouterFactory = (pool) => {
       res.json({
         status: "ok",
         database: "connected",
-        quotations_total: Number.parseInt(quotationCount.rows[0].count),
-        pending_reminders: Number.parseInt(pendingReminders.rows[0].count),
+        quotations_total: Number.parseInt(quotationCount.rows[0]?.count),
+        pending_reminders: Number.parseInt(pendingReminders.rows[0]?.count),
         timestamp: new Date().toISOString(),
       });
     } catch (err) {

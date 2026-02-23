@@ -406,10 +406,10 @@ const freightManagementRouterFactory = (pool) => {
 
       for (const [key, query] of Object.entries(statsQueries)) {
         const result = await pool.query(query);
-        results[key] =
-          typeof result.rows[0].count === "undefined"
-            ? result.rows[0][Object.keys(result.rows[0])[0]]
-            : result.rows[0].count;
+          results[key] =
+            result.rows[0].count === undefined
+              ? result.rows[0][Object.keys(result.rows[0])[0]]
+              : result.rows[0].count;
       }
 
       res.json(results);
