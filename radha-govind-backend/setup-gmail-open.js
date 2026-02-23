@@ -1,0 +1,52 @@
+#!/usr/bin/env node
+
+/**
+ * Simple Gmail App Password Generator
+ *
+ * This will automatically open Google's app passwords page
+ * and help you set up email sending in 2 minutes
+ */
+
+const { exec } = require("child_process");
+const platform = process.platform;
+
+console.log(`
+╔══════════════════════════════════════════════════════════════╗
+║        📧 Gmail App Password Setup - 2 Minute Setup           ║
+╚══════════════════════════════════════════════════════════════╝
+
+🎯 What you need to do:
+
+Step 1: Go to Gmail Account Security
+   https://myaccount.google.com/apppasswords
+
+Step 2: Select Settings
+   - App: Gmail
+   - Device: Windows Computer
+
+Step 3: Google will show you a 16-character password
+   Example: abcd efgh ijkl mnop
+   (Remove spaces if any)
+
+Step 4: Copy the 16-character password
+
+Step 5: Paste it in the next prompt
+
+⏳ Opening Google App Passwords page...
+`);
+
+// Open the URL
+const url = "https://myaccount.google.com/apppasswords";
+
+if (platform === "win32") {
+  exec(`start ${url}`);
+} else if (platform === "darwin") {
+  exec(`open "${url}"`);
+} else if (platform === "linux") {
+  exec(`xdg-open "${url}"`);
+}
+
+console.log(`\n🌐 Opened: ${url}`);
+console.log(`\n📋 After you get the 16-character password, run this command:`);
+console.log(`\n   node setup-gmail-simple.js PASSWORD_HERE\n`);
+console.log(`   Example: node setup-gmail-simple.js abcdefghijklmnop\n`);

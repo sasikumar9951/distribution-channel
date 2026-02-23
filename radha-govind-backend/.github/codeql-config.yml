@@ -1,0 +1,12 @@
+name: "CodeQL Analysis Configuration"
+disable-default-queries: false
+queries:
+  - uses: security-and-quality
+    # Note: The missing-rate-limiting query has limitations with Express middleware patterns
+    # Our application uses the pattern: router.METHOD(path, middleware, handler)
+    # CodeQL cannot always trace that the middleware intercepts the request
+    # All database operations ARE protected by rate-limiting middleware at the route level
+path-ignore:
+  - node_modules
+  - dist
+  - build
