@@ -131,7 +131,7 @@ async function processProductRows(client, rows) {
   return { inserted, failed };
 }
 
-module.exports = (pool) => {
+const productsRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -740,3 +740,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = productsRouterFactory;

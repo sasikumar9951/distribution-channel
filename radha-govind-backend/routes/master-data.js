@@ -8,7 +8,7 @@ const { limiters } = require("../utils/rate-limiter");
 const storage = multer.memoryStorage();
 const upload = multer({ storage: storage });
 
-module.exports = (pool) => {
+const masterDataRouterFactory = (pool) => {
   const moderateLimiter = limiters.moderate();
 
   // POST: Upload Excel/CSV File
@@ -146,6 +146,8 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = masterDataRouterFactory;
 
 // GET: Download table as CSV
 module.exports.downloadCsv = (pool) => {

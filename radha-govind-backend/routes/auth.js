@@ -4,7 +4,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { limiters } = require("../utils/rate-limiter");
 
-module.exports = (pool) => {
+const authRouterFactory = (pool) => {
   const strictLimiter = limiters.strict();
 
   // POST /api/auth/login
@@ -56,3 +56,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = authRouterFactory;

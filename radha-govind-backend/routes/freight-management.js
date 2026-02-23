@@ -7,7 +7,7 @@ const { limiters } = require("../utils/rate-limiter");
  * Handles shipment tracking, status updates, carrier assignments, and delivery confirmation
  */
 
-module.exports = (pool) => {
+const freightManagementRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -421,3 +421,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = freightManagementRouterFactory;

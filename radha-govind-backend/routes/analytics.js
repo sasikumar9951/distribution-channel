@@ -27,7 +27,7 @@ function validatePeriod(period) {
   return normalizedPeriod;
 }
 
-module.exports = (pool) => {
+const analyticsRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
 
   /**
@@ -515,3 +515,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = analyticsRouterFactory;

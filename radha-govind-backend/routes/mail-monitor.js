@@ -192,7 +192,7 @@ async function pollImap(pool) {
 }
 
 // Export router factory and pollImap helper
-module.exports = (pool) => {
+const mailMonitorRouterFactory = (pool) => {
   const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
@@ -387,5 +387,7 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = mailMonitorRouterFactory;
 
 module.exports.pollImap = pollImap;

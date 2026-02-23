@@ -1,9 +1,9 @@
 
-const http = require("http");
-const url = require("url");
-const querystring = require("querystring");
-const fs = require("fs");
-const path = require("path");
+const http = require("node:http");
+const url = require("node:url");
+const querystring = require("node:querystring");
+const fs = require("node:fs");
+const path = require("node:path");
 const { escapeHtml } = require("./utils/html-escape");
 
 // Configuration
@@ -118,7 +118,7 @@ setTimeout(() => {
 }, 5 * 60 * 1000);
 
 async function exchangeCodeForToken(code) {
-  const https = require("https");
+  const https = require("node:https");
 
   const postData = querystring.stringify({
     client_id: CLIENT_ID,

@@ -6,7 +6,7 @@ const { limiters } = require("../utils/rate-limiter");
 const { spawn } = require("child_process");
 const path = require("path");
 
-module.exports = (pool) => {
+const freightRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -545,3 +545,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = freightRouterFactory;

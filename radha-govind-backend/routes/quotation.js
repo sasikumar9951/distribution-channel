@@ -25,7 +25,7 @@ const {
 const { generatePresignedUrl } = require("../utils/media-upload");
 const { limiters } = require("../utils/rate-limiter");
 
-module.exports = (pool) => {
+const quotationRouterFactory = (pool) => {
   const router = express.Router();
 
   // Create rate limiters for different endpoint categories
@@ -518,188 +518,7 @@ module.exports = (pool) => {
         let finalPdfS3Key = null; // To store the S3 key for WhatsApp
 
         // Generate PDF in-memory using PDFKit
-        const generatePdfBuffer = (opts) => {
-          return new Promise((resolve, reject) => {
-            try {
-              const doc = new PDFDocument({ size: "A4", margin: 0 });
-              const chunks = [];
-              doc.on("data", (chunk) => chunks.push(chunk));
-              doc.on("end", () => resolve(Buffer.concat(chunks)));
-
-              // ... (KEEP YOUR EXISTING PDF GENERATION STYLING CODE HERE) ...
-              // For brevity, I'm skipping the styling lines, but assume your
-              // existing PDF generation logic goes here exactly as it was.
-
-              // Copy the entire PDF content generation logic from your file
-              // starting from: const primaryColor = "#1a1a1a";
-              // down to: doc.end();
-
-              const primaryColor = "#1a1a1a";
-              const accentColor = "#2563eb";
-              const lightGray = "#f3f4f6";
-              const borderGray = "#d1d5db";
-              const margin = 40;
-              const pageWidth = doc.page.width;
-              const pageHeight = doc.page.height;
-              const contentWidth = pageWidth - 2 * margin;
-
-              // Header
-              doc.rect(0, 0, pageWidth, 100).fillAndStroke(primaryColor);
-              doc
-                .fontSize(32)
-                .font("Helvetica-Bold")
-                .fillColor("white")
-                .text("QUOTATION", margin, 20);
-              doc
-                .fontSize(10)
-                .font("Helvetica")
-                .fillColor("white")
-                .text("Radha Govind Extractions", pageWidth - margin - 200, 25);
-              doc
-                .fontSize(9)
-                .fillColor("white")
-                .text(
-                  new Date().toLocaleDateString("en-IN"),
-                  pageWidth - margin - 200,
-                  doc.y + 2
-                );
-
-              doc.moveDown(4);
-
-              // Customer Section
-              doc
-                .fontSize(12)
-                .font("Helvetica-Bold")
-                .fillColor(primaryColor)
-                .text("Bill To:", margin, 120);
-              doc
-                .fontSize(11)
-                .font("Helvetica")
-                .fillColor("#333")
-                .text(opts.clientName || "Client Name", margin, doc.y + 5);
-              doc
-                .fontSize(10)
-                .fillColor("#666")
-                .text(
-                  opts.clientEmail || "email@example.com",
-                  margin,
-                  doc.y + 2
-                );
-
-              // Quote Details
-              const quotationNumber = `QT-${Date.now()}`;
-              doc
-                .fontSize(10)
-                .font("Helvetica-Bold")
-                .fillColor(primaryColor)
-                .text("Quotation #:", pageWidth - margin - 180, 120);
-              doc
-                .fontSize(10)
-                .font("Helvetica")
-                .fillColor("#333")
-                .text(quotationNumber, pageWidth - margin - 180, doc.y + 3);
-
-              // Table
-              const separatorY = 180;
-              doc
-                .moveTo(margin, separatorY)
-                .lineTo(pageWidth - margin, separatorY)
-                .strokeColor(borderGray)
-                .stroke();
-
-              const tableY = separatorY + 20;
-              doc
-                .rect(margin, tableY, contentWidth, 25)
-                .fillAndStroke(lightGray, borderGray);
-              doc
-                .fontSize(11)
-                .font("Helvetica-Bold")
-                .fillColor(primaryColor)
-                .text("Description", margin + 10, tableY + 5);
-              doc.text("Details", margin + 150 + 10, tableY + 5);
-
-              let currentRowY = tableY + 25;
-              const tableRows = [
-                { label: "Origin", value: opts.origin || "-" },
-                { label: "Destination", value: opts.destination || "-" },
-                { label: "Vehicle Type", value: opts.vehicle || "-" },
-                {
-                  label: "Distance",
-                  value: opts.distance ? `${opts.distance} km` : "-",
-                },
-              ];
-
-              tableRows.forEach((row, idx) => {
-                if (idx % 2 === 0)
-                  doc
-                    .rect(margin, currentRowY, contentWidth, 25)
-                    .fill("#fafafa");
-                doc
-                  .fontSize(10)
-                  .font("Helvetica-Bold")
-                  .fillColor("#333")
-                  .text(row.label, margin + 10, currentRowY + 6);
-                doc
-                  .fontSize(10)
-                  .font("Helvetica")
-                  .fillColor("#666")
-                  .text(row.value, margin + 160, currentRowY + 6);
-                doc
-                  .moveTo(margin, currentRowY + 25)
-                  .lineTo(pageWidth - margin, currentRowY + 25)
-                  .strokeColor(borderGray)
-                  .lineWidth(0.5)
-                  .stroke();
-                currentRowY += 25;
-              });
-
-              // Total
-              const pricingSectionY = currentRowY + 30;
-              doc
-                .rect(pageWidth - margin - 280, pricingSectionY, 260, 80)
-                .strokeColor(accentColor)
-                .lineWidth(2)
-                .stroke();
-              doc
-                .fontSize(11)
-                .font("Helvetica-Bold")
-                .fillColor("#333")
-                .text(
-                  "Total Estimate",
-                  pageWidth - margin - 265,
-                  pricingSectionY + 10
-                );
-              const fmtPrice = opts.price
-                ? Number.parseInt(opts.price).toLocaleString("en-IN")
-                : "0";
-              doc
-                .fontSize(24)
-                .font("Helvetica-Bold")
-                .fillColor("#16a34a")
-                .text(
-                  `Rs. ${fmtPrice}`,
-                  pageWidth - margin - 265,
-                  pricingSectionY + 28
-                );
-
-              // Footer
-              doc
-                .fontSize(9)
-                .font("Helvetica")
-                .fillColor("#666")
-                .text(
-                  "Thank you for your business | Radha Govind Extractions",
-                  margin,
-                  pageHeight - 40,
-                  { align: "center", width: contentWidth }
-                );
-
-              doc.end();
-            } catch (err) {
-              reject(err);
-            }
-          });
-        };
+        // Removed unused generatePdfBuffer function
 
         try {
           // Use the new professional quotation PDF generator
@@ -1864,3 +1683,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = quotationRouterFactory;

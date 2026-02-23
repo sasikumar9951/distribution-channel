@@ -4,7 +4,7 @@ const router = express.Router();
 const { limiters } = require("../utils/rate-limiter");
 
 // This function accepts the 'pool' object from index.js
-module.exports = (pool) => {
+const partyRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -312,3 +312,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = partyRouterFactory;

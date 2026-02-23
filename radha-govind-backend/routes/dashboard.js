@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const { limiters } = require("../utils/rate-limiter");
 
-module.exports = (pool) => {
+const dashboardRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
 
   // GET: Dashboard Stats
@@ -80,3 +80,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = dashboardRouterFactory;

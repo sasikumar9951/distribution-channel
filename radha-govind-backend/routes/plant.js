@@ -21,7 +21,7 @@ function deg2rad(deg) {
   return deg * (Math.PI / 180);
 }
 
-module.exports = (pool) => {
+const plantRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -352,3 +352,5 @@ module.exports = (pool) => {
 
   return router;
 };
+
+module.exports = plantRouterFactory;
