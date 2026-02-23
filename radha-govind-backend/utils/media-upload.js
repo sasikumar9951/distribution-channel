@@ -6,8 +6,8 @@
 const { uploadToS3 } = require("./s3");
 const { GetObjectCommand, S3Client } = require("@aws-sdk/client-s3");
 const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const REGION = process.env.AWS_REGION || process.env.S3_REGION || "us-east-1";
 const BUCKET = process.env.S3_BUCKET;
@@ -58,7 +58,7 @@ async function uploadQuotationAttachmentToS3(file, quotationId) {
   try {
     // Generate S3 key: quotation-attachments/123/1701533400000-filename.pdf
     const timestamp = Date.now();
-    const sanitizedName = file.originalname.replace(/\s+/g, "_");
+    const sanitizedName = file.originalname.replaceAll(/\s+/g, "_");
     const s3Key = `${S3_UPLOAD_PREFIX}/${quotationId}/${timestamp}-${sanitizedName}`;
 
     // Upload file to S3

@@ -520,7 +520,7 @@ const quotationRouterFactory = (pool) => {
 
         try {
           // Use the new professional quotation PDF generator
-          const path = require("path");
+          const path = require("node:path");
           const logoPath = path.join(__dirname, "../public/images/logo.png");
 
           console.log(`🔄 Generating PDF for quotation ${quotation.id}`);

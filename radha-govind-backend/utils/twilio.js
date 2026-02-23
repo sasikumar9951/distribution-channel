@@ -62,7 +62,7 @@ async function sendQuotationViaWhatsApp(
     }
 
     // 1. Normalize phone number
-    let formattedPhone = (toPhoneNumber || "").trim().replace(/\s+/g, "");
+    let formattedPhone = (toPhoneNumber || "").trim().replaceAll(/\s+/g, "");
     if (!formattedPhone.startsWith("+")) {
       formattedPhone = `+${formattedPhone}`;
     }

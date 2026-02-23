@@ -1,4 +1,4 @@
-const crypto = require("crypto");
+const crypto = require("node:crypto");
 
 /**
  * Generate a secure, cryptographically random feedback token

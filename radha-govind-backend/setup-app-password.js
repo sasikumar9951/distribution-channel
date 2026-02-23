@@ -7,9 +7,9 @@
  * This is simpler if you already have 2-factor authentication enabled.
  */
 
-const readline = require("readline");
-const fs = require("fs");
-const path = require("path");
+const readline = require("node:readline");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -52,7 +52,7 @@ rl.question(
     rl.question(
       "\n🔐 Paste your 16-character App Password: ",
       (appPassword) => {
-        const sanitized = appPassword.replace(/\s/g, "").toLowerCase();
+        const sanitized = appPassword.replaceAll(/\s/g, "").toLowerCase();
 
         if (sanitized.length !== 16) {
           console.error(

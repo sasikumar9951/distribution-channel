@@ -104,7 +104,7 @@ const partyRouterFactory = (pool) => {
         countQ,
         dbParams.slice(0, dbParams.length - 2)
       );
-      const total = Number.parseInt(countRes.rows[0] ? countRes.rows[0].count : 0);
+      const total = Number.parseInt(countRes.rows[0]?.count ?? 0);
 
       if (dbRes.rows.length > 0) {
         client.release();
@@ -142,7 +142,7 @@ const partyRouterFactory = (pool) => {
           mdParams.slice(0, mdParams.length - 2)
         );
         const mdTotal = Number.parseInt(
-          mdCountRes.rows[0] ? mdCountRes.rows[0].count : 0
+          mdCountRes.rows[0]?.count ?? 0
         );
         if (mdRes.rows.length > 0) {
           client.release();
@@ -175,8 +175,9 @@ const partyRouterFactory = (pool) => {
       const gRes = await axios.get(url);
       client.release();
 
-      if (gRes.data && gRes.data.results && gRes.data.results.length > 0) {
-          const items = gRes.data.results.slice(-10).map((p) => ({
+      if (gRes.data?.results?.length > 0) {
+        // Prefer negative index for slice
+        const items = gRes.data.results.slice(-10).map((p) => ({
           name: p.name,
           address: p.formatted_address,
           place_id: p.place_id,
@@ -185,14 +186,14 @@ const partyRouterFactory = (pool) => {
           rating: p.rating || null,
           source: "google",
         }));
-
         return res.json({ source: "google", items });
       }
 
       // Nothing found
       return res.json({ source: "none", items: [] });
     } catch (err) {
-      console.error("Suggest Manufacturer Error:", err.message || err);
+      // Only log error message, not user-controlled data
+      console.error("Suggest Manufacturer Error:", err?.message || err);
       return res.status(500).json({ error: "Suggestion search failed" });
     }
   });

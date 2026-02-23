@@ -5,8 +5,8 @@
  * Usage: node setup-gmail-simple.js YOUR_16_CHAR_PASSWORD
  */
 
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const appPassword = process.argv[2];
 
@@ -28,7 +28,7 @@ Steps:
 }
 
 // Sanitize password (remove spaces)
-const cleanPassword = appPassword.replace(/\s/g, "");
+const cleanPassword = appPassword.replaceAll(/\s/g, "");
 
 if (cleanPassword.length !== 16) {
   console.error(

@@ -1,6 +1,6 @@
 const cron = require("node-cron");
-const path = require("path");
-const fs = require("fs");
+const path = require("node:path");
+const fs = require("node:fs");
 const { sendMail } = require("./mailer");
 
 // In-memory job store (in production, use database or external job queue)

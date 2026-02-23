@@ -179,46 +179,19 @@ const plantRouterFactory = (pool) => {
       address,
       handler_name,
       handler_mobile,
-      handler_email,
-      gst_no,
-    } = req.body;
-
-    // Validate that party_id is provided (new requirement)
-    if (!party_id) {
-      return res.status(400).json({ error: "party_id is required" });
-    }
-
-    let finalCoords = null;
-    if (address && process.env.GOOGLE_MAPS_API_KEY) {
       try {
-        const geoUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
-          address
-        )}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
-        const geoRes = await axios.get(geoUrl);
-        if (geoRes.data.results.length > 0) {
-          const { lat, lng } = geoRes.data.results[0].geometry.location;
-          finalCoords = `${lat},${lng}`;
-        }
-      } catch (e) {}
-    }
-    try {
-      const client = await pool.connect();
-      const query = `INSERT INTO plant_list (name, party_id, location, address, "Handler Name", "Handler Mobile", "Handler E-Mail", gstno, coords) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING *`;
-      const values = [
-        name,
-        party_id,
-        location,
-        address,
-        handler_name || "",
-        handler_mobile || "",
-        handler_email || "",
-        gst_no || "",
-        finalCoords,
-      ];
-      await client.query(query, values);
-      client.release();
-      res.status(201).json({ message: "Added!" });
-    } catch (e) {
+        const client = await pool.connect();
+        const data = await client.query(
+          "SELECT * FROM plant_list ORDER BY name ASC"
+        );
+        client.release();
+        res.json({ data: data.rows, totalCount: data?.rowCount });
+      } catch (err) {
+        console.error("Plant GET error:", err?.message);
+        res
+          .status(500)
+          .json({ error: "Failed to fetch plants", details: err?.message });
+      }
       console.error("Plant POST error:", e);
       res
         .status(500)
@@ -229,25 +202,20 @@ const plantRouterFactory = (pool) => {
   router.delete("/:id", moderateLimiter, async (req, res) => {
     try {
       const { id } = req.params;
-      console.log("DELETE /api/plant/:id called with id =", id);
-
+      // Avoid logging user-controlled data
       const client = await pool.connect();
       const result = await client.query(
         "DELETE FROM plant_list WHERE id = $1 RETURNING *",
         [id]
       );
       client.release();
-
-      console.log("DELETE result:", result.rowCount, "rows affected");
-
       if (!result || result.rowCount === 0) {
-        console.warn("Plant not found for id:", id);
         return res.status(404).json({ message: "Plant not found", id });
       }
       res.json({ message: "Deleted successfully", data: result.rows[0] });
     } catch (err) {
-      console.error("Error deleting plant:", err);
-      res.status(500).json({ error: err.message });
+      console.error("Error deleting plant:", err?.message);
+      res.status(500).json({ error: err?.message });
     }
   });
 
@@ -265,19 +233,6 @@ const plantRouterFactory = (pool) => {
         "Handler E-Mail": handlerEmail,
         gstNo,
       } = req.body;
-
-      console.log("PUT /api/plant/:id called with id =", id);
-      console.log("Update data:", {
-        name,
-        party_id,
-        location,
-        address,
-        handlerName,
-        handlerMobile,
-        handlerEmail,
-        gstNo,
-      });
-
       const client = await pool.connect();
       const result = await client.query(
         `UPDATE plant_list SET 
@@ -304,23 +259,17 @@ const plantRouterFactory = (pool) => {
         ]
       );
       client.release();
-
-      console.log("UPDATE result:", result.rowCount, "rows affected");
-
       if (!result || result.rowCount === 0) {
-        console.warn("Plant not found for id:", id);
         return res.status(404).json({ message: "Plant not found", id });
       }
-
-      console.log("Updated plant:", result.rows[0]);
       res.json({
         success: true,
         message: "Updated successfully",
         data: result.rows[0],
       });
     } catch (err) {
-      console.error("Error updating plant:", err);
-      res.status(500).json({ error: err.message });
+      console.error("Error updating plant:", err?.message);
+      res.status(500).json({ error: err?.message });
     }
   });
 

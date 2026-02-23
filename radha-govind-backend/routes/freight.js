@@ -346,7 +346,7 @@ const freightRouterFactory = (pool) => {
         "freight_model_ml.py"
       );
       const modelPath = path.join(__dirname, "..", "model.joblib");
-      const fs = require("fs");
+      const fs = require("node:fs");
 
       // Check if model exists; if so, use ML prediction, else use rule-based
       if (fs.existsSync(modelPath)) {

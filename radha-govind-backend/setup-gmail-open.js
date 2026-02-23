@@ -7,7 +7,7 @@
  * and help you set up email sending in 2 minutes
  */
 
-const { exec } = require("child_process");
+const { exec } = require("node:child_process");
 const platform = process.platform;
 
 console.log(`

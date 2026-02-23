@@ -4,7 +4,7 @@
  * Run: node scripts/setup-daily-broadcast.js
  */
 
-const path = require("path");
+const path = require("node:path");
 
 console.log(`
 ╔════════════════════════════════════════════════════════════════╗

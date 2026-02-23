@@ -104,7 +104,7 @@ const freightManagementRouterFactory = (pool) => {
       }
 
       const countResult = await pool.query(countQuery, countParams);
-      const totalCount = Number.parseInt(countResult.rows[0].count || 0);
+      const totalCount = Number.parseInt(countResult.rows[0]?.count ?? 0);
 
       res.json({
         data: result.rows,
@@ -169,7 +169,7 @@ const freightManagementRouterFactory = (pool) => {
       const timelineResult = await pool.query(timelineQuery, [id]);
 
       res.json({
-        order: result.rows[0],
+        order: result.rows[0] ?? {},
         timeline: timelineResult.rows,
       });
     } catch (err) {
@@ -213,10 +213,10 @@ const freightManagementRouterFactory = (pool) => {
             carrier_id,
             estimated_delivery,
           ]);
-          shipmentId = createResult.rows[0].id;
+          shipmentId = createResult.rows[0]?.id;
         } else {
           // Update existing shipment
-          shipmentId = shipmentResult.rows[0].id;
+          shipmentId = shipmentResult.rows[0]?.id;
           const updateQuery = `
             UPDATE freight_shipments 
             SET assigned_carrier_id = $1, estimated_delivery = $2, status = 'ASSIGNED', updated_at = NOW()
@@ -276,7 +276,7 @@ const freightManagementRouterFactory = (pool) => {
           return res.status(404).json({ error: "Shipment not found" });
         }
 
-        const shipmentId = shipmentResult.rows[0].id;
+        const shipmentId = shipmentResult.rows[0]?.id;
 
         // Update shipment
         const updateQuery = `
@@ -315,7 +315,7 @@ const freightManagementRouterFactory = (pool) => {
 
         res.json({
           message: "Shipment updated successfully",
-          shipment: updateResult.rows[0],
+          shipment: updateResult.rows[0] ?? {},
         });
       } finally {
         client.release();
@@ -347,7 +347,7 @@ const freightManagementRouterFactory = (pool) => {
           return res.status(404).json({ error: "Shipment not found" });
         }
 
-        const shipmentId = shipmentResult.rows[0].id;
+        const shipmentId = shipmentResult.rows[0]?.id;
 
         // Update shipment
         const updateQuery = `
@@ -375,7 +375,7 @@ const freightManagementRouterFactory = (pool) => {
 
         res.json({
           message: "Delivery confirmed successfully",
-          shipment: updateResult.rows[0],
+          shipment: updateResult.rows[0] ?? {},
         });
       } finally {
         client.release();
@@ -407,9 +407,9 @@ const freightManagementRouterFactory = (pool) => {
       for (const [key, query] of Object.entries(statsQueries)) {
         const result = await pool.query(query);
           results[key] =
-            result.rows[0].count === undefined
-              ? result.rows[0][Object.keys(result.rows[0])[0]]
-              : result.rows[0].count;
+            result.rows[0]?.count === undefined
+              ? result.rows[0]?.[Object.keys(result.rows[0])[0]]
+              : result.rows[0]?.count;
       }
 
       res.json(results);

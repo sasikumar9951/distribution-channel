@@ -9,7 +9,7 @@
  */
 
 const dotenv = require("dotenv");
-const path = require("path");
+const path = require("node:path");
 
 // Load environment variables
 dotenv.config({ path: path.join(__dirname, "../.env") });

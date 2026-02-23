@@ -4,7 +4,7 @@ const {
   DeleteObjectCommand,
   GetObjectCommand,
 } = require("@aws-sdk/client-s3");
-const stream = require("stream");
+const stream = require("node:stream");
 
 const REGION = process.env.AWS_REGION || process.env.S3_REGION || "us-east-1";
 const BUCKET = process.env.S3_BUCKET;

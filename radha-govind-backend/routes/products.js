@@ -678,7 +678,7 @@ const productsRouterFactory = (pool) => {
       for (const phone of customerPhones) {
         try {
           // Normalize phone number
-          let formattedPhone = phone.trim().replace(/\s+/g, "");
+          let formattedPhone = phone.trim().replaceAll(/\s+/g, "");
           if (!formattedPhone.startsWith("+")) {
             formattedPhone = `+${formattedPhone}`;
           }
