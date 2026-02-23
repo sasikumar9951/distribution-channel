@@ -4,20 +4,20 @@ const { limiters } = require("../utils/rate-limiter");
 const router = express.Router();
 
 // Helper: Distance Calculation
-function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
-  var R = 6371;
-  var dLat = deg2rad(lat2 - lat1);
-  var dLon = deg2rad(lon2 - lon1);
-  var a =
+const getDistanceFromLatLonInKm = (lat1, lon1, lat2, lon2) => {
+  const R = 6371;
+  const dLat = deg2rad(lat2 - lat1);
+  const dLon = deg2rad(lon2 - lon1);
+  const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(deg2rad(lat1)) *
       Math.cos(deg2rad(lat2)) *
       Math.sin(dLon / 2) *
       Math.sin(dLon / 2);
-  var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 }
-function deg2rad(deg) {
+const deg2rad = (deg) => {
   return deg * (Math.PI / 180);
 }
 
@@ -42,9 +42,9 @@ const plantRouterFactory = (pool) => {
         .json({ message: "Required: lat, lng, destination" });
     }
 
-    const searchRadius = parseFloat(radius);
-    const userLat = parseFloat(lat);
-    const userLng = parseFloat(lng);
+    const searchRadius = Number.parseFloat(radius);
+    const userLat = Number.parseFloat(lat);
+    const userLng = Number.parseFloat(lng);
     const searchCity = destination.toLowerCase().trim(); // User pota City (small letters)
 
     let suggestions = [];
@@ -165,10 +165,10 @@ const plantRouterFactory = (pool) => {
         ORDER BY ordinal_position
       `);
 
-      console.log(
-        "plant_list columns:",
-        columnsResult.rows.map((r) => r.column_name)
-      );
+      // console.log(
+      //   "plant_list columns:",
+      //   columnsResult.rows.map((r) => r.column_name)
+      // );
 
       const data = await client.query(
         "SELECT * FROM plant_list ORDER BY name ASC"
@@ -177,14 +177,14 @@ const plantRouterFactory = (pool) => {
 
       // Log first row column names for debugging
       if (data.rows && data.rows.length > 0) {
-        console.log(
-          "Plant GET response - First row columns:",
-          Object.keys(data.rows[0])
-        );
-        console.log(
-          "Plant GET response - First row sample:",
-          JSON.stringify(data.rows[0], null, 2)
-        );
+        // console.log(
+        //   "Plant GET response - First row columns:",
+        //   Object.keys(data.rows[0])
+        // );
+        // console.log(
+        //   "Plant GET response - First row sample:",
+        //   JSON.stringify(data.rows[0], null, 2)
+        // );
       }
 
       res.json({ data: data.rows, totalCount: data.rowCount });

@@ -3,7 +3,7 @@ const axios = require("axios");
 const router = express.Router();
 const { limiters } = require("../utils/rate-limiter");
 
-// This function accepts the 'pool' object from index.js
+// ...existing code...
 const partyRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();

@@ -14,7 +14,7 @@ const { limiters } = require("../utils/rate-limiter");
  * @returns {string} - The validated period value
  * @throws {Error} - If period is invalid
  */
-function validatePeriod(period) {
+const validatePeriod = (period) => {
   const allowedPeriods = ["day", "week", "month", "year"];
   const normalizedPeriod = (period || "day").toLowerCase().trim();
 
@@ -65,12 +65,12 @@ const analyticsRouterFactory = (pool) => {
         );
       }
 
-      console.log(
-        "Quotation analytics query - date filter:",
-        dateFilter,
-        "params:",
-        params
-      );
+      // console.log(
+      //   "Quotation analytics query - date filter:",
+      //   dateFilter,
+      //   "params:",
+      //   params
+      // );
 
       // Get overall summary FIRST to check if there's any data
       const summaryQuery = `
@@ -90,7 +90,7 @@ const analyticsRouterFactory = (pool) => {
       `;
 
       const summaryResult = await pool.query(summaryQuery, params);
-      console.log("Quotation summary result:", summaryResult.rows[0]);
+      // console.log("Quotation summary result:", summaryResult.rows[0]);
 
       // Get quotation metrics by time period
       const query = `
@@ -116,11 +116,11 @@ const analyticsRouterFactory = (pool) => {
       `;
 
       const result = await pool.query(query, params);
-      console.log(
-        "Quotation timeseries result rows:",
-        result.rowCount,
-        result.rows
-      );
+      // console.log(
+      //   "Quotation timeseries result rows:",
+      //   result.rowCount,
+      //   result.rows
+      // );
 
       res.json({
         timeseries: result.rows,

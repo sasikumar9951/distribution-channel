@@ -61,9 +61,8 @@ const server_obj = http.createServer((req, res) => {
       // Exchange code for tokens
       exchangeCodeForToken(receivedCode);
     } else if (parsedQuery.error) {
-      // Avoid reflecting user-controlled error text back into HTML.
-      // Log the raw details server-side for debugging and show a generic message.
-      console.error("Authorization error callback:", parsedQuery);
+      // Avoid logging user-controlled data directly. Log only error type.
+      console.error("Authorization error callback received.");
       res.writeHead(400, { "Content-Type": "text/html; charset=utf-8" });
       res.end(`
         <html>
@@ -97,7 +96,7 @@ server_obj.listen(3001, () => {
   console.log(`🌐 Opening browser: ${authUrl}\n`);
 
   // Try to open browser automatically
-  const { exec } = require("child_process");
+  const { exec } = require("node:child_process");
   const platform = process.platform;
 
   if (platform === "win32") {

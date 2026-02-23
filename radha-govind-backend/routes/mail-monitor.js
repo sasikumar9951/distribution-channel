@@ -5,7 +5,7 @@ const axios = require("axios");
 const { limiters } = require("../utils/rate-limiter");
 
 // Poll IMAP mailbox for unseen messages and store replies
-async function pollImap(pool) {
+const pollImap = async (pool) => {
   const {
     IMAP_HOST,
     IMAP_PORT,
@@ -13,7 +13,7 @@ async function pollImap(pool) {
     IMAP_PASS,
     IMAP_TLS,
     IMAP_ALLOW_SELF_SIGNED,
-    // GMAIL_USER removed (unused)
+    // ...existing code...
     GMAIL_CLIENT_ID,
     GMAIL_CLIENT_SECRET,
     GMAIL_REFRESH_TOKEN,

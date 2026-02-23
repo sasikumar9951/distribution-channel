@@ -3,15 +3,15 @@ const axios = require("axios");
 const router = express.Router();
 const { limiters } = require("../utils/rate-limiter");
 // 1. IMPORT REQUIRED MODULES FOR PYTHON EXECUTION
-const { spawn } = require("child_process");
-const path = require("path");
+const { spawn } = require("node:child_process");
+const path = require("node:path");
 
 const freightRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
   // --- HELPER FUNCTION: Calculate Distance (Optional utility) ---
-  async function getDistance(origin, destination) {
+  const getDistance = async (origin, destination) => {
     const apiKey = process.env.GOOGLE_MAPS_API_KEY;
     if (!apiKey) return null;
 
@@ -72,7 +72,7 @@ const freightRouterFactory = (pool) => {
   router.get("/history", lenientLimiter, async (req, res) => {
     const { destination } = req.query;
 
-    console.log("🔍 History API called with destination:", destination);
+      // console.log("🔍 History API called");
 
     if (!destination) return res.json({ found: false });
 
@@ -92,7 +92,7 @@ const freightRouterFactory = (pool) => {
 
       // 2. Second Attempt: Smart Fallback (First Word Match)
       if (result.rows.length === 0) {
-        console.log("⚠️ No direct match. Trying Smart Fallback (First Word)...");
+          // console.log("⚠️ No direct match. Trying Smart Fallback");
 
         // Logic: "Suguna Foods Pvt Ltd" -> "Suguna"
         // இது "Food" vs "Foods" போன்ற பிரச்சனைகளை சரிசெய்யும்.
@@ -101,7 +101,7 @@ const freightRouterFactory = (pool) => {
 
         // பாதுகாப்புக்கு: 3 எழுத்துக்கு மேல் இருந்தால் மட்டும் தேடு (e.g. "The" போன்றவற்றை தவிர்க்க)
         if (firstWord.length > 3) {
-          console.log("🔎 Searching for First Word:", firstWord);
+            // console.log("🔎 Searching for First Word:", firstWord);
           const fallbackQuery = `
                   SELECT * FROM freight_list 
                   WHERE "toParty" ILIKE $1 
@@ -114,13 +114,11 @@ const freightRouterFactory = (pool) => {
 
       client.release();
 
-      console.log(`✅ Final Result Count: ${result.rows.length}`);
+        // console.log(`✅ History API search completed`);
 
       if (result.rows.length > 0) {
         const record = result.rows[0];
-        console.log(
-          `🎉 Match Found! Party: ${record.toParty}, Price: ${record.pmt}`
-        );
+          // console.log("🎉 Match Found!");
 
         res.json({
           found: true,
@@ -139,7 +137,7 @@ const freightRouterFactory = (pool) => {
           },
         });
       } else {
-        console.log("❌ Still No Match Found");
+          // console.log("❌ Still No Match Found");
         res.json({ found: false });
       }
     } catch (err) {
@@ -165,7 +163,7 @@ const freightRouterFactory = (pool) => {
       // Default distance to 0 if not provided
       const distanceValue = distance || 0;
 
-      console.log("POST /api/freight called with:", {
+        // console.log("POST /api/freight called with:", {
         fDate,
         fromParty,
         toParty,
@@ -194,7 +192,7 @@ const freightRouterFactory = (pool) => {
       );
       client.release();
 
-      console.log("Inserted freight:", result.rows[0]);
+        // console.log("Inserted freight:", result.rows[0]);
       res.status(201).json({
         success: true,
         message: "Freight added successfully",
@@ -422,7 +420,7 @@ const freightRouterFactory = (pool) => {
   });
 
   // Helper: Rule-based cost estimation (fallback)
-  function estimateRuleBased(
+  const estimateRuleBased = (
     distance,
     vehicleType,
     fuelPrice,
@@ -447,7 +445,7 @@ const freightRouterFactory = (pool) => {
     try {
       // lgtm [cs/missing-rate-limiting] - Route is protected by moderateLimiter middleware at line 451
       const { id } = req.params;
-      console.log("DELETE /api/freight/:id called with id =", id);
+        // console.log("DELETE /api/freight/:id called with id =", id);
 
       const client = await pool.connect();
       const result = await client.query(
@@ -456,7 +454,7 @@ const freightRouterFactory = (pool) => {
       );
       client.release();
 
-      console.log("DELETE result:", result.rowCount, "rows affected");
+        // console.log("DELETE result:", result.rowCount, "rows affected");
 
       if (!result || result.rowCount === 0) {
         console.warn("Freight not found for id:", id);
@@ -485,8 +483,8 @@ const freightRouterFactory = (pool) => {
         distance,
       } = req.body;
 
-      console.log("PUT /api/freight/:id called with id =", id);
-      console.log("Update data:", {
+        // console.log("PUT /api/freight/:id called with id =", id);
+        // console.log("Update data:", {
         fDate,
         fromParty,
         toParty,
@@ -524,14 +522,14 @@ const freightRouterFactory = (pool) => {
       );
       client.release();
 
-      console.log("UPDATE result:", result.rowCount, "rows affected");
+        // console.log("UPDATE result:", result.rowCount, "rows affected");
 
       if (!result || result.rowCount === 0) {
         console.warn("Freight not found for id:", id);
         return res.status(404).json({ message: "Freight not found", id });
       }
 
-      console.log("Updated freight:", result.rows[0]);
+        // console.log("Updated freight:", result.rows[0]);
       res.json({
         success: true,
         message: "Updated successfully",

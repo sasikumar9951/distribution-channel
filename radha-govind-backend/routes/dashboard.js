@@ -32,8 +32,8 @@ const dashboardRouterFactory = (pool) => {
           "SELECT COUNT(*) FROM saved_routes"
         );
         totalSavedRoutes = Number.parseInt(routeQuery.rows[0].count || 0);
-      } catch (e) {
-        console.warn("Saved Routes table might be missing");
+      } catch {
+        // Exception intentionally not handled; table might be missing
       }
 
       // 4b. Pending Quotations (awaiting approval/action)
@@ -43,10 +43,8 @@ const dashboardRouterFactory = (pool) => {
           "SELECT COUNT(*) FROM quotations WHERE status != 'Draft'"
         );
         pendingQuotations = Number.parseInt(pendingQuery.rows[0].count || 0);
-      } catch (e) {
-        console.warn(
-          "Quotations table might be missing or pending query failed"
-        );
+      } catch {
+        // Exception intentionally not handled; table might be missing or query failed
       }
 
       // 5. Total Revenue

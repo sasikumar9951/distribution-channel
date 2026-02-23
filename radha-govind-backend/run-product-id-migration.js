@@ -2,8 +2,8 @@
 
 require("dotenv").config();
 const { Pool } = require("pg");
-const fs = require("fs");
-const path = require("path");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,

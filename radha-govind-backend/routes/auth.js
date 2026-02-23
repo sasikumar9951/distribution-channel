@@ -36,8 +36,8 @@ const authRouterFactory = (pool) => {
       // 4. Ellam correct ah iruntha, oru Token create panrom
       const token = jwt.sign(
         { userId: user.id, email: user.email },
-        "UNGA_SECRET_KEY_INGA_PODUNGA", // Itha .env la vekkanum
-        { expiresIn: "1h" } // 1 hour la intha token expire aagidum
+        process.env.JWT_SECRET,
+        { expiresIn: "1h" }
       );
 
       // 5. Token ah frontend ku anuppurom

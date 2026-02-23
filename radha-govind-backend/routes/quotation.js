@@ -1,7 +1,7 @@
 const express = require("express");
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
+const path = require("node:path");
+const fs = require("node:fs");
 const { sendMail } = require("../utils/mailer");
 const PDFDocument = require("pdfkit");
 const { generateQuotationPdf } = require("../utils/quotation-pdf-generator");
@@ -518,7 +518,7 @@ const quotationRouterFactory = (pool) => {
         let finalPdfS3Key = null; // To store the S3 key for WhatsApp
 
         // Generate PDF in-memory using PDFKit
-        // Removed unused generatePdfBuffer function
+        // ...existing code...
 
         try {
           // Use the new professional quotation PDF generator

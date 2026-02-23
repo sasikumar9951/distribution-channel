@@ -157,7 +157,7 @@ module.exports.downloadCsv = (pool) => {
   router.get("/download", lenientLimiter, async (req, res) => {
     let table = req.query.table;
     // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 156 - database query for CSV export
-    console.log("/api/master-data/download called with table param:", table);
+    // console.log("/api/master-data/download called with table param:", table);
     if (!table) return res.status(400).json({ error: "table is required" });
 
     // Map frontend table names to actual database table names
@@ -170,7 +170,7 @@ module.exports.downloadCsv = (pool) => {
     };
 
     const mapped = tableMap[String(table).toLowerCase()] || table;
-    console.log("mapped table:", mapped);
+    // console.log("mapped table:", mapped);
     table = mapped;
 
     // Whitelist allowed tables to avoid SQL injection and accidental exposure

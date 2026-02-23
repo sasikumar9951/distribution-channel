@@ -94,9 +94,8 @@ app.get("/check-columns", async (req, res) => {
 initializeReminderScheduler(pool);
 
 // Load scheduled quotation jobs from database on startup
-loadScheduledJobsFromDatabase(pool).then(() => {
-  console.log("✅ Quotation scheduler initialized on startup");
-});
+await loadScheduledJobsFromDatabase(pool);
+console.log("✅ Quotation scheduler initialized on startup");
 
 // 5. Start Server
 app.listen(port, () => {

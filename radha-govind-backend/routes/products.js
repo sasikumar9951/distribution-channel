@@ -1,7 +1,7 @@
 const express = require("express");
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
+const path = require("node:path");
+const fs = require("node:fs");
 const { uploadToS3, deleteFromS3, streamFromS3 } = require("../utils/s3");
 const { limiters } = require("../utils/rate-limiter");
 
@@ -14,7 +14,7 @@ const upload = multer({ storage });
 /**
  * Helper: Parse Excel rows from workbook
  */
-async function parseExcelRows(buffer) {
+const parseExcelRows = async (buffer) => {
   const ExcelJS = require("exceljs");
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(buffer);
@@ -38,14 +38,14 @@ async function parseExcelRows(buffer) {
 /**
  * Helper: Extract product name from row with fallback columns
  */
-function extractProductName(row) {
+const extractProductName = (row) => {
   return row.name || row.Name || row["Product Name"];
 }
 
 /**
  * Helper: Parse parameters safely
  */
-function parseParameters(paramValue) {
+const parseParameters = (paramValue) => {
   if (!paramValue) return null;
   try {
     return typeof paramValue === "string" ? JSON.parse(paramValue) : paramValue;
@@ -64,7 +64,7 @@ function parseParameters(paramValue) {
 /**
  * Helper: Build product values for insertion
  */
-function buildProductValues(row) {
+const buildProductValues = (row) => {
   const name = extractProductName(row);
   const params = parseParameters(row.parameters);
 
@@ -83,7 +83,7 @@ function buildProductValues(row) {
 /**
  * Helper: Insert single product row
  */
-async function insertProductRow(client, row, insertQuery, rowIndex) {
+const insertProductRow = async (client, row, insertQuery, rowIndex) => {
   const name = extractProductName(row);
   if (!name) {
     return { success: false, row: rowIndex + 1, reason: "Missing name" };
@@ -109,7 +109,7 @@ async function insertProductRow(client, row, insertQuery, rowIndex) {
 /**
  * Helper: Process all product rows
  */
-async function processProductRows(client, rows) {
+const processProductRows = async (client, rows) => {
   const insertQuery = `
     INSERT INTO products (name, famous_name, grade, status, status_from, status_to, parameters, description)
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
