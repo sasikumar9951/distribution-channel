@@ -1,4 +1,4 @@
-const crypto = require("node:crypto");
+import crypto from "node:crypto";
 
 /**
  * Generate a secure, cryptographically random feedback token
@@ -201,7 +201,7 @@ async function getTokenStatus(recipientId, pool) {
   }
 }
 
-module.exports = {
+export {
   generateFeedbackToken,
   calculateTokenExpiration,
   createFeedbackToken,

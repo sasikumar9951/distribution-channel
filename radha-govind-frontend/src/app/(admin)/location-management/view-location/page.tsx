@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react"; 
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
-import Button from "@/components/ui/button/Button"; 
+import Button from "@/components/ui/button/Button";
 import Input from "@/components/form/input/InputField";
 import { TrashBinIcon, PencilIcon, CheckLineIcon, CloseLineIcon } from "@/icons";
 import ListSearch from "@/components/common/ListSearch";

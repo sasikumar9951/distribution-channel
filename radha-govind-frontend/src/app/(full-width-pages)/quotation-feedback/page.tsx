@@ -87,7 +87,7 @@ function FeedbackContent() {
           },
           body: JSON.stringify({
             token,
-            recipient_id: parseInt(recipientId),
+            recipient_id: Number.parseInt(recipientId),
             feedback_rating: feedbackType === "Reject" ? null : feedbackRating,
             feedback_comment: feedbackComment || null,
             feedback_type: feedbackType,

@@ -1,10 +1,5 @@
-const {
-  S3Client,
-  PutObjectCommand,
-  DeleteObjectCommand,
-  GetObjectCommand,
-} = require("@aws-sdk/client-s3");
-const stream = require("node:stream");
+import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import stream from "node:stream";
 
 const REGION = process.env.AWS_REGION || process.env.S3_REGION || "us-east-1";
 const BUCKET = process.env.S3_BUCKET;
@@ -66,4 +61,4 @@ function streamToBuffer(readable) {
   });
 }
 
-module.exports = { uploadToS3, deleteFromS3, streamFromS3 };
+export { uploadToS3, deleteFromS3, streamFromS3 };

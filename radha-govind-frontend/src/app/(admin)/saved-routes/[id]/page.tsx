@@ -34,7 +34,7 @@ export default function SavedRouteDetailPage() {
   }, [id]);
 
   const shareUrl = route?.share_token 
-    ? `${typeof window !== 'undefined' ? window.location.origin : ''}/share/${route.share_token}` 
+    ? `${typeof globalThis !== 'undefined' ? globalThis.location.origin : ''}/share/${route.share_token}` 
     : null;
 
   async function handleRegenerateToken() {

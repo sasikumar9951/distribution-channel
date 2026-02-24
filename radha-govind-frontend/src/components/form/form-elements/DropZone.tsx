@@ -5,7 +5,7 @@ import { useDropzone } from "react-dropzone";
 
 const DropzoneComponent: React.FC = () => {
   const onDrop = (acceptedFiles: File[]) => {
-    console.log("Files dropped:", acceptedFiles);
+    // Removed logging of user-controlled data for security
     // Handle file uploads here
   };
 

@@ -14,7 +14,7 @@ export default function InputGroup() {
     { code: "AU", label: "+61" },
   ];
   const handlePhoneNumberChange = (phoneNumber: string) => {
-    console.log("Updated phone number:", phoneNumber);
+    // Removed logging of user-controlled data for security
   };
   return (
     <ComponentCard title="Input Group">

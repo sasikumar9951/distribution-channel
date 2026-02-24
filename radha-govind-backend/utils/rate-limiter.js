@@ -154,8 +154,4 @@ const limiters = {
     }),
 };
 
-module.exports = {
-  RateLimiter,
-  createRateLimiter,
-  limiters,
-};
+export { RateLimiter, createRateLimiter, limiters };

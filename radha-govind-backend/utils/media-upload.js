@@ -3,11 +3,11 @@
  * Handles uploading quotation attachments to S3 and generating presigned URLs for Twilio
  */
 
-const { uploadToS3 } = require("./s3");
-const { GetObjectCommand, S3Client } = require("@aws-sdk/client-s3");
-const { getSignedUrl } = require("@aws-sdk/s3-request-presigner");
-const fs = require("node:fs");
-const path = require("node:path");
+import { uploadToS3 } from "./s3.js";
+import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import fs from "node:fs";
+import path from "node:path";
 
 const REGION = process.env.AWS_REGION || process.env.S3_REGION || "us-east-1";
 const BUCKET = process.env.S3_BUCKET;
@@ -158,7 +158,7 @@ function getMimeTypeFromExtension(ext) {
   return mimeTypes[ext.toLowerCase()] || "application/octet-stream";
 }
 
-module.exports = {
+export {
   generatePresignedUrl,
   uploadQuotationAttachmentToS3,
   uploadMultipleAttachmentsToS3,

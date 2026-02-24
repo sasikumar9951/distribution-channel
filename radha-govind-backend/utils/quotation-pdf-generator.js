@@ -3,9 +3,9 @@
  * Matches the "Specification Sheet" style with a clean, legal layout.
  */
 
-const PDFDocument = require("pdfkit");
-const fs = require("node:fs");
-const path = require("node:path");
+import PDFDocument from "pdfkit";
+import fs from "node:fs";
+import path from "node:path";
 
 /**
  * Generate a professional quotation PDF
@@ -313,4 +313,4 @@ async function generateQuotationPdf(data, logoPath) {
   });
 }
 
-module.exports = { generateQuotationPdf };
+export { generateQuotationPdf };

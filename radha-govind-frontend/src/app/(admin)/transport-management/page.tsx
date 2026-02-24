@@ -3,8 +3,6 @@ import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
-import Button from "@/components/ui/button/Button";
-import Label from "@/components/form/Label";
 import Select from "@/components/form/Select";
 import ListSearch from "@/components/common/ListSearch";
 
@@ -71,10 +69,10 @@ export default function FreightManagementPage()
         setOrders(data.data || []);
         setTotalPages(data.pagination.pages || 1);
       } else {
-        console.error("Failed to fetch orders");
+        // Failed to fetch orders
       }
     } catch (err) {
-      console.error(err);
+      // Error occurred
     } finally {
       setLoading(false);
     }
@@ -91,7 +89,7 @@ export default function FreightManagementPage()
         setStats(data);
       }
     } catch (err) {
-      console.error(err);
+      // Error occurred
     }
   }
 
@@ -108,7 +106,7 @@ export default function FreightManagementPage()
         setShowDetails(true);
       }
     } catch (err) {
-      console.error(err);
+      // Error occurred
     }
   }
 

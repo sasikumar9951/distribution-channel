@@ -1,9 +1,9 @@
-const express = require("express");
-const multer = require("multer");
-const path = require("node:path");
-const fs = require("node:fs");
-const { uploadToS3, deleteFromS3, streamFromS3 } = require("../utils/s3");
-const { limiters } = require("../utils/rate-limiter");
+import express from "express";
+import multer from "multer";
+import path from "node:path";
+import fs from "node:fs";
+import { uploadToS3, deleteFromS3, streamFromS3 } from "../utils/s3.js";
+import { limiters } from "../utils/rate-limiter.js";
 
 const router = express.Router();
 
@@ -15,7 +15,7 @@ const upload = multer({ storage });
  * Helper: Parse Excel rows from workbook
  */
 const parseExcelRows = async (buffer) => {
-  const ExcelJS = require("exceljs");
+  const ExcelJS = (await import("exceljs")).default;
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.load(buffer);
   const worksheet = workbook.getWorksheet(1);
@@ -33,14 +33,14 @@ const parseExcelRows = async (buffer) => {
   });
 
   return rows;
-}
+};
 
 /**
  * Helper: Extract product name from row with fallback columns
  */
 const extractProductName = (row) => {
   return row.name || row.Name || row["Product Name"];
-}
+};
 
 /**
  * Helper: Parse parameters safely
@@ -51,10 +51,13 @@ const parseParameters = (paramValue) => {
     return typeof paramValue === "string" ? JSON.parse(paramValue) : paramValue;
   } catch (e) {
     // Log error message only, avoid logging user data
-    console.warn('parseParameters: failed to parse JSON parameters:', e.message);
+    console.warn(
+      "parseParameters: failed to parse JSON parameters:",
+      e.message,
+    );
     return null;
   }
-}
+};
 
 /**
  * Helper: Build product values for insertion
@@ -73,7 +76,7 @@ const buildProductValues = (row) => {
     params ? JSON.stringify(params) : null,
     row.description || null,
   ];
-}
+};
 
 /**
  * Helper: Insert single product row
@@ -88,7 +91,11 @@ const insertProductRow = async (client, row, insertQuery, rowIndex) => {
   if (row.parameters) {
     const parsed = parseParameters(row.parameters);
     if (parsed === null) {
-      return { success: false, row: rowIndex + 1, reason: "Invalid JSON in 'parameters' field" };
+      return {
+        success: false,
+        row: rowIndex + 1,
+        reason: "Invalid JSON in 'parameters' field",
+      };
     }
   }
 
@@ -99,7 +106,7 @@ const insertProductRow = async (client, row, insertQuery, rowIndex) => {
   } catch (error) {
     return { success: false, row: rowIndex + 1, reason: error.message };
   }
-}
+};
 
 /**
  * Helper: Process all product rows
@@ -124,7 +131,7 @@ const processProductRows = async (client, rows) => {
   }
 
   return { inserted, failed };
-}
+};
 
 const productsRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
@@ -157,7 +164,9 @@ const productsRouterFactory = (pool) => {
         totalCount: Number.parseInt(countResult.rows[0].count || 0),
         page,
         limit,
-        totalPages: Math.ceil(Number.parseInt(countResult.rows[0].count || 0) / limit),
+        totalPages: Math.ceil(
+          Number.parseInt(countResult.rows[0].count || 0) / limit,
+        ),
       });
     } catch (err) {
       console.error("Error fetching products:", err);
@@ -195,137 +204,148 @@ const productsRouterFactory = (pool) => {
   });
 
   // POST: Create product with optional attachments
-  router.post("/", moderateLimiter, upload.array("attachments", 5), async (req, res) => {
-    try {
-      const {
-        name,
-        famous_name,
-        grade,
-        status,
-        status_from,
-        status_to,
-        parameters,
-        description,
-      } = req.body;
-
-      if (!name) {
-        return res.status(400).json({ error: "Product name is required" });
-      }
-
-      const client = await pool.connect();
-      await client.query("BEGIN");
-
+  router.post(
+    "/",
+    moderateLimiter,
+    upload.array("attachments", 5),
+    async (req, res) => {
       try {
-        // Parse parameters if string
-        let parsedParams = {};
-        if (parameters) {
-          try {
-            parsedParams =
-              typeof parameters === "string"
-                ? JSON.parse(parameters)
-                : parameters;
-          } catch (e) {
-            // Log error message only, avoid logging user data
-            console.warn('Failed to parse parameters:', e.message);
-            parsedParams = {};
-          }
+        const {
+          name,
+          famous_name,
+          grade,
+          status,
+          status_from,
+          status_to,
+          parameters,
+          description,
+        } = req.body;
+
+        if (!name) {
+          return res.status(400).json({ error: "Product name is required" });
         }
 
-        // Insert product
-        const productQuery = `
+        const client = await pool.connect();
+        await client.query("BEGIN");
+
+        try {
+          // Parse parameters if string
+          let parsedParams = {};
+          if (parameters) {
+            try {
+              parsedParams =
+                typeof parameters === "string"
+                  ? JSON.parse(parameters)
+                  : parameters;
+            } catch (e) {
+              // Log error message only, avoid logging user data
+              console.warn("Failed to parse parameters:", e.message);
+              parsedParams = {};
+            }
+          }
+
+          // Insert product
+          const productQuery = `
           INSERT INTO products (name, famous_name, grade, status, status_from, status_to, parameters, description)
           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
           RETURNING *
         `;
-        const productValues = [
-          name,
-          famous_name || null,
-          grade || null,
-          status || "Active",
-          status_from || null,
-          status_to || null,
-          JSON.stringify(parsedParams),
-          description || null,
-        ];
+          const productValues = [
+            name,
+            famous_name || null,
+            grade || null,
+            status || "Active",
+            status_from || null,
+            status_to || null,
+            JSON.stringify(parsedParams),
+            description || null,
+          ];
 
-        const productResult = await client.query(productQuery, productValues);
-        const productId = productResult.rows[0].id;
+          const productResult = await client.query(productQuery, productValues);
+          const productId = productResult.rows[0].id;
 
-        // Insert attachments if any (upload to S3)
-        if (req.files && req.files.length > 0) {
-          const attQuery = `
+          // Insert attachments if any (upload to S3)
+          if (req.files && req.files.length > 0) {
+            const attQuery = `
             INSERT INTO product_attachments (product_id, file_name, file_path, file_type, file_size)
             VALUES ($1, $2, $3, $4, $5)
           `;
 
-          for (const file of req.files) {
-            const key = `products/${Date.now()}-${Math.random()
-              .toString(36)
-              .substring(7)}-${file.originalname}`;
-            // upload buffer to s3
-            await uploadToS3(file.buffer, key, file.mimetype);
-            await client.query(attQuery, [
-              productId,
-              file.originalname,
-              key,
-              file.mimetype,
-              file.size,
-            ]);
+            for (const file of req.files) {
+              const key = `products/${Date.now()}-${Math.random()
+                .toString(36)
+                .substring(7)}-${file.originalname}`;
+              // upload buffer to s3
+              await uploadToS3(file.buffer, key, file.mimetype);
+              await client.query(attQuery, [
+                productId,
+                file.originalname,
+                key,
+                file.mimetype,
+                file.size,
+              ]);
+            }
           }
+
+          await client.query("COMMIT");
+          client.release();
+
+          res.status(201).json({
+            message: "Product created successfully!",
+            product: productResult.rows[0],
+          });
+        } catch (dbErr) {
+          await client.query("ROLLBACK");
+          client.release();
+          throw dbErr;
         }
-
-        await client.query("COMMIT");
-        client.release();
-
-        res.status(201).json({
-          message: "Product created successfully!",
-          product: productResult.rows[0],
-        });
-      } catch (dbErr) {
-        await client.query("ROLLBACK");
-        client.release();
-        throw dbErr;
+      } catch (err) {
+        console.error("Error creating product:", err);
+        res.status(500).json({ error: err.message });
       }
-    } catch (err) {
-      console.error("Error creating product:", err);
-      res.status(500).json({ error: err.message });
-    }
-  });
+    },
+  );
 
   // POST: Bulk upload products from Excel/CSV
-  router.post("/upload-excel", moderateLimiter, upload.single("file"), async (req, res) => {
-    try {
-      if (!req.file) return res.status(400).json({ error: "No file uploaded" });
-
-      // Parse Excel rows
-      const rows = await parseExcelRows(req.file.buffer);
-      if (!Array.isArray(rows) || rows.length === 0) {
-        return res.status(400).json({ error: "No rows found in file" });
-      }
-
-      // Begin transaction and process rows
-      const client = await pool.connect();
-      await client.query("BEGIN");
+  router.post(
+    "/upload-excel",
+    moderateLimiter,
+    upload.single("file"),
+    async (req, res) => {
       try {
-        const { inserted, failed } = await processProductRows(client, rows);
-        await client.query("COMMIT");
-        client.release();
+        if (!req.file)
+          return res.status(400).json({ error: "No file uploaded" });
 
-        return res.json({
-          message: "Upload completed",
-          inserted: inserted.length,
-          failed,
-        });
-      } catch (e) {
-        await client.query("ROLLBACK");
-        client.release();
-        throw e;
+        // Parse Excel rows
+        const rows = await parseExcelRows(req.file.buffer);
+        if (!Array.isArray(rows) || rows.length === 0) {
+          return res.status(400).json({ error: "No rows found in file" });
+        }
+
+        // Begin transaction and process rows
+        const client = await pool.connect();
+        await client.query("BEGIN");
+        try {
+          const { inserted, failed } = await processProductRows(client, rows);
+          await client.query("COMMIT");
+          client.release();
+
+          return res.json({
+            message: "Upload completed",
+            inserted: inserted.length,
+            failed,
+          });
+        } catch (e) {
+          await client.query("ROLLBACK");
+          client.release();
+          throw e;
+        }
+      } catch (err) {
+        console.error("Error uploading excel:", err);
+        res.status(500).json({ error: err.message });
       }
-    } catch (err) {
-      console.error("Error uploading excel:", err);
-      res.status(500).json({ error: err.message });
-    }
-  });
+    },
+  );
 
   // GET: Export all products as Excel
   router.get("/export", moderateLimiter, async (req, res) => {
@@ -402,7 +422,7 @@ const productsRouterFactory = (pool) => {
               : parameters;
         } catch (e) {
           // Log error message only, avoid logging user data
-          console.warn('Failed to parse parameters:', e.message);
+          console.warn("Failed to parse parameters:", e.message);
           parsedParams = {};
         }
       }
@@ -476,7 +496,7 @@ const productsRouterFactory = (pool) => {
             await deleteFromS3(att.file_path);
           } catch (e) {
             // Log error message only, avoid logging user data
-            console.warn('Failed to delete from S3:', e.message);
+            console.warn("Failed to delete from S3:", e.message);
           }
         }
       }
@@ -496,87 +516,95 @@ const productsRouterFactory = (pool) => {
   });
 
   // DELETE: Remove single attachment
-  router.delete("/:id/attachments/:attId", moderateLimiter, async (req, res) => {
-    try {
-      const { id, attId } = req.params;
-      const client = await pool.connect();
-
-      // Fetch attachment
-      const result = await client.query(
-        "SELECT * FROM product_attachments WHERE id = $1 AND product_id = $2",
-        [attId, id],
-      );
-
-      if (result.rows.length === 0) {
-        client.release();
-        return res.status(404).json({ message: "Attachment not found" });
-      }
-
-      const attachment = result.rows[0];
-
-      // Delete from DB
-      await client.query("DELETE FROM product_attachments WHERE id = $1", [
-        attId,
-      ]);
-      client.release();
-
-      // Delete from S3
+  router.delete(
+    "/:id/attachments/:attId",
+    moderateLimiter,
+    async (req, res) => {
       try {
-        if (attachment.file_path) {
-          await deleteFromS3(attachment.file_path);
-        }
-      } catch (e) {
-        console.warn(
-          `Failed to delete S3 object ${attachment.file_path}:`,
-          e.message,
-        );
-      }
+        const { id, attId } = req.params;
+        const client = await pool.connect();
 
-      res.json({
-        message: "Attachment deleted",
-        attachment,
-      });
-    } catch (err) {
-      console.error("Error deleting attachment:", err);
-      res.status(500).json({ error: err.message });
-    }
-  });
+        // Fetch attachment
+        const result = await client.query(
+          "SELECT * FROM product_attachments WHERE id = $1 AND product_id = $2",
+          [attId, id],
+        );
+
+        if (result.rows.length === 0) {
+          client.release();
+          return res.status(404).json({ message: "Attachment not found" });
+        }
+
+        const attachment = result.rows[0];
+
+        // Delete from DB
+        await client.query("DELETE FROM product_attachments WHERE id = $1", [
+          attId,
+        ]);
+        client.release();
+
+        // Delete from S3
+        try {
+          if (attachment.file_path) {
+            await deleteFromS3(attachment.file_path);
+          }
+        } catch (e) {
+          console.warn(
+            `Failed to delete S3 object ${attachment.file_path}:`,
+            e.message,
+          );
+        }
+
+        res.json({
+          message: "Attachment deleted",
+          attachment,
+        });
+      } catch (err) {
+        console.error("Error deleting attachment:", err);
+        res.status(500).json({ error: err.message });
+      }
+    },
+  );
 
   // GET: Download attachment
-  router.get("/:id/attachments/:attId/download", lenientLimiter, async (req, res) => {
-    try {
-      const { id, attId } = req.params;
-      const client = await pool.connect();
-
-      const result = await client.query(
-        "SELECT * FROM product_attachments WHERE id = $1 AND product_id = $2",
-        [attId, id],
-      );
-
-      client.release();
-
-      if (result.rows.length === 0) {
-        return res.status(404).json({ message: "Attachment not found" });
-      }
-
-      const attachment = result.rows[0];
-
-      // Stream file from S3
+  router.get(
+    "/:id/attachments/:attId/download",
+    lenientLimiter,
+    async (req, res) => {
       try {
-        res.setHeader(
-          "Content-Disposition",
-          `attachment; filename="${attachment.file_name}"`,
+        const { id, attId } = req.params;
+        const client = await pool.connect();
+
+        const result = await client.query(
+          "SELECT * FROM product_attachments WHERE id = $1 AND product_id = $2",
+          [attId, id],
         );
-        await streamFromS3(attachment.file_path, res);
-      } catch (e) {
-        console.error("Error streaming from S3:", e.message);
-        return res.status(500).json({ message: "Failed to download file" });
+
+        client.release();
+
+        if (result.rows.length === 0) {
+          return res.status(404).json({ message: "Attachment not found" });
+        }
+
+        const attachment = result.rows[0];
+
+        // Stream file from S3
+        try {
+          res.setHeader(
+            "Content-Disposition",
+            `attachment; filename="${attachment.file_name}"`,
+          );
+          await streamFromS3(attachment.file_path, res);
+        } catch (e) {
+          console.error("Error streaming from S3:", e.message);
+          return res.status(500).json({ message: "Failed to download file" });
+        }
+      } catch (err) {
+        console.error("Error downloading attachment:", err);
+        res.status(500).json({ error: err.message });
       }
-    } catch (err) {
-      console.error("Error downloading attachment:", err);
-      res.status(500).json({ error: err.message });
-    }
-  });
+    },
+  );
 
   // ============================================
   // DAILY PRICE UPDATE BROADCAST
@@ -738,4 +766,4 @@ const productsRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = productsRouterFactory;
+export default productsRouterFactory;

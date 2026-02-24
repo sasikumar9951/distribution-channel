@@ -1,5 +1,5 @@
-const express = require("express");
-const { limiters } = require("../utils/rate-limiter");
+import express from "express";
+import { limiters } from "../utils/rate-limiter.js";
 const router = express.Router();
 
 const transportRouterFactory = (pool) => {
@@ -145,4 +145,4 @@ const transportRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = transportRouterFactory;
+export default transportRouterFactory;

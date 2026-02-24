@@ -1,9 +1,10 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
-const { Pool } = require("pg");
-const { initializeReminderScheduler } = require("./utils/reminder-scheduler");
-const { loadScheduledJobsFromDatabase } = require("./utils/scheduler");
+import dotenv from "dotenv";
+dotenv.config();
+import express from "express";
+import cors from "cors";
+import { Pool } from "pg";
+import { initializeReminderScheduler } from "./utils/reminder-scheduler.js";
+import { loadScheduledJobsFromDatabase } from "./utils/scheduler.js";
 
 const app = express();
 const port = 5000;
@@ -41,25 +42,41 @@ app.get("/test-db", async (req, res) => {
 });
 
 // 3. Import Routes
-const freightRouter = require("./routes/freight")(pool);
-const partyRouter = require("./routes/party")(pool);
-const transportRouter = require("./routes/transport")(pool);
-const plantRouter = require("./routes/plant")(pool);
-const masterDataRouter = require("./routes/master-data")(pool);
-// mount the downloadCsv router as well (secure whitelist is handled inside)
-const masterDataDownloadRouter = require("./routes/master-data").downloadCsv(
-  pool
-);
-const productsRouter = require("./routes/products")(pool);
-const authRouter = require("./routes/auth")(pool);
-const savedRoutesRouter = require("./routes/saved-routes")(pool);
-const dashboardRouter = require("./routes/dashboard")(pool);
-const mailMonitorRouter = require("./routes/mail-monitor")(pool);
-const quotationRouter = require("./routes/quotation")(pool); // NEW IMPORT
-const freightManagementRouter = require("./routes/freight-management")(pool); // NEW IMPORT
-const analyticsRouter = require("./routes/analytics")(pool); // NEW IMPORT
-const adminPricingRouter = require("./routes/admin-pricing")(pool);
-const twilioWebhookRouter = require("./routes/twilio-webhook")(pool); // NEW IMPORT
+// (All routers are now imported dynamically below for ES module compatibility)
+
+// Dynamic import for ES module compatibility
+const freightModule = await import("./routes/freight.js");
+const partyModule = await import("./routes/party.js");
+const transportModule = await import("./routes/transport.js");
+const plantModule = await import("./routes/plant.js");
+const masterDataModule = await import("./routes/master-data.js");
+const productsModule = await import("./routes/products.js");
+const authModule = await import("./routes/auth.js");
+const savedRoutesModule = await import("./routes/saved-routes.js");
+const dashboardModule = await import("./routes/dashboard.js");
+const mailMonitorModule = await import("./routes/mail-monitor.js");
+const quotationModule = await import("./routes/quotation.js");
+const freightManagementModule = await import("./routes/freight-management.js");
+const analyticsModule = await import("./routes/analytics.js");
+const adminPricingModule = await import("./routes/admin-pricing.js");
+const twilioWebhookModule = await import("./routes/twilio-webhook.js");
+
+const freightRouter = freightModule.default(pool);
+const partyRouter = partyModule.default(pool);
+const transportRouter = transportModule.default(pool);
+const plantRouter = plantModule.default(pool);
+const masterDataRouter = masterDataModule.default(pool);
+const masterDataDownloadRouter = masterDataModule.downloadCsv(pool);
+const productsRouter = productsModule.default(pool);
+const authRouter = authModule.default(pool);
+const savedRoutesRouter = savedRoutesModule.default(pool);
+const dashboardRouter = dashboardModule.default(pool);
+const mailMonitorRouter = mailMonitorModule.default(pool);
+const quotationRouter = quotationModule.default(pool);
+const freightManagementRouter = freightManagementModule.default(pool);
+const analyticsRouter = analyticsModule.default(pool);
+const adminPricingRouter = adminPricingModule.default(pool);
+const twilioWebhookRouter = twilioWebhookModule.default(pool);
 
 // 4. Use Routes
 app.use("/api/freight", freightRouter);
@@ -82,7 +99,7 @@ app.use("/api/twilio", twilioWebhookRouter); // NEW ROUTE
 app.get("/check-columns", async (req, res) => {
   try {
     const result = await pool.query(
-      "SELECT column_name FROM information_schema.columns WHERE table_name = 'freight_list'"
+      "SELECT column_name FROM information_schema.columns WHERE table_name = 'freight_list'",
     );
     res.json(result.rows.map((row) => row.column_name));
   } catch (err) {

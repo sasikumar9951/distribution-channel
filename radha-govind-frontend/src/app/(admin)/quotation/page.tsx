@@ -157,7 +157,7 @@ function QuotationContent() {
                 recipient_phone: whatsappPhone,
                 recipient_name: clientName,
                 recipient_email: toEmail,
-                quotation_link: window.location.origin,
+                quotation_link: globalThis.location.origin,
               }),
             }
           );
@@ -335,7 +335,7 @@ function QuotationContent() {
                         min="1"
                         value={reminderDays}
                         onChange={(e) =>
-                          setReminderDays(parseInt(e.target.value))
+                          setReminderDays(Number.parseInt(e.target.value))
                         }
                       />
                     </div>

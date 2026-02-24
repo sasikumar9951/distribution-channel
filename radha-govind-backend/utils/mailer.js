@@ -1,4 +1,4 @@
-const nodemailer = require("nodemailer");
+import nodemailer from "nodemailer";
 
 // Create transporter using OAuth2 for Gmail if credentials are present,
 // otherwise fallback to plain SMTP using SMTP_USER and SMTP_PASS env vars.
@@ -193,4 +193,4 @@ async function sendMail(
   }
 }
 
-module.exports = { sendMail, getTransporter };
+export { sendMail, getTransporter };

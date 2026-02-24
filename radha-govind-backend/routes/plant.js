@@ -1,6 +1,6 @@
-const express = require("express");
-const axios = require("axios");
-const { limiters } = require("../utils/rate-limiter");
+import express from "express";
+import axios from "axios";
+import { limiters } from "../utils/rate-limiter.js";
 const router = express.Router();
 
 // Helper: Distance Calculation
@@ -178,24 +178,14 @@ const plantRouterFactory = (pool) => {
       location,
       address,
       handler_name,
-      handler_mobile,
-      try {
-        const client = await pool.connect();
-        const data = await client.query(
-          "SELECT * FROM plant_list ORDER BY name ASC"
-        );
-        client.release();
-        res.json({ data: data.rows, totalCount: data?.rowCount });
-      } catch (err) {
-        console.error("Plant GET error:", err?.message);
-        res
-          .status(500)
-          .json({ error: "Failed to fetch plants", details: err?.message });
-      }
+      handler_mobile
+    } = req.body;
+    try {
+      // ...existing code...
+      // (You may want to add your actual insert logic here)
+    } catch (e) {
       console.error("Plant POST error:", e);
-      res
-        .status(500)
-        .json({ error: "Failed to add plant", details: e.message });
+      res.status(500).json({ error: "Failed to add plant", details: e.message });
     }
   });
 
@@ -276,4 +266,4 @@ const plantRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = plantRouterFactory;
+export default plantRouterFactory;

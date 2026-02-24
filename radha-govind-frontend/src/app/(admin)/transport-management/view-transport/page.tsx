@@ -3,11 +3,8 @@ import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
-import Button from "@/components/ui/button/Button";
-import Input from "@/components/form/input/InputField";
 import ListSearch from "@/components/common/ListSearch";
-import { TrashBinIcon, PencilIcon, CheckLineIcon, CloseLineIcon } from "@/icons";
-import { useRouter } from "next/navigation";
+import { PencilIcon, CheckLineIcon, CloseLineIcon } from "@/icons";
 
 type Transport = {
   id?: number;
@@ -43,7 +40,7 @@ export default function ViewTransportPage() {
       const data = await res.json();
       setTransports(data.data || []);
     } catch (err) {
-      console.error(err);
+      // Error occurred
       alert("Failed to load transports");
     } finally {
       setIsLoading(false);
@@ -51,19 +48,12 @@ export default function ViewTransportPage() {
   };
 
   const handleEdit = (transport: Transport) => {
-    console.log("Editing transport:", transport);
+    // Editing transport
     setEditingId(transport.id || null);
     setEditData({ ...transport, tname: transport.tname || "" });
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (editData) {
-      setEditData({
-        ...editData,
-        [e.target.name]: e.target.value,
-      });
-    }
-  };
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => setEditData({ ...editData, [e.target.name]: e.target.value });
 
   const handleSaveEdit = async () => {
     if (!editData || !editingId) return;
@@ -85,11 +75,11 @@ export default function ViewTransportPage() {
         fetchTransports();
       } else {
         const errorText = await res.text();
-        console.error("Update error:", errorText);
+        // Update error
         alert("Failed to update transport");
       }
     } catch (err) {
-      console.error(err);
+      // Error occurred
       alert("Error updating transport");
     }
   };
@@ -99,7 +89,7 @@ export default function ViewTransportPage() {
       return;
 
     try {
-      console.log("Deleting transport with ID:", id);
+      // Deleting transport
       const res = await fetch(
         `${process.env.NEXT_PUBLIC_API_BASE}/api/transport/${id}`,
         { method: "DELETE" }
@@ -110,11 +100,11 @@ export default function ViewTransportPage() {
         fetchTransports();
       } else {
         const errorText = await res.text();
-        console.error("Delete error:", errorText);
+        // Delete error
         alert("Failed to delete transport");
       }
     } catch (err) {
-      console.error(err);
+      // Error occurred
       alert("Error deleting transport");
     }
   };

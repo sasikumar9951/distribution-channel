@@ -119,14 +119,14 @@ export default function PartySectionPage() {
           <Button 
             size="sm" 
             startIcon={<PlusIcon />} 
-            onClick={() => window.location.href = '/admin/party-section/add-party'}
+            onClick={() => globalThis.location.href = '/admin/party-section/add-party'}
           >
             Add Party
           </Button>
           <Button 
             size="sm" 
             variant="outline"
-            onClick={() => window.location.href = '/admin/party-section/view-party'}
+            onClick={() => globalThis.location.href = '/admin/party-section/view-party'}
           >
             View All Parties
           </Button>
@@ -178,7 +178,7 @@ export default function PartySectionPage() {
                 ) : (
                   partyData.map((party, index) => (
                     <tr 
-                      key={index} 
+                      key={party.id || index} 
                       className="border-b border-gray-200 dark:border-gray-800"
                     >
                       <td className="px-5 py-4">{party.pname}</td>

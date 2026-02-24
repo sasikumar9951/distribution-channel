@@ -1,10 +1,15 @@
-const express = require("express");
-const axios = require("axios");
+import express from "express";
+import axios from "axios";
 const router = express.Router();
-const { limiters } = require("../utils/rate-limiter");
+import { limiters } from "../utils/rate-limiter.js";
 // 1. IMPORT REQUIRED MODULES FOR PYTHON EXECUTION
-const { spawn } = require("node:child_process");
-const path = require("node:path");
+import { spawn } from "node:child_process";
+import path from "node:path";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const freightRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
@@ -68,11 +73,11 @@ const freightRouterFactory = (pool) => {
   });
 
   // --- NEW: CHECK HISTORY (Priority 1 Logic - with Smart Fallback) ---
-// --- NEW: CHECK HISTORY (Priority 1 Logic - with Smart First-Word Fallback) ---
+  // --- NEW: CHECK HISTORY (Priority 1 Logic - with Smart First-Word Fallback) ---
   router.get("/history", lenientLimiter, async (req, res) => {
     const { destination } = req.query;
 
-      // console.log("🔍 History API called");
+    // console.log("🔍 History API called");
 
     if (!destination) return res.json({ found: false });
 
@@ -92,7 +97,7 @@ const freightRouterFactory = (pool) => {
 
       // 2. Second Attempt: Smart Fallback (First Word Match)
       if (result.rows.length === 0) {
-          // console.log("⚠️ No direct match. Trying Smart Fallback");
+        // console.log("⚠️ No direct match. Trying Smart Fallback");
 
         // Logic: "Suguna Foods Pvt Ltd" -> "Suguna"
         // இது "Food" vs "Foods" போன்ற பிரச்சனைகளை சரிசெய்யும்.
@@ -101,7 +106,7 @@ const freightRouterFactory = (pool) => {
 
         // பாதுகாப்புக்கு: 3 எழுத்துக்கு மேல் இருந்தால் மட்டும் தேடு (e.g. "The" போன்றவற்றை தவிர்க்க)
         if (firstWord.length > 3) {
-            // console.log("🔎 Searching for First Word:", firstWord);
+          // console.log("🔎 Searching for First Word:", firstWord);
           const fallbackQuery = `
                   SELECT * FROM freight_list 
                   WHERE "toParty" ILIKE $1 
@@ -114,11 +119,11 @@ const freightRouterFactory = (pool) => {
 
       client.release();
 
-        // console.log(`✅ History API search completed`);
+      // console.log(`✅ History API search completed`);
 
       if (result.rows.length > 0) {
         const record = result.rows[0];
-          // console.log("🎉 Match Found!");
+        // console.log("🎉 Match Found!");
 
         res.json({
           found: true,
@@ -137,7 +142,7 @@ const freightRouterFactory = (pool) => {
           },
         });
       } else {
-          // console.log("❌ Still No Match Found");
+        // console.log("❌ Still No Match Found");
         res.json({ found: false });
       }
     } catch (err) {
@@ -163,16 +168,16 @@ const freightRouterFactory = (pool) => {
       // Default distance to 0 if not provided
       const distanceValue = distance || 0;
 
-        // console.log("POST /api/freight called with:", {
-        fDate,
-        fromParty,
-        toParty,
-        transportName,
-        items,
-        itemsQty,
-        pmt,
-        distance: distanceValue,
-      });
+      // console.log("POST /api/freight called with:", {
+      //   fDate,
+      //   fromParty,
+      //   toParty,
+      //   transportName,
+      //   items,
+      //   itemsQty,
+      //   pmt,
+      //   distance: distanceValue,
+      // });
 
       const client = await pool.connect();
       const result = await client.query(
@@ -192,7 +197,7 @@ const freightRouterFactory = (pool) => {
       );
       client.release();
 
-        // console.log("Inserted freight:", result.rows[0]);
+      // console.log("Inserted freight:", result.rows[0]);
       res.status(201).json({
         success: true,
         message: "Freight added successfully",
@@ -346,7 +351,6 @@ const freightRouterFactory = (pool) => {
         "freight_model_ml.py"
       );
       const modelPath = path.join(__dirname, "..", "model.joblib");
-      const fs = require("node:fs");
 
       // Check if model exists; if so, use ML prediction, else use rule-based
       if (fs.existsSync(modelPath)) {
@@ -426,7 +430,7 @@ const freightRouterFactory = (pool) => {
     fuelPrice,
     driverWage,
     tripExpenses
-  ) {
+  ) => {
     const rates = {
       "Standard Truck": 50,
       Container: 80,
@@ -445,7 +449,7 @@ const freightRouterFactory = (pool) => {
     try {
       // lgtm [cs/missing-rate-limiting] - Route is protected by moderateLimiter middleware at line 451
       const { id } = req.params;
-        // console.log("DELETE /api/freight/:id called with id =", id);
+      // console.log("DELETE /api/freight/:id called with id =", id);
 
       const client = await pool.connect();
       const result = await client.query(
@@ -454,7 +458,7 @@ const freightRouterFactory = (pool) => {
       );
       client.release();
 
-        // console.log("DELETE result:", result.rowCount, "rows affected");
+      // console.log("DELETE result:", result.rowCount, "rows affected");
 
       if (!result || result.rowCount === 0) {
         console.warn("Freight not found for id:", id);
@@ -483,17 +487,17 @@ const freightRouterFactory = (pool) => {
         distance,
       } = req.body;
 
-        // console.log("PUT /api/freight/:id called with id =", id);
-        // console.log("Update data:", {
-        fDate,
-        fromParty,
-        toParty,
-        transportName,
-        items,
-        itemsQty,
-        pmt,
-        distance,
-      });
+      // console.log("PUT /api/freight/:id called with id =", id);
+      // console.log("Update data:", {
+      //   fDate,
+      //   fromParty,
+      //   toParty,
+      //   transportName,
+      //   items,
+      //   itemsQty,
+      //   pmt,
+      //   distance,
+      // });
 
       const client = await pool.connect();
       const result = await client.query(
@@ -522,14 +526,14 @@ const freightRouterFactory = (pool) => {
       );
       client.release();
 
-        // console.log("UPDATE result:", result.rowCount, "rows affected");
+      // console.log("UPDATE result:", result.rowCount, "rows affected");
 
       if (!result || result.rowCount === 0) {
         console.warn("Freight not found for id:", id);
         return res.status(404).json({ message: "Freight not found", id });
       }
 
-        // console.log("Updated freight:", result.rows[0]);
+      // console.log("Updated freight:", result.rows[0]);
       res.json({
         success: true,
         message: "Updated successfully",
@@ -544,4 +548,4 @@ const freightRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = freightRouterFactory;
+export default freightRouterFactory;

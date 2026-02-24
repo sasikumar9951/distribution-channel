@@ -5,7 +5,7 @@ import Switch from "../switch/Switch";
 
 export default function ToggleSwitch() {
   const handleSwitchChange = (checked: boolean) => {
-    console.log("Switch is now:", checked ? "ON" : "OFF");
+    // Removed logging of user-controlled data for security
   };
   return (
     <ComponentCard title="Toggle switch input">

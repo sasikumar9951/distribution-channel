@@ -1,29 +1,21 @@
-const express = require("express");
-const multer = require("multer");
-const path = require("node:path");
-const fs = require("node:fs");
-const { sendMail } = require("../utils/mailer");
-const PDFDocument = require("pdfkit");
-const { generateQuotationPdf } = require("../utils/quotation-pdf-generator");
-const {
-  scheduleQuotation,
-  executeQuotationSend,
-  cancelScheduledQuotation,
-  getActiveJobs,
-} = require("../utils/scheduler");
-const { createReminder } = require("../utils/reminder-scheduler");
-const { sendQuotationViaWhatsApp } = require("../utils/twilio");
-const { uploadMultipleAttachmentsToS3 } = require("../utils/media-upload");
-const { uploadToS3 } = require("../utils/s3");
-const {
-  createFeedbackToken,
-  verifyFeedbackToken,
-  markFeedbackSubmitted,
-  buildFeedbackUrl,
-  getTokenStatus,
-} = require("../utils/tokens");
-const { generatePresignedUrl } = require("../utils/media-upload");
-const { limiters } = require("../utils/rate-limiter");
+import express from "express";
+import multer from "multer";
+import path from "node:path";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+import { sendMail } from "../utils/mailer.js";
+import PDFDocument from "pdfkit";
+import { generateQuotationPdf } from "../utils/quotation-pdf-generator.js";
+import { scheduleQuotation, executeQuotationSend, cancelScheduledQuotation, getActiveJobs } from "../utils/scheduler.js";
+import { createReminder } from "../utils/reminder-scheduler.js";
+import { sendQuotationViaWhatsApp } from "../utils/twilio.js";
+import { uploadMultipleAttachmentsToS3, generatePresignedUrl } from "../utils/media-upload.js";
+import { uploadToS3 } from "../utils/s3.js";
+import { createFeedbackToken, verifyFeedbackToken, markFeedbackSubmitted, buildFeedbackUrl, getTokenStatus } from "../utils/tokens.js";
+import { limiters } from "../utils/rate-limiter.js";
 
 const quotationRouterFactory = (pool) => {
   const router = express.Router();
@@ -64,8 +56,7 @@ const quotationRouterFactory = (pool) => {
     if (!ALLOWED_MIME_TYPES.includes(file.mimetype)) {
       return cb(
         new Error(
-          `File type ${
-            file.mimetype
+          `File type ${file.mimetype
           } is not allowed. Allowed types: ${ALLOWED_MIME_TYPES.join(", ")}`
         )
       );
@@ -129,13 +120,13 @@ const quotationRouterFactory = (pool) => {
         const parsedRecipients =
           typeof recipients === "string"
             ? (() => {
-                try {
-                  return JSON.parse(recipients);
-                } catch (e) {
-                  console.warn('Failed to parse recipients:', e.message);
-                  return [];
-                }
-              })()
+              try {
+                return JSON.parse(recipients);
+              } catch (e) {
+                console.warn('Failed to parse recipients:', e.message);
+                return [];
+              }
+            })()
             : recipients || [];
 
         await client.query("BEGIN");
@@ -176,8 +167,7 @@ const quotationRouterFactory = (pool) => {
               );
             }
             console.log(
-              `✅ Reusing existing recipient: ID ${recipientId} for ${
-                recipientEmail || recipientPhone
+              `✅ Reusing existing recipient: ID ${recipientId} for ${recipientEmail || recipientPhone
               }`
             );
           } else {
@@ -188,8 +178,7 @@ const quotationRouterFactory = (pool) => {
             );
             // Removed useless assignment to recipientId
             console.log(
-              `✅ Created new recipient: ID ${recipientId} for ${
-                recipientEmail || recipientPhone
+              `✅ Created new recipient: ID ${recipientId} for ${recipientEmail || recipientPhone
               }`
             );
           }
@@ -413,14 +402,14 @@ const quotationRouterFactory = (pool) => {
         const parsedRecipients =
           typeof recipients === "string"
             ? (() => {
-                try {
-                  return JSON.parse(recipients);
-                } catch (e) {
-                  return recipients
-                    .split(",")
-                    .map((s) => ({ email: s.trim() }));
-                }
-              })()
+              try {
+                return JSON.parse(recipients);
+              } catch (e) {
+                return recipients
+                  .split(",")
+                  .map((s) => ({ email: s.trim() }));
+              }
+            })()
             : recipients || [];
 
         if (!parsedRecipients || parsedRecipients.length === 0) {
@@ -584,8 +573,7 @@ const quotationRouterFactory = (pool) => {
           );
 
           console.log(
-            `✅ PDF generated successfully: ${
-              pdfBuffer ? pdfBuffer.length : 0
+            `✅ PDF generated successfully: ${pdfBuffer ? pdfBuffer.length : 0
             } bytes`
           );
 
@@ -1688,4 +1676,4 @@ const quotationRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = quotationRouterFactory;
+export default quotationRouterFactory;

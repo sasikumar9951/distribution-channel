@@ -1,7 +1,7 @@
-const express = require("express");
-const axios = require("axios");
+import express from "express";
+import axios from "axios";
 const router = express.Router();
-const { limiters } = require("../utils/rate-limiter");
+import { limiters } from "../utils/rate-limiter.js";
 
 // ...existing code...
 const partyRouterFactory = (pool) => {
@@ -315,4 +315,4 @@ const partyRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = partyRouterFactory;
+export default partyRouterFactory;

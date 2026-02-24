@@ -1,7 +1,7 @@
-const cron = require("node-cron");
-const path = require("node:path");
-const fs = require("node:fs");
-const { sendMail } = require("./mailer");
+import cron from "node-cron";
+import path from "node:path";
+import fs from "node:fs";
+import { sendMail } from "./mailer.js";
 
 // In-memory job store (in production, use database or external job queue)
 const activeJobs = new Map();
@@ -295,7 +295,7 @@ async function loadScheduledJobsFromDatabase(pool) {
   }
 }
 
-module.exports = {
+export {
   scheduleQuotation,
   executeQuotationSend,
   cancelScheduledQuotation,

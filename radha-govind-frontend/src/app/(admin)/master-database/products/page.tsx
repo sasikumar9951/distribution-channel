@@ -114,8 +114,8 @@ export default function ProductsPage() {
       formDataToSend.append("description", formData.description);
 
       if (files) {
-        for (let i = 0; i < files.length; i++) {
-          formDataToSend.append("attachments", files[i]);
+        for (const file of files) {
+          formDataToSend.append("attachments", file);
         }
       }
 
@@ -263,14 +263,14 @@ export default function ProductsPage() {
                   return alert('Export failed: ' + (err.error || JSON.stringify(err)));
                 }
                 const blob = await res.blob();
-                const url = window.URL.createObjectURL(blob);
+                const url = globalThis.URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
                 a.download = `products_export_${Date.now()}.xlsx`;
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                window.URL.revokeObjectURL(url);
+                globalThis.URL.revokeObjectURL(url);
               } catch (e) {
                 console.error(e);
                 alert('Export failed');
@@ -382,7 +382,7 @@ export default function ProductsPage() {
                   <div className="flex items-center gap-1">
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                       <button
-                        key={p}
+                        key={product.id || p}
                         onClick={() => setPage(p)}
                         className={`px-3 py-1 rounded text-sm font-medium transition ${
                           p === page

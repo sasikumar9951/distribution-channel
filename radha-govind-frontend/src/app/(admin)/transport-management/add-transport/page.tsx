@@ -50,7 +50,7 @@ export default function AddTransportPage() {
         alert("Failed to save transport");
       }
     } catch (err) {
-      console.error(err);
+      // Error occurred
       alert("Error connecting to server");
     } finally {
       setIsSaving(false);

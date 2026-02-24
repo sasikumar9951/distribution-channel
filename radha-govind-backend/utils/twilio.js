@@ -1,4 +1,4 @@
-const twilio = require("twilio");
+import twilio from "twilio";
 
 let client = null;
 
@@ -174,7 +174,42 @@ async function sendQuotationViaWhatsApp(
   }
 }
 
-module.exports = {
+/**
+ * Update the delivery status of a WhatsApp message in the database
+ */
+async function updateWhatsAppDeliveryStatus(messageSid, messageStatus, pool) {
+  try {
+    const client = await pool.connect();
+    try {
+      await client.query(
+        `UPDATE quotation_whatsapp_sends 
+         SET status=$1, delivery_status_updated_at=NOW()
+         WHERE twilio_message_sid=$2`,
+        [messageStatus, messageSid]
+      );
+    } finally {
+      client.release();
+    }
+  } catch (err) {
+    console.error("Error updating WhatsApp delivery status:", err.message);
+  }
+}
+
+/**
+ * Verify Twilio webhook signature to ensure request came from Twilio
+ */
+function verifyTwilioWebhookSignature(url, params, signature) {
+  const authToken = process.env.TWILIO_AUTH_TOKEN;
+  if (!authToken) {
+    console.warn("TWILIO_AUTH_TOKEN not set, skipping signature verification.");
+    return true; // Or throw error based on your security requirements
+  }
+  return twilio.validateRequest(authToken, signature, url, params);
+}
+
+export {
   getTwilioClient,
   sendQuotationViaWhatsApp,
+  updateWhatsAppDeliveryStatus,
+  verifyTwilioWebhookSignature,
 };

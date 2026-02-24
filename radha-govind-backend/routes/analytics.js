@@ -1,6 +1,6 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { limiters } = require("../utils/rate-limiter");
+import { limiters } from "../utils/rate-limiter.js";
 
 /**
  * Analytics Routes
@@ -507,4 +507,4 @@ const analyticsRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = analyticsRouterFactory;
+export default analyticsRouterFactory;

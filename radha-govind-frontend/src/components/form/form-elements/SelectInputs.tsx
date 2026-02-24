@@ -16,7 +16,7 @@ export default function SelectInputs() {
   const [selectedValues, setSelectedValues] = useState<string[]>([]);
 
   const handleSelectChange = (value: string) => {
-    console.log("Selected value:", value);
+    // Removed logging of user-controlled data for security
   };
 
   const multiOptions = [

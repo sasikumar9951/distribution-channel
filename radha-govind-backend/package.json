@@ -1,7 +1,9 @@
 {
+  
   "name": "radha-govind-backend",
   "version": "1.0.0",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"No tests yet\"",
     "test:coverage": "echo \"No coverage yet\""

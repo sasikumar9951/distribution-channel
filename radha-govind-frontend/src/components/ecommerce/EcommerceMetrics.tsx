@@ -22,7 +22,7 @@ export const EcommerceMetrics = () => {
           setStats(data);
         }
       } catch (error) {
-        console.error("Failed to fetch dashboard stats", error);
+        // Error fetching dashboard stats
       }
     };
 

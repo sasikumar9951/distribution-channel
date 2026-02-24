@@ -1,6 +1,6 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { limiters } = require("../utils/rate-limiter");
+import { limiters } from "../utils/rate-limiter.js";
 
 const adminPricingRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
@@ -95,4 +95,4 @@ const adminPricingRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = adminPricingRouterFactory;
+export default adminPricingRouterFactory;

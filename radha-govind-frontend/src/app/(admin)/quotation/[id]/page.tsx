@@ -165,7 +165,7 @@ export default function QuotationDetailsPage() {
                   <tbody>
                     {feedback.feedback && feedback.feedback.length > 0 ? (
                       feedback.feedback.map((fb: any, idx: number) => (
-                        <tr key={idx} className="hover:bg-gray-50 dark:hover:bg-gray-800 border-b">
+                          <tr key={fb.id || idx} className="hover:bg-gray-50 dark:hover:bg-gray-800 border-b">
                           <td className="border px-4 py-3 text-sm">{fb.recipient_email || "—"}</td>
                           <td className="border px-4 py-3 text-sm">{fb.recipient_name && fb.recipient_name !== "N/A" ? fb.recipient_name : (fb.recipient_email ? fb.recipient_email.split("@")[0] : "—")}</td>
                           <td className="border px-4 py-3 text-sm">
@@ -228,7 +228,7 @@ export default function QuotationDetailsPage() {
               <div className="space-y-4 p-6 max-h-96 overflow-y-auto">
                 {feedback.feedback.map((fb: any, idx: number) => (
                   <div
-                    key={idx}
+                    key={item.id || idx}
                     className={`p-4 rounded border-l-4 ${
                       fb.feedback_type === "Quote Accepted"
                         ? "bg-green-50 border-l-green-500"
@@ -286,7 +286,7 @@ export default function QuotationDetailsPage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => window.print()}
+              onClick={() => globalThis.print()}
               className="w-full"
             >
               🖨️ Print Report
@@ -294,7 +294,7 @@ export default function QuotationDetailsPage() {
             <Button
               size="sm"
               variant="outline"
-              onClick={() => window.history.back()}
+              onClick={() => globalThis.history.back()}
               className="w-full"
             >
               ← Back to List

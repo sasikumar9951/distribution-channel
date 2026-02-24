@@ -188,14 +188,14 @@ const retryRouteWithGeocoding = async (
   wp: Array<{ location: string; stopover: boolean }>
 ) => {
   const geocoder = new google.maps.Geocoder();
-  
+
   const [originGeo, destGeo] = await Promise.all([
     geocodeAddress(geocoder, originVal),
     geocodeAddress(geocoder, destVal),
   ]);
 
-  if (originGeo.status !== "OK" || originGeo.result === null || 
-      destGeo.status !== "OK" || destGeo.result === null) {
+  if (originGeo.status !== "OK" || originGeo.result === null ||
+    destGeo.status !== "OK" || destGeo.result === null) {
     return null;
   }
 
@@ -206,9 +206,9 @@ const retryRouteWithGeocoding = async (
     const wpResults = await Promise.all(wpPromises);
     retryWaypoints = wpResults
       .filter((r) => r.result)
-      .map((r) => ({ 
-        location: { lat: r.result!.lat, lng: r.result!.lng }, 
-        stopover: true 
+      .map((r) => ({
+        location: { lat: r.result!.lat, lng: r.result!.lng },
+        stopover: true
       }));
   }
 
@@ -316,7 +316,7 @@ export default function RoutePlanningPage() {
     const costResult = await fetchCostPrediction(routeData.distanceKm, vehicleType);
     setCost(costResult.cost);
     setCostSource(costResult.source);
-    
+
     if (!costResult.success) {
       showToast("Cost prediction failed. Using local estimates.", "warning");
     }
@@ -351,7 +351,7 @@ export default function RoutePlanningPage() {
     }
 
     const retryResult = await retryRouteWithGeocoding(directionsService, originVal, destVal, wp);
-    
+
     if (retryResult?.routes?.[0]?.legs) {
       await handleRouteSuccess(retryResult, destVal);
     } else {
@@ -443,30 +443,30 @@ export default function RoutePlanningPage() {
   // --- 2. Smart Manufacturer Search (History -> DB -> Google) ---
   async function fetchNearbyManufacturers(lat: number, lng: number, destinationName: string) {
     setIsLoadingPlants(true);
-    setManufacturers([]); 
+    setManufacturers([]);
     setFetchSource(null);
 
     try {
       // 🟢 LEVEL 1: Check Past History (Primary Suggestion)
       console.log(`Checking history for destination: ${destinationName}`);
       const historyRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/freight/history?destination=${encodeURIComponent(destinationName)}`);
-      
+
       if (historyRes.ok) {
         const historyData = await historyRes.json();
-        
+
         if (historyData.found) {
           console.log("Found in History:", historyData.data);
-          
+
           const geocoder = new google.maps.Geocoder();
           const geocodeRes = await geocoder.geocode({ address: historyData.data.name, componentRestrictions: { country: "IN" } });
-          
-          let historyLat = lat; 
+
+          let historyLat = lat;
           let historyLng = lng;
-          
+
           const firstResult = geocodeRes.results?.[0];
           if (firstResult) {
-             historyLat = firstResult.geometry.location.lat();
-             historyLng = firstResult.geometry.location.lng();
+            historyLat = firstResult.geometry.location.lat();
+            historyLng = firstResult.geometry.location.lng();
           }
 
           const historyPlant: Plant = {
@@ -476,22 +476,22 @@ export default function RoutePlanningPage() {
             source: "History"
           };
 
-          setManufacturers([historyPlant]); 
+          setManufacturers([historyPlant]);
           setFetchSource("History");
           setIsLoadingPlants(false);
-          return; 
+          return;
         }
       }
 
       // 🟡 LEVEL 2: Search Internal Database (Secondary Suggestion)
       console.log("History not found. Checking DB...");
-      const radius = 50; 
-      
+      const radius = 50;
+
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/plant/nearby?lat=${lat}&lng=${lng}&destination=${encodeURIComponent(destinationName)}&radius=${radius}`);
-      
+
       if (response.ok) {
         const result = await response.json();
-        
+
         const suggestions = result.suggestions ?? [];
         if (suggestions.length > 0) {
           // Backend returns { suggestions: [...] } structure based on plant.js logic
@@ -499,20 +499,20 @@ export default function RoutePlanningPage() {
           const dbSuggestions = suggestions.find((s: any) => s.source === "INTERNAL_DB");
 
           if (dbSuggestions?.data?.length) {
-              const dbData = dbSuggestions.data.map((item: any) => ({
-                  name: item.name,
-                  party: item.handler || "Internal",
-                  location: item.location,
-                  address: item.location,
-                  lat: lat, // We might need geocoding here if lat/lng missing in DB response
-                  lng: lng,
-                  distanceKm: item.distance,
-                  source: "DB" 
-              }));
-              setManufacturers(dbData);
-              setFetchSource("DB");
-              setIsLoadingPlants(false);
-              return;
+            const dbData = dbSuggestions.data.map((item: any) => ({
+              name: item.name,
+              party: item.handler || "Internal",
+              location: item.location,
+              address: item.location,
+              lat: lat, // We might need geocoding here if lat/lng missing in DB response
+              lng: lng,
+              distanceKm: item.distance,
+              source: "DB"
+            }));
+            setManufacturers(dbData);
+            setFetchSource("DB");
+            setIsLoadingPlants(false);
+            return;
           }
         }
       }
@@ -524,7 +524,7 @@ export default function RoutePlanningPage() {
     } catch (error) {
       console.error("Error fetching plants:", error);
       fetchGooglePlacesFallback(lat, lng);
-    } 
+    }
   }  // --- 3. Google Places Fallback Logic ---
   function fetchGooglePlacesFallback(lat: number, lng: number) {
     if (!map) return;
@@ -534,7 +534,7 @@ export default function RoutePlanningPage() {
       location: new google.maps.LatLng(lat, lng),
       radius: 50000, // 50km
       type: "establishment",
-      keyword: "manufacturing plant factory industry", 
+      keyword: "manufacturing plant factory industry",
     };
 
     service.nearbySearch(request, (results, status) => {
@@ -574,10 +574,10 @@ export default function RoutePlanningPage() {
   }
 
   async function handleSaveRoute() {
-      if (!originRef.current?.value || !destRef.current?.value || cost === null) {
-        showToast("Please calculate route first", "warning");
-        return;
-      }
+    if (!originRef.current?.value || !destRef.current?.value || cost === null) {
+      showToast("Please calculate route first", "warning");
+      return;
+    }
 
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/saved-routes`, {
@@ -736,7 +736,7 @@ export default function RoutePlanningPage() {
                   <Label className="text-sm font-semibold mb-2 block">Waypoints (Optional)</Label>
                   <div className="space-y-2">
                     {waypoints.map((wp, idx) => (
-                      <div key={idx} className="flex gap-2">
+                      <div key={`wp-${idx}`} className="flex gap-2">
                         <div className="relative flex-1">
                           <FiMapPin className="absolute left-4 top-3 text-gray-400" size={16} />
                           <Autocomplete>
@@ -851,30 +851,28 @@ export default function RoutePlanningPage() {
                 <div className="max-h-80 overflow-y-auto space-y-2">
                   {manufacturers.map((plant, idx) => (
                     <button
-                      key={idx}
+                      key={`mfg-${idx}`}
                       onClick={() => {
                         setSelectedManufacturer(plant);
                         map?.panTo({ lat: plant.lat, lng: plant.lng });
                         map?.setZoom(12);
                       }}
-                      className={`w-full text-left rounded-xl p-4 border-2 transition-all ${
-                        plant.source === "History"
+                      className={`w-full text-left rounded-xl p-4 border-2 transition-all ${plant.source === "History"
                           ? "border-green-300 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30"
                           : plant.source === "DB"
-                          ? "border-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30"
-                          : "border-orange-300 bg-orange-50 dark:bg-orange-900/20 hover:bg-orange-100 dark:hover:bg-orange-900/30"
-                      }`}
+                            ? "border-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30"
+                            : "border-orange-300 bg-orange-50 dark:bg-orange-900/20 hover:bg-orange-100 dark:hover:bg-orange-900/30"
+                        }`}
                     >
                       <div className="flex justify-between items-start">
                         <h4 className="font-semibold text-gray-900 dark:text-white text-sm">{plant.name}</h4>
                         <span
-                          className={`text-xs px-2 py-1 rounded-full text-white font-semibold ${
-                            plant.source === "History"
+                          className={`text-xs px-2 py-1 rounded-full text-white font-semibold ${plant.source === "History"
                               ? "bg-green-500"
                               : plant.source === "DB"
-                              ? "bg-blue-500"
-                              : "bg-orange-500"
-                          }`}
+                                ? "bg-blue-500"
+                                : "bg-orange-500"
+                            }`}
                         >
                           {plant.source}
                         </span>
@@ -911,15 +909,15 @@ export default function RoutePlanningPage() {
                   {/* Render Manufacturer Markers */}
                   {manufacturers.map((plant, idx) => (
                     <Marker
-                      key={idx}
+                      key={`mfg-mark-${idx}`}
                       position={{ lat: plant.lat, lng: plant.lng }}
                       onClick={() => setSelectedManufacturer(plant)}
                       icon={
                         plant.source === "History"
                           ? "http://maps.google.com/mapfiles/ms/icons/green-dot.png"
                           : plant.source === "DB"
-                          ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-                          : "http://maps.google.com/mapfiles/ms/icons/red-dot.png"
+                            ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
+                            : "http://maps.google.com/mapfiles/ms/icons/red-dot.png"
                       }
                     />
                   ))}

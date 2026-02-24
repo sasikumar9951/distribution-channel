@@ -1,9 +1,6 @@
-const express = require("express");
-const {
-  updateWhatsAppDeliveryStatus,
-  verifyTwilioWebhookSignature,
-} = require("../utils/twilio");
-const { limiters } = require("../utils/rate-limiter");
+import express from "express";
+import { updateWhatsAppDeliveryStatus, verifyTwilioWebhookSignature } from "../utils/twilio.js";
+import { limiters } from "../utils/rate-limiter.js";
 
 /**
  * Twilio Webhook Handler
@@ -139,4 +136,4 @@ const twilioWebhookRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = twilioWebhookRouterFactory;
+export default twilioWebhookRouterFactory;

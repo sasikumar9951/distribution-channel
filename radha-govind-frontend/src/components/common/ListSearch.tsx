@@ -9,7 +9,7 @@ interface Props {
 export default function ListSearch({ value, onChange, placeholder = 'Search...' }: Props) {
   return (
     <div className="w-full md:w-1/2">
-      <label className="sr-only">Search</label>
+      <label htmlFor="search-input" className="sr-only">Search</label>
       <div className="relative">
         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

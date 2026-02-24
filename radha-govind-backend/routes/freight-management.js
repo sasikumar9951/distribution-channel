@@ -1,6 +1,6 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const { limiters } = require("../utils/rate-limiter");
+import { limiters } from "../utils/rate-limiter.js";
 
 /**
  * Freight Management Routes
@@ -422,4 +422,4 @@ const freightManagementRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = freightManagementRouterFactory;
+export default freightManagementRouterFactory;

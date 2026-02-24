@@ -1,5 +1,5 @@
-const cron = require("node-cron");
-const { sendMail } = require("./mailer");
+import cron from "node-cron";
+import { sendMail } from "./mailer.js";
 
 /**
  * Initialize reminder scheduler - runs every hour to check for pending reminders
@@ -164,7 +164,7 @@ async function getPendingReminders(pool) {
   }
 }
 
-module.exports = {
+export {
   initializeReminderScheduler,
   processPendingReminders,
   createReminder,

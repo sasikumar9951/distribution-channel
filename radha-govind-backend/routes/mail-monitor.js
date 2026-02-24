@@ -1,8 +1,8 @@
-const express = require("express");
-const Imap = require("imap-simple");
-const { simpleParser } = require("mailparser");
-const axios = require("axios");
-const { limiters } = require("../utils/rate-limiter");
+import express from "express";
+import Imap from "imap-simple";
+import { simpleParser } from "mailparser";
+import axios from "axios";
+import { limiters } from "../utils/rate-limiter.js";
 
 // Poll IMAP mailbox for unseen messages and store replies
 const pollImap = async (pool) => {
@@ -111,21 +111,15 @@ const pollImap = async (pool) => {
         try {
           const fallback = JSON.parse(JSON.stringify(imapConfig));
           fallback.imap = fallback.imap || {};
-          fallback.imap.tlsOptions = Object.assign(
-            {},
-            fallback.imap.tlsOptions,
-            try {
-              const fallback = JSON.parse(JSON.stringify(imapConfig));
-              fallback.imap = fallback.imap || {};
-              fallback.imap.tlsOptions = { ...fallback.imap.tlsOptions, rejectUnauthorized: false };
-              connection = await Imap.connect(fallback);
-            } catch (error_) {
-              console.warn(
-                "⚠️  IMAP Error after retrying with relaxed TLS:",
-                error_?.message || error_
-              );
-              return;
-            }
+          fallback.imap.tlsOptions = { ...fallback.imap.tlsOptions, rejectUnauthorized: false };
+          connection = await Imap.connect(fallback);
+        } catch (error_) {
+          console.warn(
+            "⚠️  IMAP Error after retrying with relaxed TLS:",
+            error_?.message || error_
+          );
+          return;
+        }
       } else {
         console.warn(
           "⚠️  IMAP Error: self-signed certificate. To bypass set IMAP_ALLOW_SELF_SIGNED=true in .env (not recommended for production)."
@@ -388,6 +382,5 @@ const mailMonitorRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = mailMonitorRouterFactory;
-
-module.exports.pollImap = pollImap;
+export default mailMonitorRouterFactory;
+export { pollImap };

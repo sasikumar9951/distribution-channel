@@ -1,4 +1,4 @@
-/** @type {import('next').NextConfig} */
+// ...existing code...
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,

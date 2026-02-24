@@ -141,7 +141,7 @@ export default function SavedRoutesPage() {
                 <div className="flex items-center gap-2">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                     <button
-                      key={p}
+                      key={route.id || p}
                       onClick={() => setPage(p)}
                       className={`px-3 py-1 rounded text-sm font-medium transition ${
                         p === page

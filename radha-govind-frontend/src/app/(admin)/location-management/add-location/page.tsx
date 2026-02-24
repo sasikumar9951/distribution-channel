@@ -122,7 +122,7 @@ export default function AddLocationPage() {
                         setNewCoords({ lat, lng });
                         // Reverse geocode to populate address when possible
                         try {
-                          const geocoder = new window.google.maps.Geocoder();
+                          const geocoder = new globalThis.google.maps.Geocoder();
                           geocoder.geocode({ location: { lat, lng } }, (results, status) => {
                             if (status === "OK" && results && results[0]) {
                               setNewAddress(results[0].formatted_address || "");
@@ -162,7 +162,7 @@ export default function AddLocationPage() {
                     ) : (
                       <select 
                         value={selectedPartyId}
-                        onChange={(e) => setSelectedPartyId(e.target.value === "" ? "" : parseInt(e.target.value))}
+                        onChange={(e) => setSelectedPartyId(e.target.value === "" ? "" : Number.parseInt(e.target.value))}
                         className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 text-black outline-none transition focus:border-blue-500 active:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:border-blue-500"
                       >
                         <option value="">-- Select a Party --</option>

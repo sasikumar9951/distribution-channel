@@ -1,8 +1,8 @@
-const express = require("express");
+import express from "express";
 const router = express.Router();
-const multer = require("multer");
-const ExcelJS = require("exceljs");
-const { limiters } = require("../utils/rate-limiter");
+import multer from "multer";
+import ExcelJS from "exceljs";
+import { limiters } from "../utils/rate-limiter.js";
 
 // Configure Multer (File upload memory-la handle panna)
 const storage = multer.memoryStorage();
@@ -147,10 +147,10 @@ const masterDataRouterFactory = (pool) => {
   return router;
 };
 
-module.exports = masterDataRouterFactory;
+export default masterDataRouterFactory;
 
 // GET: Download table as CSV
-module.exports.downloadCsv = (pool) => {
+export const downloadCsv = (pool) => {
   const router = express.Router();
   const lenientLimiter = limiters.lenient();
 
