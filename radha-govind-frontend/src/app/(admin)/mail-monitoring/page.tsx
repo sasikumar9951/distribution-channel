@@ -202,9 +202,11 @@ function MailMonitoringContent() {
               <h4 className="font-semibold mb-3">Update Status</h4>
 
               <div className="space-y-3">
+
                 <div>
-                  <label className="text-sm font-medium">Status</label>
+                  <label htmlFor="status-select" className="text-sm font-medium">Status</label>
                   <select
+                    id="status-select"
                     value={updateStatus || selectedMail.status || "Pending"}
                     onChange={(e) => setUpdateStatus(e.target.value)}
                     className="w-full mt-1 p-2 border border-gray-300 dark:border-gray-600 rounded bg-white dark:bg-gray-800"
@@ -218,8 +220,9 @@ function MailMonitoringContent() {
                 </div>
 
                 <div>
-                  <label className="text-sm font-medium">Admin Notes</label>
+                  <label htmlFor="admin-notes" className="text-sm font-medium">Admin Notes</label>
                   <textarea
+                    id="admin-notes"
                     value={adminNotes}
                     onChange={(e) => setAdminNotes(e.target.value)}
                     placeholder="Add notes for internal reference..."

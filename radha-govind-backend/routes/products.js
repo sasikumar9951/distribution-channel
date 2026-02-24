@@ -50,13 +50,8 @@ const parseParameters = (paramValue) => {
   try {
     return typeof paramValue === "string" ? JSON.parse(paramValue) : paramValue;
   } catch (e) {
-    // Log parsing errors for maintainability while avoiding sensitive data leakage.
-    try {
-      const sample = typeof paramValue === 'string' ? paramValue.slice(0, 200) : '[non-string]';
-      console.warn('parseParameters: failed to parse JSON parameters:', e.message, 'sample=', sample);
-    } catch (error_) {
-      // Swallow any logging errors to avoid breaking flow
-    }
+    // Log error message only, avoid logging user data
+    console.warn('parseParameters: failed to parse JSON parameters:', e.message);
     return null;
   }
 }
@@ -230,6 +225,8 @@ const productsRouterFactory = (pool) => {
                 ? JSON.parse(parameters)
                 : parameters;
           } catch (e) {
+            // Log error message only, avoid logging user data
+            console.warn('Failed to parse parameters:', e.message);
             parsedParams = {};
           }
         }
@@ -404,6 +401,8 @@ const productsRouterFactory = (pool) => {
               ? JSON.parse(parameters)
               : parameters;
         } catch (e) {
+          // Log error message only, avoid logging user data
+          console.warn('Failed to parse parameters:', e.message);
           parsedParams = {};
         }
       }
@@ -476,7 +475,8 @@ const productsRouterFactory = (pool) => {
           try {
             await deleteFromS3(att.file_path);
           } catch (e) {
-            // Do not log user-controlled data
+            // Log error message only, avoid logging user data
+            console.warn('Failed to delete from S3:', e.message);
           }
         }
       }

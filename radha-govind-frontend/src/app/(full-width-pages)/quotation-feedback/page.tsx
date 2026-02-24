@@ -232,11 +232,13 @@ function FeedbackContent() {
 
             {/* Feedback Type */}
             <div>
-              <Label>Your Decision</Label>
+              <Label htmlFor="decision-approve">Your Decision</Label>
               <div className="space-y-3 mt-2">
-                <label className="flex items-center p-3 border-2 rounded cursor-pointer" 
+                <label htmlFor="decision-approve" className="flex items-center p-3 border-2 rounded cursor-pointer" 
                   style={{borderColor: feedbackType === "Approve" ? "#28a745" : "#ccc"}}>
                   <input
+                    id="decision-approve"
+                    name="decision"
                     type="radio"
                     checked={feedbackType === "Approve"}
                     onChange={() => setFeedbackType("Approve")}
@@ -248,9 +250,11 @@ function FeedbackContent() {
                   </span>
                 </label>
 
-                <label className="flex items-center p-3 border-2 rounded cursor-pointer"
+                <label htmlFor="decision-reject" className="flex items-center p-3 border-2 rounded cursor-pointer"
                   style={{borderColor: feedbackType === "Reject" ? "#dc3545" : "#ccc"}}>
                   <input
+                    id="decision-reject"
+                    name="decision"
                     type="radio"
                     checked={feedbackType === "Reject"}
                     onChange={() => setFeedbackType("Reject")}

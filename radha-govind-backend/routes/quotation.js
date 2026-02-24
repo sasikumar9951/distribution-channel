@@ -128,7 +128,14 @@ const quotationRouterFactory = (pool) => {
         // recipients expected as JSON array string: [{email,name}, ...]
         const parsedRecipients =
           typeof recipients === "string"
-            ? JSON.parse(recipients)
+            ? (() => {
+                try {
+                  return JSON.parse(recipients);
+                } catch (e) {
+                  console.warn('Failed to parse recipients:', e.message);
+                  return [];
+                }
+              })()
             : recipients || [];
 
         await client.query("BEGIN");
@@ -179,7 +186,7 @@ const quotationRouterFactory = (pool) => {
               "INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4) RETURNING id",
               [quotation.id, recipientEmail, recipientPhone, rcpt.name || null]
             );
-            recipientId = res.rows[0].id;
+            // Removed useless assignment to recipientId
             console.log(
               `✅ Created new recipient: ID ${recipientId} for ${
                 recipientEmail || recipientPhone
@@ -735,7 +742,9 @@ const quotationRouterFactory = (pool) => {
       } catch (err) {
         try {
           await client.query("ROLLBACK");
-        } catch (e) {}
+        } catch (e) {
+          console.error('Failed to rollback transaction:', e.message);
+        }
         console.error(err);
         res.status(500).json({ error: err.message });
       } finally {

@@ -102,7 +102,7 @@ const partyRouterFactory = (pool) => {
       const dbRes = await client.query(dbQ, dbParams);
       const countRes = await client.query(
         countQ,
-        dbParams.slice(0, dbParams.length - 2)
+        dbParams.slice(0, -2)
       );
       const total = Number.parseInt(countRes.rows[0]?.count ?? 0);
 
@@ -139,7 +139,7 @@ const partyRouterFactory = (pool) => {
         const mdRes = await client.query(mdQ, mdParams);
         const mdCountRes = await client.query(
           mdCountQ,
-          mdParams.slice(0, mdParams.length - 2)
+          mdParams.slice(0, -2)
         );
         const mdTotal = Number.parseInt(
           mdCountRes.rows[0]?.count ?? 0
@@ -155,7 +155,8 @@ const partyRouterFactory = (pool) => {
           });
         }
       } catch (e) {
-        // ignore if master_data doesn't exist
+        // Optionally log error for debugging, but do not expose to user
+        // console.error('Error querying master_data:', e);
       }
 
       // STEP 3: Google Places fallback
