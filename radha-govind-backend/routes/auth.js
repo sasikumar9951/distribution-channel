@@ -2,9 +2,8 @@ import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { limiters } from "../utils/rate-limiter.js";
-const router = express.Router();
-
 const authRouterFactory = (pool) => {
+  const router = express.Router();
   const strictLimiter = limiters.strict();
 
   // POST /api/auth/login

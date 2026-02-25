@@ -1,8 +1,7 @@
 import express from "express";
 import { limiters } from "../utils/rate-limiter.js";
-const router = express.Router();
-
 const transportRouterFactory = (pool) => {
+  const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 

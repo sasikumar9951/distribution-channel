@@ -1,8 +1,8 @@
 import express from "express";
-const router = express.Router();
 import { limiters } from "../utils/rate-limiter.js";
 
 const dashboardRouterFactory = (pool) => {
+  const router = express.Router();
   const lenientLimiter = limiters.lenient();
 
   // GET: Dashboard Stats
