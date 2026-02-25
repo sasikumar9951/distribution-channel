@@ -40,7 +40,10 @@ jest.unstable_mockModule('../../utils/twilio.js', () => ({
 // Mock ExcelJS
 const mockEachCell = jest.fn();
 const mockEachRow = jest.fn((cb) => {
-    cb({ eachCell: mockEachCell }, 2);
+    cb({
+        eachCell: mockEachCell,
+        getCell: jest.fn(() => ({ value: 'Test' }))
+    }, 2);
 });
 const mockGetWorksheet = jest.fn(() => ({
     eachRow: mockEachRow,
@@ -70,6 +73,7 @@ let app;
 describe('Products routes', () => {
     beforeEach(async () => {
         jest.clearAllMocks();
+        mockClient.query.mockReset();
 
         process.env.TWILIO_WHATSAPP_FROM = '+1234567';
         process.env.TWILIO_DAILY_RATES_TEMPLATE_SID = 'HX123';
@@ -86,8 +90,8 @@ describe('Products routes', () => {
     describe('GET /api/products', () => {
         it('should return paginated products list', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [{ id: 1, name: 'Product 1' }] })
-                .mockResolvedValueOnce({ rows: [{ count: '1' }] });
+                .mockResolvedValueOnce({ rows: [{ id: 1, name: 'Product 1' }], rowCount: 1 })
+                .mockResolvedValueOnce({ rows: [{ count: '1' }], rowCount: 1 });
 
             const response = await request(app).get('/api/products?page=1&limit=10');
 
@@ -100,16 +104,16 @@ describe('Products routes', () => {
     describe('GET /api/products/:id', () => {
         it('should return 404 if product not found', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [] })
-                .mockResolvedValueOnce({ rows: [] });
+                .mockResolvedValueOnce({ rows: [], rowCount: 0 })
+                .mockResolvedValueOnce({ rows: [], rowCount: 0 });
             const response = await request(app).get('/api/products/999');
             expect(response.status).toBe(404);
         });
 
         it('should return product and attachments', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [{ id: 1, name: 'Prod' }] })
-                .mockResolvedValueOnce({ rows: [{ file_name: 'test.jpg' }] });
+                .mockResolvedValueOnce({ rows: [{ id: 1, name: 'Prod' }], rowCount: 1 })
+                .mockResolvedValueOnce({ rows: [{ file_name: 'test.jpg' }], rowCount: 1 });
             const response = await request(app).get('/api/products/1');
             expect(response.status).toBe(200);
             expect(response.body.product.name).toBe('Prod');
@@ -177,14 +181,14 @@ describe('Products routes', () => {
 
     describe('PUT /api/products/:id', () => {
         it('should update product', async () => {
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1, name: 'Updated' }] });
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1, name: 'Updated' }], rowCount: 1 });
             const response = await request(app).put('/api/products/1').send({ name: 'Updated' });
             expect(response.status).toBe(200);
             expect(response.body.product.name).toBe('Updated');
         });
 
         it('should return 404 if not found', async () => {
-            mockClient.query.mockResolvedValueOnce({ rows: [] });
+            mockClient.query.mockResolvedValueOnce({ rows: [], rowCount: 0 });
             const response = await request(app).put('/api/products/999').send({ name: 'A' });
             expect(response.status).toBe(404);
         });
@@ -193,8 +197,8 @@ describe('Products routes', () => {
     describe('DELETE /api/products/:id', () => {
         it('should delete product and s3 files', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [{ file_path: 's3/path' }] }) // fetch att
-                .mockResolvedValueOnce({ rows: [{ id: 1 }] }); // delete prod
+                .mockResolvedValueOnce({ rows: [{ file_path: 's3/path' }], rowCount: 1 }) // fetch att
+                .mockResolvedValueOnce({ rows: [{ id: 1 }], rowCount: 1 }); // delete prod
 
             const response = await request(app).delete('/api/products/1');
             expect(response.status).toBe(200);
@@ -203,8 +207,8 @@ describe('Products routes', () => {
 
         it('should return 404 if not found', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [] })
-                .mockResolvedValueOnce({ rows: [] });
+                .mockResolvedValueOnce({ rows: [], rowCount: 0 })
+                .mockResolvedValueOnce({ rows: [], rowCount: 0 });
             const response = await request(app).delete('/api/products/999');
             expect(response.status).toBe(404);
         });
@@ -213,8 +217,8 @@ describe('Products routes', () => {
     describe('DELETE /api/products/:id/attachments/:attId', () => {
         it('should delete attachment', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [{ file_path: 'path', id: 2 }] }) // find
-                .mockResolvedValueOnce({ rows: [] }); // delete
+                .mockResolvedValueOnce({ rows: [{ file_path: 'path', id: 2 }], rowCount: 1 }) // find
+                .mockResolvedValueOnce({ rows: [], rowCount: 0 }); // delete
 
             const response = await request(app).delete('/api/products/1/attachments/2');
             expect(response.status).toBe(200);
@@ -224,7 +228,7 @@ describe('Products routes', () => {
 
     describe('GET /api/products/:id/attachments/:attId/download', () => {
         it('should stream attachment', async () => {
-            mockClient.query.mockResolvedValueOnce({ rows: [{ file_name: 'test.jpg', file_path: 'path' }] });
+            mockClient.query.mockResolvedValueOnce({ rows: [{ file_name: 'test.jpg', file_path: 'path' }], rowCount: 1 });
             const response = await request(app).get('/api/products/1/attachments/2/download');
             expect(response.status).toBe(200);
             expect(mockStreamFromS3).toHaveBeenCalled();
@@ -234,8 +238,8 @@ describe('Products routes', () => {
     describe('POST /api/products/send-daily-rates', () => {
         it('should handle daily rates broadcast', async () => {
             mockClient.query
-                .mockResolvedValueOnce({ rows: [{ name: 'A', price: '10' }] }) // products
-                .mockResolvedValueOnce({ rows: [{ recipient_phone: '+111' }] }); // customers
+                .mockResolvedValueOnce({ rows: [{ name: 'A', price: '10' }], rowCount: 1 }) // products
+                .mockResolvedValueOnce({ rows: [{ recipient_phone: '+111' }], rowCount: 1 }); // customers
 
             mockMessageCreate.mockResolvedValue({ sid: 'SM123' });
 
@@ -253,7 +257,7 @@ describe('Products routes', () => {
         });
 
         it('should handle no products', async () => {
-            mockClient.query.mockResolvedValueOnce({ rows: [] });
+            mockClient.query.mockResolvedValueOnce({ rows: [], rowCount: 0 });
             const response = await request(app).post('/api/products/send-daily-rates');
             expect(response.status).toBe(400);
         });

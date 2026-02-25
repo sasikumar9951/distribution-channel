@@ -11,6 +11,9 @@ class RateLimiter {
     this.statusCode = options.statusCode || 429;
     this.store = new Map();
     this.cleanupInterval = setInterval(() => this.cleanup(), this.windowMs);
+    if (this.cleanupInterval.unref) {
+      this.cleanupInterval.unref();
+    }
   }
 
   /**
