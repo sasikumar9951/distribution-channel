@@ -4,185 +4,143 @@ import { simpleParser } from "mailparser";
 import axios from "axios";
 import { limiters } from "../utils/rate-limiter.js";
 
-// Poll IMAP mailbox for unseen messages and store replies
-const pollImap = async (pool) => {
+// Helper function to build IMAP Config
+async function getImapConfig() {
   const {
-    IMAP_HOST,
-    IMAP_PORT,
-    IMAP_USER,
-    IMAP_PASS,
-    IMAP_TLS,
-    IMAP_ALLOW_SELF_SIGNED,
-    // ...existing code...
-    GMAIL_CLIENT_ID,
-    GMAIL_CLIENT_SECRET,
-    GMAIL_REFRESH_TOKEN,
+    IMAP_HOST, IMAP_PORT, IMAP_USER, IMAP_PASS, IMAP_TLS, IMAP_ALLOW_SELF_SIGNED,
+    GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN,
   } = process.env;
 
-  // Build IMAP config: prefer explicit IMAP creds, otherwise try Gmail OAuth2
-  let imapConfig = null;
-
   const tlsEnabled = IMAP_TLS !== "false";
-  const rejectUnauthorized = IMAP_ALLOW_SELF_SIGNED === "true" ? false : true;
+  const rejectUnauthorized = IMAP_ALLOW_SELF_SIGNED !== "true";
 
   if (IMAP_HOST && IMAP_USER && IMAP_PASS) {
-    imapConfig = {
+    return {
       imap: {
-        user: IMAP_USER,
-        password: IMAP_PASS,
-        host: IMAP_HOST,
-        port: Number(IMAP_PORT) || 993,
-        tls: tlsEnabled,
-        tlsOptions: { rejectUnauthorized },
-        authTimeout: 3000,
+        user: IMAP_USER, password: IMAP_PASS, host: IMAP_HOST,
+        port: Number(IMAP_PORT) || 993, tls: tlsEnabled,
+        tlsOptions: { rejectUnauthorized }, authTimeout: 3000,
       },
     };
-  } else if (
-    IMAP_USER &&
-    !IMAP_PASS &&
-    GMAIL_CLIENT_ID &&
-    GMAIL_CLIENT_SECRET &&
-    GMAIL_REFRESH_TOKEN
-  ) {
-    // Exchange refresh token for access token and use XOAUTH2 for Gmail IMAP
+  }
+
+  if (IMAP_USER && !IMAP_PASS && GMAIL_CLIENT_ID && GMAIL_CLIENT_SECRET && GMAIL_REFRESH_TOKEN) {
     try {
       const tokenRes = await axios.post(
         "https://oauth2.googleapis.com/token",
         new URLSearchParams({
-          client_id: GMAIL_CLIENT_ID,
-          client_secret: GMAIL_CLIENT_SECRET,
-          refresh_token: GMAIL_REFRESH_TOKEN,
-          grant_type: "refresh_token",
+          client_id: GMAIL_CLIENT_ID, client_secret: GMAIL_CLIENT_SECRET,
+          refresh_token: GMAIL_REFRESH_TOKEN, grant_type: "refresh_token",
         }).toString(),
         { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
       );
-
-      const accessToken = tokenRes.data && tokenRes.data.access_token;
+      const accessToken = tokenRes.data?.access_token;
       if (!accessToken) {
-        console.warn(
-          "⚠️  Failed to obtain Gmail access token from refresh token"
-        );
-        return;
+        console.warn("⚠️  Failed to obtain Gmail access token from refresh token");
+        return null;
       }
-
-      // Build XOAUTH2 string expected by node-imap: base64("user=<email>\x01auth=Bearer <access_token>\x01\x01")
-      const xoauth2Str = Buffer.from(
-        `user=${IMAP_USER}\x01auth=Bearer ${accessToken}\x01\x01`
-      ).toString("base64");
-
-      imapConfig = {
+      const xoauth2Str = Buffer.from(`user=${IMAP_USER}\x01auth=Bearer ${accessToken}\x01\x01`).toString("base64");
+      return {
         imap: {
-          user: IMAP_USER,
-          xoauth2: xoauth2Str,
-          host: IMAP_HOST || "imap.gmail.com",
-          port: Number(IMAP_PORT) || 993,
-          tls: true,
-          tlsOptions: { rejectUnauthorized },
-          authTimeout: 3000,
+          user: IMAP_USER, xoauth2: xoauth2Str, host: IMAP_HOST || "imap.gmail.com",
+          port: Number(IMAP_PORT) || 993, tls: true,
+          tlsOptions: { rejectUnauthorized }, authTimeout: 3000,
         },
       };
     } catch (err) {
       console.warn("⚠️  Failed to exchange Gmail refresh token:", err.message);
-      return;
+      return null;
     }
-  } else {
-    console.warn(
-      "⚠️  IMAP not configured. Set IMAP_HOST/IMAP_USER/IMAP_PASS or Gmail OAuth2 vars (IMAP_USER with GMAIL_* credentials)"
-    );
-    return;
   }
 
-  let connection;
+  console.warn("⚠️  IMAP not configured. Set IMAP_HOST/IMAP_USER/IMAP_PASS or Gmail OAuth2 vars");
+  return null;
+}
+
+// Helper function to connect to IMAP with fallback
+async function connectToImap(imapConfig) {
   try {
-    connection = await Imap.connect(imapConfig);
+    return await Imap.connect(imapConfig);
   } catch (err) {
     const isSelfSigned =
-      (err &&
-        (err.code === "DEPTH_ZERO_SELF_SIGNED_CERT" ||
-          err.code === "SELF_SIGNED_CERT_IN_CHAIN")) ||
-      (err && err.message && err.message.toLowerCase().includes("self-signed"));
+      err?.code === "DEPTH_ZERO_SELF_SIGNED_CERT" ||
+      err?.code === "SELF_SIGNED_CERT_IN_CHAIN" ||
+      err?.message?.toLowerCase().includes("self-signed");
 
     if (isSelfSigned) {
-      if (IMAP_ALLOW_SELF_SIGNED === "true") {
-        console.warn(
-          "⚠️  IMAP Warning: self-signed certificate detected — retrying with relaxed TLS because IMAP_ALLOW_SELF_SIGNED=true"
-        );
-        // Retry with rejectUnauthorized=false
+      if (process.env.IMAP_ALLOW_SELF_SIGNED === "true") {
+        console.warn("⚠️  IMAP Warning: self-signed certificate detected — retrying with relaxed TLS");
         try {
-          const fallback = JSON.parse(JSON.stringify(imapConfig));
+          const fallback = structuredClone(imapConfig);
           fallback.imap = fallback.imap || {};
           fallback.imap.tlsOptions = { ...fallback.imap.tlsOptions, rejectUnauthorized: false };
-          connection = await Imap.connect(fallback);
+          return await Imap.connect(fallback);
         } catch (error_) {
-          console.warn(
-            "⚠️  IMAP Error after retrying with relaxed TLS:",
-            error_?.message || error_
-          );
-          return;
+          console.warn("⚠️  IMAP Error after retrying with relaxed TLS:", error_?.message || error_);
+          return null;
         }
-      } else {
-        console.warn(
-          "⚠️  IMAP Error: self-signed certificate. To bypass set IMAP_ALLOW_SELF_SIGNED=true in .env (not recommended for production)."
-        );
-        return;
       }
-    } else {
-      console.warn("⚠️  IMAP Error (polling skipped):", err.message || err);
-      return;
+      console.warn("⚠️  IMAP Error: self-signed certificate. To bypass set IMAP_ALLOW_SELF_SIGNED=true in .env (not recommended for production).");
+      return null;
     }
+    console.warn("⚠️  IMAP Error (polling skipped):", err.message || err);
+    return null;
   }
+}
+
+// Helper function to process unseen messages
+async function processMessages(connection, pool) {
   await connection.openBox("INBOX");
-  const searchCriteria = ["UNSEEN"];
-  const fetchOptions = {
+  const messages = await connection.search(["UNSEEN"], {
     bodies: ["HEADER.FIELDS (FROM TO SUBJECT MESSAGE-ID IN-REPLY-TO)", "TEXT"],
     markSeen: true,
-  };
-  const messages = await connection.search(searchCriteria, fetchOptions);
+  });
 
   for (const item of messages) {
     const all = item.parts.find((p) => p.which === "TEXT");
-    const header = item.parts.find(
-      (p) => p.which && p.which.indexOf("HEADER") === 0
-    );
+    const header = item.parts.find((p) => p.which?.indexOf("HEADER") === 0);
     const raw = all ? all.body : "";
-    const parsed = await simpleParser(
-      item.attributes ? item.attributes["BODY[]"] : raw
-    ).catch(() => null);
+    const parsed = await simpleParser(item.attributes ? item.attributes["BODY[]"] : raw).catch(() => null);
 
     let fromEmail = "";
     let fromName = "";
-    if (parsed && parsed.from && parsed.from.value && parsed.from.value[0]) {
+    if (parsed?.from?.value?.[0]) {
       fromEmail = parsed.from.value[0].address;
       fromName = parsed.from.value[0].name;
     }
 
-    const subject = parsed ? parsed.subject : header ? header.body.subject : "";
+    let subject = "";
+    if (parsed) {
+      subject = parsed.subject;
+    } else if (header) {
+      subject = header.body.subject;
+    }
+
     const messageId = parsed ? parsed.messageId : null;
     const inReplyTo = parsed ? parsed.inReplyTo : null;
     const body = parsed ? parsed.text || parsed.html || "" : raw;
-    const receivedAt = new Date();
 
     try {
       await pool.query(
         `INSERT INTO mail_replies(message_id, in_reply_to, from_email, from_name, to_email, subject, body, raw, received_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-        [
-          messageId,
-          inReplyTo,
-          fromEmail,
-          fromName,
-          IMAP_USER,
-          subject,
-          body,
-          raw,
-          receivedAt,
-        ]
+        [messageId, inReplyTo, fromEmail, fromName, process.env.IMAP_USER, subject, body, raw, new Date()]
       );
     } catch (err) {
       console.warn("Failed to store mail reply", err.message);
     }
   }
-
   await connection.end();
+}
+
+// Poll IMAP mailbox for unseen messages and store replies
+const pollImap = async (pool) => {
+  const imapConfig = await getImapConfig();
+  if (!imapConfig) return;
+
+  const connection = await connectToImap(imapConfig);
+  if (!connection) return;
+
+  await processMessages(connection, pool);
 }
 
 // Export router factory and pollImap helper
@@ -295,8 +253,7 @@ const mailMonitorRouterFactory = (pool) => {
   // GET: Real Gmail Inbox preview (last 10 messages)
   router.get("/inbox", lenientLimiter, async (req, res) => {
     const tlsEnabled = process.env.IMAP_TLS !== "false";
-    const rejectUnauthorized =
-      process.env.IMAP_ALLOW_SELF_SIGNED === "true" ? false : true;
+    const rejectUnauthorized = process.env.IMAP_ALLOW_SELF_SIGNED !== "true";
 
     const config = {
       imap: {
@@ -330,7 +287,7 @@ const mailMonitorRouterFactory = (pool) => {
           { headers: { "Content-Type": "application/x-www-form-urlencoded" } }
         );
 
-        const accessToken = tokenRes.data && tokenRes.data.access_token;
+        const accessToken = tokenRes.data?.access_token;
         if (accessToken) {
           const xoauth2Str = Buffer.from(
             `user=${process.env.IMAP_USER}\x01auth=Bearer ${accessToken}\x01\x01`
@@ -360,7 +317,7 @@ const mailMonitorRouterFactory = (pool) => {
 
       const emails = latest.map((item) => {
         const header = item.parts.find(
-          (p) => p.which && p.which.indexOf("HEADER") === 0
+          (p) => p.which?.indexOf("HEADER") === 0
         );
         const subject = header?.body?.subject?.[0] || "";
         const from = header?.body?.from?.[0] || "";

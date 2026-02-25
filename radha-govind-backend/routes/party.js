@@ -94,9 +94,8 @@ const partyRouterFactory = (pool) => {
       }
       // count
       const countQ = `SELECT COUNT(*) AS count FROM (${dbQ}) t`;
-      dbQ += ` ORDER BY pname ASC LIMIT $${dbParams.length + 1} OFFSET $${
-        dbParams.length + 2
-      }`;
+      dbQ += ` ORDER BY pname ASC LIMIT $${dbParams.length + 1} OFFSET $${dbParams.length + 2
+        }`;
       dbParams.push(limit, offset);
 
       const dbRes = await client.query(dbQ, dbParams);
@@ -132,9 +131,8 @@ const partyRouterFactory = (pool) => {
           mdParams.push(`%${state}%`);
         }
         const mdCountQ = `SELECT COUNT(*) AS count FROM (${mdQ}) t`;
-        mdQ += ` ORDER BY name ASC LIMIT $${mdParams.length + 1} OFFSET $${
-          mdParams.length + 2
-        }`;
+        mdQ += ` ORDER BY name ASC LIMIT $${mdParams.length + 1} OFFSET $${mdParams.length + 2
+          }`;
         mdParams.push(limit, offset);
         const mdRes = await client.query(mdQ, mdParams);
         const mdCountRes = await client.query(
@@ -156,7 +154,7 @@ const partyRouterFactory = (pool) => {
         }
       } catch (e) {
         // Optionally log error for debugging, but do not expose to user
-        // console.error('Error querying master_data:', e);
+        console.warn('Error querying master_data:', e?.message || e);
       }
 
       // STEP 3: Google Places fallback

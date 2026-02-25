@@ -1,7 +1,6 @@
 import express from "express";
 import multer from "multer";
-import path from "node:path";
-import fs from "node:fs";
+
 import { uploadToS3, deleteFromS3, streamFromS3 } from "../utils/s3.js";
 import { limiters } from "../utils/rate-limiter.js";
 

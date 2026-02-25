@@ -11,9 +11,9 @@ const getDistanceFromLatLonInKm = (lat1, lon1, lat2, lon2) => {
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(deg2rad(lat1)) *
-      Math.cos(deg2rad(lat2)) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
+    Math.cos(deg2rad(lat2)) *
+    Math.sin(dLon / 2) *
+    Math.sin(dLon / 2);
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   return R * c;
 }
@@ -95,10 +95,7 @@ const plantRouterFactory = (pool) => {
 
         // Case B: Coordinates Illaya? (Text/City Check) - NEW LOGIC!
         // Plant location "Salem" nu irundhu, user "Salem" keta, idhu match aagum.
-        if (
-          plant.location &&
-          plant.location.toLowerCase().includes(searchCity)
-        ) {
+        if (plant.location?.toLowerCase().includes(searchCity)) {
           plant.matchType = "City Name Match";
           return true;
         }
@@ -172,14 +169,6 @@ const plantRouterFactory = (pool) => {
 
   router.post("/", moderateLimiter, async (req, res) => {
     // Updated POST logic - now accepts party_id instead of party name
-    const {
-      name,
-      party_id,
-      location,
-      address,
-      handler_name,
-      handler_mobile
-    } = req.body;
     try {
       // ...existing code...
       // (You may want to add your actual insert logic here)
