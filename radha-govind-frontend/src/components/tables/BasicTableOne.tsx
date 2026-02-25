@@ -13,6 +13,12 @@ import Badge from "../ui/badge/Badge";
 import Image from "next/image";
 import { TrashBinIcon } from "@/icons";
 
+const getStatusColor = (status: string) => {
+  if (status === "Active") return "success";
+  if (status === "Pending") return "warning";
+  return "error";
+};
+
 interface Order {
   id: number;
   user: {
@@ -193,7 +199,7 @@ export default function BasicTableOne() {
                     <div className="flex -space-x-2">
                       {order.team.images.map((teamImage, index) => (
                         <div
-                          key={row.id || index}
+                          key={index}
                           className="w-6 h-6 overflow-hidden border-2 border-white rounded-full dark:border-gray-900"
                         >
                           <Image
@@ -208,16 +214,7 @@ export default function BasicTableOne() {
                     </div>
                   </TableCell>
                   <TableCell className="px-4 py-3 text-gray-500 text-start text-theme-sm dark:text-gray-400">
-                    <Badge
-                      size="sm"
-                      color={
-                        order.status === "Active"
-                          ? "success"
-                          : order.status === "Pending"
-                          ? "warning"
-                          : "error"
-                      }
-                    >
+                    <Badge size="sm" color={getStatusColor(order.status)}>
                       {order.status}
                     </Badge>
                   </TableCell>

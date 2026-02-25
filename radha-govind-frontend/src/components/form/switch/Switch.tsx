@@ -47,25 +47,19 @@ const Switch: React.FC<SwitchProps> = ({
       };
 
   return (
-    <label
+    <button
+      type="button"
       className={`flex cursor-pointer select-none items-center gap-3 text-sm font-medium ${disabled ? "text-gray-400" : "text-gray-700 dark:text-gray-400"
-        }`}
+        } appearance-none bg-transparent outline-none border-0`}
       onClick={handleToggle} // Toggle when the label itself is clicked
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleToggle();
-        }
-      }}
-      tabIndex={0}
       role="switch"
       aria-checked={isChecked}
     >
       <div className="relative">
         <div
           className={`block transition duration-150 ease-linear h-6 w-11 rounded-full ${disabled
-              ? "bg-gray-100 pointer-events-none dark:bg-gray-800"
-              : switchColors.background
+            ? "bg-gray-100 pointer-events-none dark:bg-gray-800"
+            : switchColors.background
             }`}
         ></div>
         <div
@@ -73,7 +67,7 @@ const Switch: React.FC<SwitchProps> = ({
         ></div>
       </div>
       {label}
-    </label>
+    </button>
   );
 };
 

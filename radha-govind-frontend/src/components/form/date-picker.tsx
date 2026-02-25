@@ -7,12 +7,12 @@ import Hook = flatpickr.Options.Hook;
 import DateOption = flatpickr.Options.DateOption;
 
 type PropsType = {
-  id: string;
-  mode?: "single" | "multiple" | "range" | "time";
-  onChange?: Hook | Hook[];
-  defaultDate?: DateOption;
-  label?: string;
-  placeholder?: string;
+  readonly id: string;
+  readonly mode?: "single" | "multiple" | "range" | "time";
+  readonly onChange?: Hook | Hook[];
+  readonly defaultDate?: DateOption;
+  readonly label?: string;
+  readonly placeholder?: string;
 };
 
 export default function DatePicker({

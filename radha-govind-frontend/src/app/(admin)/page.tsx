@@ -85,7 +85,6 @@ export default function DashboardPage() {
   const [quotationSummary, setQuotationSummary] = useState<any>(null);
   const [mailStats, setMailStats] = useState<any>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState<boolean>(false);
-  const [revenueError, setRevenueError] = useState<string | null>(null);
   const [quotationError, setQuotationError] = useState<string | null>(null);
   const [mailError, setMailError] = useState<string | null>(null);
 
@@ -127,7 +126,6 @@ export default function DashboardPage() {
   // Move analytics loader out so it can be retried
   async function loadAnalytics() {
     setAnalyticsLoading(true);
-    setRevenueError(null);
     setQuotationError(null);
     setMailError(null);
     try {
@@ -145,7 +143,6 @@ export default function DashboardPage() {
         }
       } catch (e: any) {
         console.error("Revenue fetch error:", e);
-        setRevenueError(String(e.message || e));
         setRevenueSeries([]);
       }
 
@@ -536,8 +533,8 @@ export default function DashboardPage() {
                 {mailStats.status_breakdown && mailStats.status_breakdown.length > 0 && (
                   <div className="space-y-2">
                     <h4 className="text-xs font-semibold text-gray-700 dark:text-gray-300 uppercase tracking-wide">Status Breakdown</h4>
-                    {mailStats.status_breakdown.map((s: any, i: number) => (
-                      <div key={`ms-${i}`} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/30 rounded-lg">
+                    {mailStats.status_breakdown.map((s: any) => (
+                      <div key={`ms-${s.status}`} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/30 rounded-lg">
                         <span className="text-sm text-gray-700 dark:text-gray-300">{s.status}</span>
                         <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">{s.count}</span>
                       </div>

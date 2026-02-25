@@ -29,7 +29,7 @@ const AvatarText: React.FC<AvatarTextProps> = ({ name, className = "" }) => {
 
     const index = name
       .split("")
-      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+      .reduce((acc, char) => acc + (char.codePointAt(0) || 0), 0);
     return colors[index % colors.length];
   };
 

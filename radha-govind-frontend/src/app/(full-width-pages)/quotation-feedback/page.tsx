@@ -234,7 +234,7 @@ function FeedbackContent() {
             <fieldset>
               <legend className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Decision</legend>
               <div className="space-y-3 mt-2">
-                <label htmlFor="decision-approve" className="flex items-center p-3 border-2 rounded cursor-pointer"
+                <label htmlFor="decision-approve" aria-label="Approve" className="flex items-center p-3 border-2 rounded cursor-pointer"
                   style={{ borderColor: feedbackType === "Approve" ? "#28a745" : "#ccc" }}>
                   <input
                     id="decision-approve"
@@ -250,7 +250,7 @@ function FeedbackContent() {
                   </span>
                 </label>
 
-                <label htmlFor="decision-reject" className="flex items-center p-3 border-2 rounded cursor-pointer"
+                <label htmlFor="decision-reject" aria-label="Reject" className="flex items-center p-3 border-2 rounded cursor-pointer"
                   style={{ borderColor: feedbackType === "Reject" ? "#dc3545" : "#ccc" }}>
                   <input
                     id="decision-reject"

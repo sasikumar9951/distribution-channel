@@ -213,6 +213,13 @@ export default function ProductsPage() {
     }
   };
 
+  const formatPeriod = (from?: string, to?: string) => {
+    if (!from) return "—";
+    const fromStr = new Date(from).toLocaleDateString();
+    const toStr = to ? new Date(to).toLocaleDateString() : "Open";
+    return `${fromStr} - ${toStr}`;
+  };
+
   return (
     <div>
       <PageBreadcrumb pageTitle="Product Master Data" />
@@ -335,10 +342,7 @@ export default function ProductsPage() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
-                          {product.status_from
-                            ? `${new Date(product.status_from).toLocaleDateString()} - ${product.status_to ? new Date(product.status_to).toLocaleDateString() : "Open"
-                            }`
-                            : "—"}
+                          {formatPeriod(product.status_from, product.status_to)}
                         </td>
                         <td className="px-4 py-3 text-sm flex gap-2">
                           <button
@@ -554,7 +558,7 @@ export default function ProductsPage() {
                   <div>
                     <p className="text-sm text-gray-500">Period</p>
                     <p className="text-gray-800 dark:text-white">
-                      {!selectedProduct.status_from ? "—" : `${new Date(selectedProduct.status_from).toLocaleDateString()} - ${selectedProduct.status_to ? new Date(selectedProduct.status_to).toLocaleDateString() : "Open"}`}
+                      {formatPeriod(selectedProduct.status_from, selectedProduct.status_to)}
                     </p>
                   </div>
                 </div>

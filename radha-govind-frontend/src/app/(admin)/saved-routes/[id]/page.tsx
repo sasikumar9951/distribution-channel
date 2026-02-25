@@ -35,7 +35,7 @@ export default function SavedRouteDetailPage() {
 
   let shareUrl: string | null = null;
   if (route?.share_token) {
-    const origin = typeof globalThis !== "undefined" ? globalThis.location.origin : "";
+    const origin = typeof globalThis === "undefined" ? "" : globalThis.location.origin;
     shareUrl = `${origin}/share/${route.share_token}`;
   }
 

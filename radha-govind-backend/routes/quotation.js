@@ -76,6 +76,83 @@ async function processSendRecipients(client, parsedRecipients, quotationId) {
   }
 }
 
+async function sendQuotationNotifications(client, pool, quotation, reqHeaders, finalPdfS3Key, attachments) {
+  let pdfPresignedUrl = null;
+  if (finalPdfS3Key) {
+    try {
+      pdfPresignedUrl = await generatePresignedUrl(finalPdfS3Key);
+    } catch (e) {
+      console.warn("Failed to generate PDF URL for WhatsApp", e);
+    }
+  }
+
+  const rcRes = await client.query(
+    "SELECT * FROM quotation_recipients WHERE quotation_id=$1",
+    [quotation.id]
+  );
+
+  const baseUrl = reqHeaders["x-forwarded-proto"]
+    ? `${reqHeaders["x-forwarded-proto"]}://${reqHeaders.host}`
+    : process.env.FRONTEND_URL || "http://localhost:3000";
+
+  for (const rcp of rcRes.rows) {
+    try {
+      const tokenRes = await client.query(
+        "SELECT feedback_token FROM quotation_recipients WHERE id=$1",
+        [rcp.id]
+      );
+      let token = tokenRes.rows[0].feedback_token;
+
+      if (!token) {
+        const td = await createFeedbackToken(rcp.id, pool, 48);
+        token = td.token;
+      }
+
+      const feedbackUrl = buildFeedbackUrl(baseUrl, token, quotation.id, rcp.id);
+
+      if (rcp.recipient_email) {
+        await sendMail(
+          {
+            from: quotation.from_email,
+            to: rcp.recipient_email,
+            subject: quotation.subject,
+            html: quotation.body,
+            attachments,
+            feedbackUrl,
+          },
+          pool,
+          quotation.id
+        );
+      }
+
+      if (rcp.recipient_phone) {
+        await sendQuotationViaWhatsApp(
+          rcp.recipient_phone,
+          rcp.recipient_name || "Customer",
+          {
+            subject: quotation.subject,
+            cost: quotation.price,
+            quotation_id: quotation.id,
+          },
+          pdfPresignedUrl,
+          pool
+        );
+      }
+
+      await client.query(
+        "UPDATE quotation_recipients SET status=$1, last_sent_at=NOW() WHERE id=$2",
+        ["Sent", rcp.id]
+      );
+    } catch (err) {
+      console.warn("Failed to send to", rcp.recipient_email, err.message);
+      await client.query(
+        "UPDATE quotation_recipients SET status=$1 WHERE id=$2",
+        ["Failed", rcp.id]
+      );
+    }
+  }
+}
+
 const quotationRouterFactory = (pool) => {
   const router = express.Router();
 
@@ -235,83 +312,6 @@ const quotationRouterFactory = (pool) => {
       console.error("❌ Failed to generate PDF quotation:", pdfErr.message);
     }
     return finalPdfS3Key;
-  }
-
-  async function sendQuotationNotifications(client, pool, quotation, reqHeaders, finalPdfS3Key, attachments) {
-    let pdfPresignedUrl = null;
-    if (finalPdfS3Key) {
-      try {
-        pdfPresignedUrl = await generatePresignedUrl(finalPdfS3Key);
-      } catch (e) {
-        console.warn("Failed to generate PDF URL for WhatsApp", e);
-      }
-    }
-
-    const rcRes = await client.query(
-      "SELECT * FROM quotation_recipients WHERE quotation_id=$1",
-      [quotation.id]
-    );
-
-    const baseUrl = reqHeaders["x-forwarded-proto"]
-      ? `${reqHeaders["x-forwarded-proto"]}://${reqHeaders.host}`
-      : process.env.FRONTEND_URL || "http://localhost:3000";
-
-    for (const rcp of rcRes.rows) {
-      try {
-        const tokenRes = await client.query(
-          "SELECT feedback_token FROM quotation_recipients WHERE id=$1",
-          [rcp.id]
-        );
-        let token = tokenRes.rows[0].feedback_token;
-
-        if (!token) {
-          const td = await createFeedbackToken(rcp.id, pool, 48);
-          token = td.token;
-        }
-
-        const feedbackUrl = buildFeedbackUrl(baseUrl, token, quotation.id, rcp.id);
-
-        if (rcp.recipient_email) {
-          await sendMail(
-            {
-              from: quotation.from_email,
-              to: rcp.recipient_email,
-              subject: quotation.subject,
-              html: quotation.body,
-              attachments,
-              feedbackUrl,
-            },
-            pool,
-            quotation.id
-          );
-        }
-
-        if (rcp.recipient_phone) {
-          await sendQuotationViaWhatsApp(
-            rcp.recipient_phone,
-            rcp.recipient_name || "Customer",
-            {
-              subject: quotation.subject,
-              cost: quotation.price,
-              quotation_id: quotation.id,
-            },
-            pdfPresignedUrl,
-            pool
-          );
-        }
-
-        await client.query(
-          "UPDATE quotation_recipients SET status=$1, last_sent_at=NOW() WHERE id=$2",
-          ["Sent", rcp.id]
-        );
-      } catch (err) {
-        console.warn("Failed to send to", rcp.recipient_email, err.message);
-        await client.query(
-          "UPDATE quotation_recipients SET status=$1 WHERE id=$2",
-          ["Failed", rcp.id]
-        );
-      }
-    }
   }
 
   // Create a quotation (draft) or send immediately with attachments
