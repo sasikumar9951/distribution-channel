@@ -97,6 +97,32 @@ const AppSidebar: React.FC = () => {
   const { isExpanded, isMobileOpen, isHovered, setIsHovered } = useSidebar();
   const pathname = usePathname();
 
+  const renderSubItem = (subItem: any) => {
+    const isSubActive = isActive(subItem.path);
+    return (
+      <li key={subItem.name}>
+        <Link
+          href={subItem.path}
+          className={`menu-dropdown-item ${isSubActive ? "menu-dropdown-item-active" : "menu-dropdown-item-inactive"}`}
+        >
+          {subItem.name}
+          <span className="flex items-center gap-1 ml-auto">
+            {subItem.new && (
+              <span className={`ml-auto menu-dropdown-badge ${isSubActive ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive"}`}>
+                new
+              </span>
+            )}
+            {subItem.pro && (
+              <span className={`ml-auto menu-dropdown-badge ${isSubActive ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive"}`}>
+                pro
+              </span>
+            )}
+          </span>
+        </Link>
+      </li>
+    );
+  };
+
   const renderMenuItem = (nav: NavItem, index: number, menuType: "main" | "others") => {
     const isSubmenuOpen = openSubmenu?.type === menuType && openSubmenu?.index === index;
     const menuKey = `${menuType}-${index}`;
@@ -137,28 +163,7 @@ const AppSidebar: React.FC = () => {
             style={{ height: isSubmenuOpen ? `${subMenuHeight[menuKey] || 0}px` : "0px" }}
           >
             <ul className="mt-2 space-y-1 ml-9">
-              {nav.subItems.map((subItem) => (
-                <li key={subItem.name}>
-                  <Link
-                    href={subItem.path}
-                    className={`menu-dropdown-item ${isActive(subItem.path) ? "menu-dropdown-item-active" : "menu-dropdown-item-inactive"}`}
-                  >
-                    {subItem.name}
-                    <span className="flex items-center gap-1 ml-auto">
-                      {subItem.new && (
-                        <span className={`ml-auto menu-dropdown-badge ${isActive(subItem.path) ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive"}`}>
-                          new
-                        </span>
-                      )}
-                      {subItem.pro && (
-                        <span className={`ml-auto menu-dropdown-badge ${isActive(subItem.path) ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive"}`}>
-                          pro
-                        </span>
-                      )}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+              {nav.subItems.map(renderSubItem)}
             </ul>
           </div>
         )}
@@ -221,9 +226,8 @@ const AppSidebar: React.FC = () => {
   const handleSubmenuToggle = (index: number, menuType: "main" | "others") => {
     setOpenSubmenu((prevOpenSubmenu) => {
       if (
-        prevOpenSubmenu &&
-        prevOpenSubmenu.type === menuType &&
-        prevOpenSubmenu.index === index
+        prevOpenSubmenu?.type === menuType &&
+        prevOpenSubmenu?.index === index
       ) {
         return null;
       }

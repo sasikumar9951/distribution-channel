@@ -57,7 +57,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
 
       <div className="relative z-20 inline-block w-full">
         <div className="relative flex flex-col items-center">
-          <div onClick={toggleDropdown} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleDropdown(); } }} role="button" aria-expanded={isOpen} aria-controls="dropdown-options" tabIndex={0} className="w-full">
+          <button type="button" onClick={toggleDropdown} aria-expanded={isOpen} aria-controls="dropdown-options" className="w-full text-left appearance-none bg-transparent outline-none border-0 p-0 m-0">
             <div className="mb-2 flex h-11 rounded-lg border border-gray-300 py-1.5 pl-3 pr-3 shadow-theme-xs outline-hidden transition focus:border-brand-300 focus:shadow-focus-ring dark:border-gray-700 dark:bg-gray-900 dark:focus:border-brand-300">
               <div className="flex flex-wrap flex-auto gap-2">
                 {selectedValuesText.length > 0 ? (
@@ -106,7 +106,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
               <div className="flex items-center py-1 pl-1 pr-1 w-7">
                 <button
                   type="button"
-                  onClick={toggleDropdown}
+                  onClick={(e) => { e.stopPropagation(); toggleDropdown(); }}
                   className="w-5 h-5 text-gray-700 outline-hidden cursor-pointer focus:outline-hidden dark:text-gray-400"
                 >
                   <svg
@@ -128,7 +128,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                 </button>
               </div>
             </div>
-          </div>
+          </button>
 
           {isOpen && (
             <div
@@ -136,6 +136,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
               className="absolute left-0 z-40 w-full overflow-y-auto bg-white rounded-lg shadow-sm top-full max-h-select dark:bg-gray-900"
               onClick={(e) => e.stopPropagation()}
               onKeyDown={(e) => e.stopPropagation()}
+              role="presentation"
             >
               <div className="flex flex-col">
                 {options.map((option, index) => (

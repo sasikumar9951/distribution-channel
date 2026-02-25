@@ -100,7 +100,7 @@ server_obj.listen(3001, () => {
   const platform = process.platform;
 
   if (platform === "win32") {
-    const runDllPath = process.env.windir ? path.join(process.env.windir, "System32", "rundll32.exe") : "C:\\Windows\\System32\\rundll32.exe";
+    const runDllPath = process.env.windir ? path.join(process.env.windir, "System32", "rundll32.exe") : String.raw`C:\Windows\System32\rundll32.exe`;
     execFile(runDllPath, ["url.dll,FileProtocolHandler", authUrl]); // nosonar
   } else if (platform === "darwin") {
     execFile("/usr/bin/open", [authUrl]); // nosonar
