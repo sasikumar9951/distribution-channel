@@ -99,6 +99,8 @@ const AppSidebar: React.FC = () => {
 
   const renderSubItem = (subItem: any) => {
     const isSubActive = isActive(subItem.path);
+    const badgeClass = isSubActive ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive";
+
     return (
       <li key={subItem.name}>
         <Link
@@ -107,16 +109,8 @@ const AppSidebar: React.FC = () => {
         >
           {subItem.name}
           <span className="flex items-center gap-1 ml-auto">
-            {subItem.new && (
-              <span className={`ml-auto menu-dropdown-badge ${isSubActive ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive"}`}>
-                new
-              </span>
-            )}
-            {subItem.pro && (
-              <span className={`ml-auto menu-dropdown-badge ${isSubActive ? "menu-dropdown-badge-active" : "menu-dropdown-badge-inactive"}`}>
-                pro
-              </span>
-            )}
+            {subItem.new && <span className={`ml-auto menu-dropdown-badge ${badgeClass}`}>new</span>}
+            {subItem.pro && <span className={`ml-auto menu-dropdown-badge ${badgeClass}`}>pro</span>}
           </span>
         </Link>
       </li>
@@ -128,35 +122,41 @@ const AppSidebar: React.FC = () => {
     const menuKey = `${menuType}-${index}`;
     const isSideExpanded = isExpanded || isHovered || isMobileOpen;
 
+    const navIcon = (
+      <span className={isSubmenuOpen || isActive(nav.path || "") ? "menu-item-icon-active" : "menu-item-icon-inactive"}>
+        {nav.icon}
+      </span>
+    );
+
+    const navText = isSideExpanded && <span className="menu-item-text">{nav.name}</span>;
+
+    if (!nav.subItems && nav.path) {
+      return (
+        <li key={nav.name}>
+          <Link
+            href={nav.path}
+            className={`menu-item group ${isActive(nav.path) ? "menu-item-active" : "menu-item-inactive"}`}
+          >
+            {navIcon}
+            {navText}
+          </Link>
+        </li>
+      );
+    }
+
     return (
       <li key={nav.name}>
-        {nav.subItems ? (
-          <button
-            onClick={() => handleSubmenuToggle(index, menuType)}
-            className={`menu-item group cursor-pointer ${isSubmenuOpen ? "menu-item-active" : "menu-item-inactive"} ${!isExpanded && !isHovered ? "lg:justify-center" : "lg:justify-start"}`}
-          >
-            <span className={isSubmenuOpen ? "menu-item-icon-active" : "menu-item-icon-inactive"}>
-              {nav.icon}
-            </span>
-            {isSideExpanded && <span className="menu-item-text">{nav.name}</span>}
-            {isSideExpanded && (
-              <ChevronDownIcon className={`ml-auto w-5 h-5 transition-transform duration-200 ${isSubmenuOpen ? "rotate-180 text-brand-500" : ""}`} />
-            )}
-          </button>
-        ) : (
-          nav.path && (
-            <Link
-              href={nav.path}
-              className={`menu-item group ${isActive(nav.path) ? "menu-item-active" : "menu-item-inactive"}`}
-            >
-              <span className={isActive(nav.path) ? "menu-item-icon-active" : "menu-item-icon-inactive"}>
-                {nav.icon}
-              </span>
-              {isSideExpanded && <span className="menu-item-text">{nav.name}</span>}
-            </Link>
-          )
-        )}
-        {nav.subItems && isSideExpanded && (
+        <button
+          onClick={() => handleSubmenuToggle(index, menuType)}
+          className={`menu-item group cursor-pointer ${isSubmenuOpen ? "menu-item-active" : "menu-item-inactive"} ${!isExpanded && !isHovered ? "lg:justify-center" : "lg:justify-start"}`}
+        >
+          {navIcon}
+          {navText}
+          {isSideExpanded && (
+            <ChevronDownIcon className={`ml-auto w-5 h-5 transition-transform duration-200 ${isSubmenuOpen ? "rotate-180 text-brand-500" : ""}`} />
+          )}
+        </button>
+        {isSideExpanded && nav.subItems && (
           <div
             ref={(el) => { subMenuRefs.current[menuKey] = el; }}
             className="overflow-hidden transition-all duration-300"

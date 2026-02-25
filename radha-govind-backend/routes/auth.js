@@ -10,7 +10,7 @@ const authRouterFactory = (pool) => {
   // POST /api/auth/login
   router.post("/login", strictLimiter, async (req, res) => {
     try {
-      const { email } = req.body;
+      const { email, password } = req.body;
       const userQuery = "SELECT * FROM users WHERE email = $1";
       const userResult = await pool.query(userQuery, [email]);
 
