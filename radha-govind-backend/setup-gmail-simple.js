@@ -5,8 +5,12 @@
  * Usage: node setup-gmail-simple.js YOUR_16_CHAR_PASSWORD
  */
 
-const fs = require("node:fs");
-const path = require("node:path");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const appPassword = process.argv[2];
 
@@ -51,7 +55,7 @@ let envContent = fs.readFileSync(envPath, "utf8");
 
 // Update IMAP_PASS
 if (envContent.includes("IMAP_PASS=")) {
-  envContent = envContent.replace(
+  envContent = envContent.replaceAll(
     /IMAP_PASS=.*/g,
     `IMAP_PASS=${cleanPassword}`
   );

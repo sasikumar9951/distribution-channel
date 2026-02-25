@@ -1,5 +1,5 @@
-"use client"; 
-import React, { useState, useEffect } from "react"; 
+"use client";
+import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Button from "@/components/ui/button/Button";
@@ -28,29 +28,29 @@ export default function LocationManagementPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editData, setEditData] = useState<Plant | null>(null);
-  const rowsPerPage = 100; 
+  const rowsPerPage = 100;
 
   useEffect(() => {
     setIsLoading(true);
-    fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/plant?page=${currentPage}`) 
+    fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/plant?page=${currentPage}`)
       .then(response => response.json())
       .then(data => {
         if (data.data) {
           console.log("Plant API response - First row:", data.data[0]);
-          setPlantData(data.data); 
-          setTotalCount(data.totalCount); 
+          setPlantData(data.data);
+          setTotalCount(data.totalCount);
         } else {
           console.error("API Error:", data.message || "Unknown error");
           setPlantData([]);
         }
-        setIsLoading(false); 
+        setIsLoading(false);
       })
       .catch(error => {
         console.error("Fetch Error:", error);
         setIsLoading(false);
         setPlantData([]);
       });
-  }, [currentPage]); 
+  }, [currentPage]);
 
   const totalPages = Math.ceil(totalCount / rowsPerPage);
 
@@ -117,7 +117,7 @@ export default function LocationManagementPage() {
       console.log("Deleting plant with ID:", plantId, "URL:", deleteUrl);
       const res = await fetch(deleteUrl, { method: "DELETE" });
       console.log("Delete response status:", res.status, res.statusText);
-      
+
       if (res.ok) {
         alert("Plant deleted successfully!");
         setCurrentPage(1);
@@ -127,6 +127,7 @@ export default function LocationManagementPage() {
           const errData = await res.json();
           errorMessage = errData.message || errData.error || JSON.stringify(errData);
         } catch (e) {
+          console.warn("Parse error:", e);
           errorMessage = `Server error: ${res.status} ${res.statusText}`;
         }
         console.error("Delete failed:", errorMessage);
@@ -139,7 +140,7 @@ export default function LocationManagementPage() {
   };
 
   const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1); 
+    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
   };
 
   const handlePreviousPage = () => {
@@ -174,18 +175,20 @@ export default function LocationManagementPage() {
               </thead>
               {/* Table Body */}
               <tbody>
-                {isLoading ? (
+                {isLoading && (
                   <tr>
                     <td colSpan={8} className="text-center py-10 text-gray-700 dark:text-gray-300">Loading data...</td>
                   </tr>
-                ) : filteredPlants.length === 0 ? (
+                )}
+                {!isLoading && filteredPlants.length === 0 && (
                   <tr>
                     <td colSpan={8} className="text-center py-10 text-gray-700 dark:text-gray-300">No plants found</td>
                   </tr>
-                ) : (
+                )}
+                {!isLoading && filteredPlants.length > 0 && (
                   filteredPlants.map((plant) => (
-                    <tr 
-                      key={plant.id} 
+                    <tr
+                      key={plant.id}
                       className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50"
                     >
                       {editingId === plant.id ? (
@@ -314,7 +317,7 @@ export default function LocationManagementPage() {
               </tbody>
             </table>
           </div>
-          
+
           {/* --- Pagination --- */}
           <div className="flex items-center justify-between mt-4">
             <div>
@@ -331,7 +334,7 @@ export default function LocationManagementPage() {
               </Button>
             </div>
           </div>
-          
+
         </ComponentCard>
       </div>
     </div>

@@ -20,7 +20,6 @@ function createTransporter() {
   if (SKIP_EMAIL_SEND === "true") {
     return {
       sendMail: async (options) => {
-        // console.log("📧 [TEST MODE] Email would be sent");
         return { messageId: "test-" + Date.now() };
       },
     };
@@ -169,7 +168,6 @@ async function sendMail(
            ON CONFLICT(message_id) DO NOTHING`,
           [quotationId, to, result.messageId, from, subject, "Sent"]
         );
-        // console.log(`✅ Tracked email send`);
       } catch (err) {
         console.warn(`⚠️  Failed to track email send in DB:`, err.message);
       }

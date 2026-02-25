@@ -1,7 +1,6 @@
 import express from "express";
 import axios from "axios";
 import { limiters } from "../utils/rate-limiter.js";
-const router = express.Router();
 
 // Helper: Distance Calculation
 const getDistanceFromLatLonInKm = (lat1, lon1, lat2, lon2) => {
@@ -22,6 +21,7 @@ const deg2rad = (deg) => {
 }
 
 const plantRouterFactory = (pool) => {
+  const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 

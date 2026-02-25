@@ -1,6 +1,7 @@
 import { jest } from '@jest/globals';
 import request from 'supertest';
 import express from 'express';
+import axios from 'axios';
 import plantRouterFactory from '../../routes/plant.js';
 import { limiters } from '../../utils/rate-limiter.js';
 

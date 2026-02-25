@@ -1,4 +1,4 @@
-        "use client";
+"use client";
 import React, { useState, useRef, useEffect } from "react";
 import { GoogleMap, useJsApiLoader, Marker } from "@react-google-maps/api";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
@@ -18,7 +18,7 @@ interface Party {
 
 export default function AddLocationPage() {
   const router = useRouter();
-  
+
   // Form States
   const [newLocationName, setNewLocationName] = useState("");
   const [selectedPartyId, setSelectedPartyId] = useState<number | "">("");
@@ -65,7 +65,7 @@ export default function AddLocationPage() {
     }
 
     setIsSaving(true);
-    
+
     const newPlantData = {
       name: newLocationName,
       party_id: selectedPartyId,
@@ -87,7 +87,7 @@ export default function AddLocationPage() {
       if (response.ok) {
         alert("Location added successfully!");
         // Save ஆனதும் View Page-க்கு திருப்பி அனுப்புகிறோம்
-        router.push('/location-management'); 
+        router.push('/location-management');
       } else {
         alert("Error: " + (result.error || result.message));
       }
@@ -107,7 +107,7 @@ export default function AddLocationPage() {
           <ComponentCard title="Location Details">
             <form onSubmit={(e) => e.preventDefault()}>
               <div className="p-6.5">
-                
+
                 {/* Interactive Map - click to set marker */}
                 <div className="w-full h-64 mb-5 rounded-lg overflow-hidden">
                   {isLoaded ? (
@@ -124,12 +124,12 @@ export default function AddLocationPage() {
                         try {
                           const geocoder = new globalThis.google.maps.Geocoder();
                           geocoder.geocode({ location: { lat, lng } }, (results, status) => {
-                            if (status === "OK" && results && results[0]) {
+                            if (status === "OK" && results?.[0]) {
                               setNewAddress(results[0].formatted_address || "");
                             }
                           });
                         } catch (err) {
-                          // ignore geocode errors
+                          console.warn("Reverse geocoding error:", err);
                         }
                       }}
                     >
@@ -145,9 +145,9 @@ export default function AddLocationPage() {
                 <div className="mb-4.5 flex flex-col gap-6 xl:flex-row">
                   <div className="w-full xl:w-1/2">
                     <Label>Location Name*</Label>
-                    <Input 
-                      type="text" 
-                      placeholder="E.g., Chennai Port" 
+                    <Input
+                      type="text"
+                      placeholder="E.g., Chennai Port"
                       value={newLocationName}
                       onChange={(e) => setNewLocationName(e.target.value)}
                     />
@@ -160,7 +160,7 @@ export default function AddLocationPage() {
                         Loading parties...
                       </div>
                     ) : (
-                      <select 
+                      <select
                         value={selectedPartyId}
                         onChange={(e) => setSelectedPartyId(e.target.value === "" ? "" : Number.parseInt(e.target.value))}
                         className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 text-black outline-none transition focus:border-blue-500 active:border-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-white dark:focus:border-blue-500"
@@ -178,9 +178,9 @@ export default function AddLocationPage() {
 
                 <div className="mb-4.5">
                   <Label>Address*</Label>
-                  <Input 
-                    type="text" 
-                    placeholder="Map la select pannunga..." 
+                  <Input
+                    type="text"
+                    placeholder="Map la select pannunga..."
                     value={newAddress}
                     onChange={(e) => setNewAddress(e.target.value)}
                   />
@@ -188,25 +188,25 @@ export default function AddLocationPage() {
 
                 <div className="mb-4.5">
                   <Label>Location / City*</Label>
-                  <Input 
-                    type="text" 
-                    placeholder="E.g., Jabalpur, Madhya Pradesh" 
+                  <Input
+                    type="text"
+                    placeholder="E.g., Jabalpur, Madhya Pradesh"
                     value={newLocation}
                     onChange={(e) => setNewLocation(e.target.value)}
                   />
                 </div>
 
                 <div className="flex gap-4 justify-end">
-                  <Button 
-                    size="sm" 
-                    variant="outline" 
+                  <Button
+                    size="sm"
+                    variant="outline"
                     onClick={() => router.back()} // Cancel பண்ணா பின்னாடி போகும்
                   >
                     Cancel
                   </Button>
-                  <Button 
-                    size="sm" 
-                    onClick={handleSaveLocation} 
+                  <Button
+                    size="sm"
+                    onClick={handleSaveLocation}
                     disabled={isSaving}
                   >
                     {isSaving ? "Saving..." : "Save Location"}

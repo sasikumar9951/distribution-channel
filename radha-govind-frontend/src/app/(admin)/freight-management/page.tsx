@@ -5,7 +5,6 @@ import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
 import Button from "@/components/ui/button/Button";
 import { PlusIcon } from "@/icons";
-import { TrashBinIcon } from "@/icons";
 import Label from "@/components/form/Label";
 import Input from "@/components/form/input/InputField";
 
@@ -25,12 +24,12 @@ export default function FreightManagementPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   // Form State
-  const initialForm: FreightRecord = { 
-    fDate: "", 
-    fromParty: "", 
-    toParty: "", 
-    transportName: "", 
-    items: "", 
+  const initialForm: FreightRecord = {
+    fDate: "",
+    fromParty: "",
+    toParty: "",
+    transportName: "",
+    items: "",
     itemsQty: "",
     pmt: 0
   };
@@ -70,15 +69,15 @@ export default function FreightManagementPage() {
       <div className="space-y-6">
         {/* Navigation Buttons */}
         <div className="flex gap-3 flex-wrap">
-          <Button 
-            size="sm" 
-            startIcon={<PlusIcon />} 
+          <Button
+            size="sm"
+            startIcon={<PlusIcon />}
             onClick={() => globalThis.location.href = '/admin/freight-management/add-freight'}
           >
             Add Freight
           </Button>
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             variant="outline"
             onClick={() => globalThis.location.href = '/admin/freight-management/view-freight'}
           >
@@ -137,11 +136,11 @@ export default function FreightManagementPage() {
         <div className="p-6">
           <h3 className="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Add Freight (DB Fields)</h3>
           <form onSubmit={handleSubmit} className="space-y-4">
-            
+
             {/* 1. Date */}
             <div>
               <Label>Date (fDate)</Label>
-              <Input type="date" name="fDate" value={formData.fDate} onChange={handleInputChange}/>
+              <Input type="date" name="fDate" value={formData.fDate} onChange={handleInputChange} />
             </div>
 
             {/* 2. Parties */}

@@ -51,6 +51,7 @@ async function generateQuotationPdf(data, logoPath) {
         try {
           doc.image(logoPath, margin, 30, { height: 45, fit: [150, 45] });
         } catch (e) {
+          console.warn("⚠️ Failed to load logo, using text fallback:", e.message);
           // Fallback if logo fails
           doc
             .fontSize(20)
@@ -81,8 +82,7 @@ async function generateQuotationPdf(data, logoPath) {
         .font("Helvetica")
         .fillColor("#cbd5e1") // Light blue-gray
         .text(
-          `REF: ${
-            data.quote_number || "QT-" + Date.now().toString().slice(-6)
+          `REF: ${data.quote_number || "QT-" + Date.now().toString().slice(-6)
           }`,
           0,
           65,

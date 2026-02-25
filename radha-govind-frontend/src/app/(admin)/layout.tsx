@@ -10,9 +10,9 @@ import { useRouter } from "next/navigation";
 
 export default function AdminLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
+}>) {
   const { isExpanded, isHovered, isMobileOpen } = useSidebar();
   const router = useRouter(); // <-- Router hook-ah inga use pannunga
   const [isLoading, setIsLoading] = useState(true); // <-- Loading state add pannunga
@@ -21,24 +21,23 @@ export default function AdminLayout({
   useEffect(() => {
     // Client-side la mattum localStorage-ah access pannurom
     const token = localStorage.getItem('token');
-    
-    if (!token) {
-      // Token illana, signin page ku poidu
-      router.push('/signin');
-    } else {
-      // Token iruntha, loading ah stop pannitu page ah kaatu
+
+    if (token) {
       setIsLoading(false);
+    } else {
+      router.push('/signin');
     }
   }, [router]);
   // ----------------------------------------------
 
 
   // Dynamic class for main content margin based on sidebar state
-  const mainContentMargin = isMobileOpen
-    ? "ml-0"
-    : isExpanded || isHovered
-    ? "lg:ml-[290px]"
-    : "lg:ml-[90px]";
+  let mainContentMargin = "lg:ml-[90px]";
+  if (isMobileOpen) {
+    mainContentMargin = "ml-0";
+  } else if (isExpanded || isHovered) {
+    mainContentMargin = "lg:ml-[290px]";
+  }
 
   // Token check aagura varaikum, onnum kaatatha
   if (isLoading) {

@@ -3,8 +3,7 @@ import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
-import Button from "@/components/ui/button/Button";
-import { useRouter } from "next/navigation";
+
 import ListSearch from "@/components/common/ListSearch";
 import Input from "@/components/form/input/InputField";
 import { TrashBinIcon, PencilIcon, CheckLineIcon, CloseLineIcon } from "@/icons";
@@ -22,7 +21,6 @@ type Freight = {
 };
 
 export default function ViewFreightPage() {
-  const router = useRouter();
   const [freight, setFreight] = useState<Freight[]>([]);
   const [query, setQuery] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
@@ -112,6 +110,7 @@ export default function ViewFreightPage() {
           const errData = await res.json();
           errorMessage = errData.message || errData.error || JSON.stringify(errData);
         } catch (e) {
+          console.warn("Failed to parse error response:", e);
           errorMessage = `Server error: ${res.status} ${res.statusText}`;
         }
         console.error("Delete failed:", errorMessage);
@@ -171,11 +170,11 @@ export default function ViewFreightPage() {
                     const q = query.trim().toLowerCase();
                     const filtered = q
                       ? freight.filter((f) =>
-                          [f.fromParty, f.toParty, f.transportName, f.items]
-                            .join(" ")
-                            .toLowerCase()
-                            .includes(q)
-                        )
+                        [f.fromParty, f.toParty, f.transportName, f.items]
+                          .join(" ")
+                          .toLowerCase()
+                          .includes(q)
+                      )
                       : freight;
 
                     if (filtered.length === 0) {

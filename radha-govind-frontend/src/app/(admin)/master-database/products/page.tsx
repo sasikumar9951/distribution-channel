@@ -286,14 +286,16 @@ export default function ProductsPage() {
             </Button>
           </div>
 
-          {loading ? (
+          {loading && (
             <div className="flex flex-col items-center justify-center py-16 text-gray-500">
               <Loader size="md" />
               <p className="mt-4 text-sm">Loading Products...</p>
             </div>
-          ) : products.length === 0 ? (
+          )}
+          {!loading && products.length === 0 && (
             <div className="text-center py-10 text-gray-500">No products found</div>
-          ) : (
+          )}
+          {!loading && products.length > 0 && (
             <>
               <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-800">
                 <table className="w-full">
@@ -324,20 +326,18 @@ export default function ProductsPage() {
                         </td>
                         <td className="px-4 py-3 text-sm">
                           <span
-                            className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                              product.status === "Active"
+                            className={`inline-block px-2 py-1 rounded text-xs font-medium ${product.status === "Active"
                                 ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
                                 : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                            }`}
+                              }`}
                           >
                             {product.status}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
                           {product.status_from
-                            ? `${new Date(product.status_from).toLocaleDateString()} - ${
-                                product.status_to ? new Date(product.status_to).toLocaleDateString() : "Open"
-                              }`
+                            ? `${new Date(product.status_from).toLocaleDateString()} - ${product.status_to ? new Date(product.status_to).toLocaleDateString() : "Open"
+                            }`
                             : "—"}
                         </td>
                         <td className="px-4 py-3 text-sm flex gap-2">
@@ -384,11 +384,10 @@ export default function ProductsPage() {
                       <button
                         key={product.id || p}
                         onClick={() => setPage(p)}
-                        className={`px-3 py-1 rounded text-sm font-medium transition ${
-                          p === page
+                        className={`px-3 py-1 rounded text-sm font-medium transition ${p === page
                             ? "bg-blue-600 text-white"
                             : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-gray-200"
-                        }`}
+                          }`}
                       >
                         {p}
                       </button>
@@ -544,11 +543,10 @@ export default function ProductsPage() {
                   <div>
                     <p className="text-sm text-gray-500">Status</p>
                     <span
-                      className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                        selectedProduct.status === "Active"
+                      className={`inline-block px-2 py-1 rounded text-xs font-medium ${selectedProduct.status === "Active"
                           ? "bg-green-100 text-green-700"
                           : "bg-gray-100 text-gray-700"
-                      }`}
+                        }`}
                     >
                       {selectedProduct.status}
                     </span>
@@ -557,9 +555,8 @@ export default function ProductsPage() {
                     <p className="text-sm text-gray-500">Period</p>
                     <p className="text-gray-800 dark:text-white">
                       {selectedProduct.status_from
-                        ? `${new Date(selectedProduct.status_from).toLocaleDateString()} - ${
-                            selectedProduct.status_to ? new Date(selectedProduct.status_to).toLocaleDateString() : "Open"
-                          }`
+                        ? `${new Date(selectedProduct.status_from).toLocaleDateString()} - ${selectedProduct.status_to ? new Date(selectedProduct.status_to).toLocaleDateString() : "Open"
+                        }`
                         : "—"}
                     </p>
                   </div>

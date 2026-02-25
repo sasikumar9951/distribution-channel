@@ -1,9 +1,7 @@
 import express from "express";
 import { limiters } from "../utils/rate-limiter.js";
-const router = express.Router();
-import crypto from "node:crypto";
-
-export default (pool) => {
+const savedRoutesRouterFactory = (pool) => {
+  const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
@@ -216,3 +214,5 @@ export default (pool) => {
 
   return router;
 };
+
+export default savedRoutesRouterFactory;

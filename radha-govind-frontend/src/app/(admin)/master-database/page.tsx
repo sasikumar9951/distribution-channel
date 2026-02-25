@@ -28,7 +28,7 @@ export default function MasterDatabasePage() {
       document.body.appendChild(link);
       link.click();
       globalThis.URL.revokeObjectURL(url);
-      document.body.removeChild(link);
+      link.remove();
     } catch (err) {
       console.error("Download error:", err);
       alert(`Download failed: ${err instanceof Error ? err.message : "Unknown error"}`);
@@ -100,8 +100,9 @@ export default function MasterDatabasePage() {
 
           {/* 1. Select Table Type */}
           <div>
-            <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Select Data Type</label>
+            <label htmlFor="tableType" className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Select Data Type</label>
             <select
+              id="tableType"
               value={tableType}
               onChange={(e) => setTableType(e.target.value)}
               className="w-full rounded border border-gray-300 p-2 bg-white dark:bg-gray-800 dark:border-gray-700"
@@ -115,8 +116,9 @@ export default function MasterDatabasePage() {
 
           {/* 2. File Input */}
           <div>
-            <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Upload File (.xlsx, .csv)</label>
+            <label htmlFor="fileUpload" className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Upload File (.xlsx, .csv)</label>
             <input
+              id="fileUpload"
               type="file"
               accept=".xlsx, .xls, .csv"
               onChange={(e) => e.target.files && setFile(e.target.files[0])}

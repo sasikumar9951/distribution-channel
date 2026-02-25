@@ -7,9 +7,13 @@
  * This is simpler if you already have 2-factor authentication enabled.
  */
 
-const readline = require("node:readline");
-const fs = require("node:fs");
-const path = require("node:path");
+import readline from "node:readline";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const rl = readline.createInterface({
   input: process.stdin,
@@ -68,7 +72,7 @@ rl.question(
 
         // Update or add IMAP_PASS
         if (envContent.includes("IMAP_PASS=")) {
-          envContent = envContent.replace(
+          envContent = envContent.replaceAll(
             /IMAP_PASS=.*/g,
             `IMAP_PASS=${sanitized}`
           );

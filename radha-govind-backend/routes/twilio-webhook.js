@@ -1,5 +1,5 @@
 import express from "express";
-import { updateWhatsAppDeliveryStatus, verifyTwilioWebhookSignature } from "../utils/twilio.js";
+import { updateWhatsAppDeliveryStatus } from "../utils/twilio.js";
 import { limiters } from "../utils/rate-limiter.js";
 
 /**
@@ -38,21 +38,6 @@ const twilioWebhookRouterFactory = (pool) => {
       const errorCode = req.body.ErrorCode;
       const errorMessage = req.body.ErrorMessage;
 
-      // Optional: Verify Twilio webhook signature
-      // Uncomment to enable signature verification (requires full URL and original request body)
-      /*
-      const url = `https://your-domain${req.originalUrl}`;
-      const isValid = verifyTwilioWebhookSignature(
-        url,
-        req.body,
-        req.get("X-Twilio-Signature")
-      );
-      
-      if (!isValid) {
-        console.warn("⚠️  Invalid Twilio webhook signature");
-        return res.status(403).json({ error: "Forbidden: Invalid signature" });
-      }
-      */
 
       if (!messageSid) {
         return res.status(400).json({ error: "MessageSid is required" });

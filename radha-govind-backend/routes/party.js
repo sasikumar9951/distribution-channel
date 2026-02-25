@@ -1,10 +1,10 @@
 import express from "express";
 import axios from "axios";
-const router = express.Router();
 import { limiters } from "../utils/rate-limiter.js";
 
 // ...existing code...
 const partyRouterFactory = (pool) => {
+  const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 

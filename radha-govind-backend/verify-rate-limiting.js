@@ -72,9 +72,8 @@ for (const file of routeFiles) {
       if (hasRateLimiter) {
         protectedEndpoints++;
         // Extract the route method and path
-        const routeMatch = line.match(
-          /router\.(get|post|put|delete|patch)\("([^"]+)"/,
-        );
+        const routeRegex = /router\.(get|post|put|delete|patch)\("([^"]+)"/;
+        const routeMatch = routeRegex.exec(line);
         if (routeMatch) {
           const method = routeMatch[1].toUpperCase();
           const routePath = routeMatch[2];
