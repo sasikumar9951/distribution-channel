@@ -1,12 +1,11 @@
 {
-  
   "name": "radha-govind-backend",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"No tests yet\"",
-    "test:coverage": "echo \"No coverage yet\""
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --passWithNoTests",
+    "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage"
   },
   "keywords": [],
   "author": "",
@@ -33,5 +32,9 @@
   },
   "overrides": {
     "semver": "7.7.3"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "supertest": "^7.2.2"
   }
 }

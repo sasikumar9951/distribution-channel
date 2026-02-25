@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "echo \"No tests yet\"",
-  "test:coverage": "echo \"No coverage yet\""
+    "test": "jest --coverage --passWithNoTests",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.15",
@@ -39,14 +39,21 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@svgr/webpack": "^8.1.0",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/react-transition-group": "^4.4.12",
     "eslint": "^9",
     "eslint-config-next": "15.1.3",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
     "postcss": "^8",
     "tailwindcss": "^4.0.0",
+    "ts-jest": "^29.4.6",
     "typescript": "^5"
   },
   "overrides": {

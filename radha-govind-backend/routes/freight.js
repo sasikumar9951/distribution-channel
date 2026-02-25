@@ -217,6 +217,8 @@ const freightRouterFactory = (pool) => {
       vehicle_type,
       driver_wage,
       trip_expenses,
+      load_weight_tonnes,
+      return_load_probability,
     } = req.body;
 
     // Validate required inputs

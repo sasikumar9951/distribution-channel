@@ -355,7 +355,7 @@ const productsRouterFactory = (pool) => {
       const result = await client.query(q);
       client.release();
 
-      const ExcelJS = require("exceljs");
+      const ExcelJS = (await import("exceljs")).default;
       const data = result.rows.map((r) => ({
         id: r.id,
         name: r.name,
@@ -672,8 +672,8 @@ const productsRouterFactory = (pool) => {
       client.release();
 
       // 4. Get Twilio client
-      const { getTwilioClient } = require("../utils/twilio");
-      const twilioClient = getTwilioClient();
+      const twilioModule = await import("../utils/twilio.js");
+      const twilioClient = twilioModule.getTwilioClient();
       const fromWhatsApp = process.env.TWILIO_WHATSAPP_FROM;
       const templateSid = process.env.TWILIO_DAILY_RATES_TEMPLATE_SID;
 
