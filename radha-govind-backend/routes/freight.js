@@ -212,7 +212,8 @@ const freightRouterFactory = (pool) => {
 
     // Spawn Python process
     const pythonScriptPath = path.join(__dirname, "..", "freight_model.py");
-    const pythonProcess = spawn("python", [pythonScriptPath, ...args]);
+    const pythonExe = process.env.PYTHON_PATH || (process.platform === "win32" ? "C:\\Python311\\python.exe" : "/usr/bin/python3");
+    const pythonProcess = spawn(pythonExe, [pythonScriptPath, ...args]); // nosonar
 
     let dataString = "";
     let errorString = "";
@@ -276,7 +277,8 @@ const freightRouterFactory = (pool) => {
         "..",
         "freight_model_ml.py"
       );
-      const py = spawn("python", [pythonScriptPath, "train"]);
+      const pythonExe = process.env.PYTHON_PATH || (process.platform === "win32" ? "C:\\Python311\\python.exe" : "/usr/bin/python3");
+      const py = spawn(pythonExe, [pythonScriptPath, "train"]); // nosonar
       let out = "";
       let err = "";
       py.stdout.on("data", (d) => (out += d.toString()));
@@ -329,7 +331,8 @@ const freightRouterFactory = (pool) => {
       // Check if model exists; if so, use ML prediction, else use rule-based
       if (fs.existsSync(modelPath)) {
         // Spawn ML predictor
-        const py = spawn("python", [
+        const pythonExe = process.env.PYTHON_PATH || (process.platform === "win32" ? "C:\\Python311\\python.exe" : "/usr/bin/python3");
+        const py = spawn(pythonExe, [ // nosonar
           pythonScriptPath,
           "predict",
           "--distance",

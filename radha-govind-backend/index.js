@@ -7,6 +7,7 @@ import { initializeReminderScheduler } from "./utils/reminder-scheduler.js";
 import { loadScheduledJobsFromDatabase } from "./utils/scheduler.js";
 
 const app = express();
+app.disable("x-powered-by");
 const port = 5000;
 app.use(
   cors({

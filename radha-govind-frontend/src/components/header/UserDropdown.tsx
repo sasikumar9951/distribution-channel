@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react"; // useState, useEffect import pannurom
 import { Dropdown } from "../ui/dropdown/Dropdown";
-import { DropdownItem } from "../ui/dropdown/DropdownItem";
 import { useRouter } from "next/navigation"; // Redirect panna
 
 export default function UserDropdown() {

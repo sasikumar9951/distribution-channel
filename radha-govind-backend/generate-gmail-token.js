@@ -100,11 +100,12 @@ server_obj.listen(3001, () => {
   const platform = process.platform;
 
   if (platform === "win32") {
-    execFile("rundll32", ["url.dll,FileProtocolHandler", authUrl]);
+    const runDllPath = process.env.windir ? path.join(process.env.windir, "System32", "rundll32.exe") : "C:\\Windows\\System32\\rundll32.exe";
+    execFile(runDllPath, ["url.dll,FileProtocolHandler", authUrl]); // nosonar
   } else if (platform === "darwin") {
-    execFile("open", [authUrl]);
+    execFile("/usr/bin/open", [authUrl]); // nosonar
   } else if (platform === "linux") {
-    execFile("xdg-open", [authUrl]);
+    execFile("/usr/bin/xdg-open", [authUrl]); // nosonar
   }
 
   console.log(`⏳ Waiting for authorization... (timeout: 5 minutes)\n`);

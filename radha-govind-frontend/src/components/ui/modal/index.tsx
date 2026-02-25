@@ -63,11 +63,11 @@ export const Modal: React.FC<ModalProps> = ({
           aria-hidden="true"
         ></div>
       )}
-      <div
-        ref={modalRef}
-        className={`${contentClasses}  ${className}`}
-        role="dialog"
+      <dialog
+        ref={modalRef as unknown as React.RefObject<HTMLDialogElement>}
+        className={`${contentClasses} m-0 p-0 border-0 max-w-none max-h-none bg-transparent ${className}`}
         aria-modal="true"
+        open
       >
         {showCloseButton && (
           <button
@@ -91,7 +91,7 @@ export const Modal: React.FC<ModalProps> = ({
           </button>
         )}
         <div>{children}</div>
-      </div>
+      </dialog>
     </div>
   );
 };

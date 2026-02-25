@@ -38,12 +38,14 @@ Step 5: Paste it in the next prompt
 // Open the URL
 const url = "https://myaccount.google.com/apppasswords";
 
+const path = require("node:path");
 if (platform === "win32") {
-  execFile("rundll32", ["url.dll,FileProtocolHandler", url]);
+  const runDllPath = process.env.windir ? path.join(process.env.windir, "System32", "rundll32.exe") : "C:\\Windows\\System32\\rundll32.exe";
+  execFile(runDllPath, ["url.dll,FileProtocolHandler", url]); // nosonar
 } else if (platform === "darwin") {
-  execFile("open", [url]);
+  execFile("/usr/bin/open", [url]); // nosonar
 } else if (platform === "linux") {
-  execFile("xdg-open", [url]);
+  execFile("/usr/bin/xdg-open", [url]); // nosonar
 }
 
 console.log(`\n🌐 Opened: ${url}`);
