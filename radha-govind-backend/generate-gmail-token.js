@@ -96,15 +96,15 @@ server_obj.listen(3001, () => {
   console.log(`🌐 Opening browser: ${authUrl}\n`);
 
   // Try to open browser automatically
-  const { exec } = require("node:child_process");
+  const { execFile } = require("node:child_process");
   const platform = process.platform;
 
   if (platform === "win32") {
-    exec(`start "${authUrl}"`);
+    execFile("rundll32", ["url.dll,FileProtocolHandler", authUrl]);
   } else if (platform === "darwin") {
-    exec(`open "${authUrl}"`);
+    execFile("open", [authUrl]);
   } else if (platform === "linux") {
-    exec(`xdg-open "${authUrl}"`);
+    execFile("xdg-open", [authUrl]);
   }
 
   console.log(`⏳ Waiting for authorization... (timeout: 5 minutes)\n`);

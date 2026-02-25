@@ -7,7 +7,7 @@
  * and help you set up email sending in 2 minutes
  */
 
-const { exec } = require("node:child_process");
+const { execFile } = require("node:child_process");
 const platform = process.platform;
 
 console.log(`
@@ -39,11 +39,11 @@ Step 5: Paste it in the next prompt
 const url = "https://myaccount.google.com/apppasswords";
 
 if (platform === "win32") {
-  exec(`start ${url}`);
+  execFile("rundll32", ["url.dll,FileProtocolHandler", url]);
 } else if (platform === "darwin") {
-  exec(`open "${url}"`);
+  execFile("open", [url]);
 } else if (platform === "linux") {
-  exec(`xdg-open "${url}"`);
+  execFile("xdg-open", [url]);
 }
 
 console.log(`\n🌐 Opened: ${url}`);

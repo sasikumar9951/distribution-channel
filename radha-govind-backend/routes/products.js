@@ -9,7 +9,13 @@ const router = express.Router();
 
 // Configure multer to use memory storage; files will be uploaded to S3
 const storage = multer.memoryStorage();
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB limit per file
+    files: 5 // Maximum 5 files per request
+  }
+});
 // Move helper functions to module scope so they are not recreated per-initialization
 /**
  * Helper: Parse Excel rows from workbook
@@ -271,10 +277,10 @@ const productsRouterFactory = (pool) => {
             VALUES ($1, $2, $3, $4, $5)
           `;
 
+            const crypto = await import('node:crypto');
             for (const file of req.files) {
-              const key = `products/${Date.now()}-${Math.random()
-                .toString(36)
-                .substring(7)}-${file.originalname}`;
+              const uuid = crypto.randomUUID();
+              const key = `products/${Date.now()}-${uuid}-${file.originalname}`;
               // upload buffer to s3
               await uploadToS3(file.buffer, key, file.mimetype);
               await client.query(attQuery, [
