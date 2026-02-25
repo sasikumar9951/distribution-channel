@@ -241,9 +241,9 @@ const getPlantBadgeClass = (source: string) => {
 };
 
 const getPlantMarkerIcon = (source: string) => {
-  if (source === "History") return "http://maps.google.com/mapfiles/ms/icons/green-dot.png";
-  if (source === "DB") return "http://maps.google.com/mapfiles/ms/icons/blue-dot.png";
-  return "http://maps.google.com/mapfiles/ms/icons/red-dot.png";
+  if (source === "History") return "https://maps.google.com/mapfiles/ms/icons/green-dot.png";
+  if (source === "DB") return "https://maps.google.com/mapfiles/ms/icons/blue-dot.png";
+  return "https://maps.google.com/mapfiles/ms/icons/red-dot.png";
 };
 
 export default function RoutePlanningPage() {
@@ -446,7 +446,7 @@ export default function RoutePlanningPage() {
   }
 
   function addWaypoint() {
-    setWaypoints((s) => [...s, { id: Date.now().toString() + Math.random(), value: "" }]);
+    setWaypoints((s) => [...s, { id: crypto.randomUUID(), value: "" }]);
   }
 
   function updateWaypoint(id: string, val: string) {

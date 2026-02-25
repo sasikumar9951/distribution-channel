@@ -35,6 +35,7 @@ function createTransporter() {
     try {
       const transporter = nodemailer.createTransport({
         service: "gmail",
+        secure: true,
         auth: {
           type: "OAuth2",
           user: GMAIL_USER,
@@ -58,8 +59,8 @@ function createTransporter() {
     console.log("✅ Gmail SMTP configured (fallback from OAuth2)");
     return nodemailer.createTransport({
       host: "smtp.gmail.com",
-      port: 587,
-      secure: false,
+      port: 465,
+      secure: true,
       auth: {
         user: GMAIL_USER,
         pass: IMAP_PASS,

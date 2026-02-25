@@ -6,7 +6,10 @@ import { limiters } from "../utils/rate-limiter.js";
 
 // Configure Multer (File upload memory-la handle panna)
 const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
+const upload = multer({
+  storage: storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB limit
+});
 
 const masterDataRouterFactory = (pool) => {
   const moderateLimiter = limiters.moderate();
@@ -197,24 +200,23 @@ export const downloadCsv = (pool) => {
         .concat(
           rows.map((r) =>
             headers
-                .map(
-                  (h) =>
-                    `"${
-                      r[h] !== null && r[h] !== undefined
-                        ? String(r[h]).replaceAll('"', '""')
-                        : ""
-                    }"`,
-                )
-                .join(","),
+              .map(
+                (h) =>
+                  `"${r[h] !== null && r[h] !== undefined
+                    ? String(r[h]).replaceAll('"', '""')
+                    : ""
+                  }"`,
+              )
+              .join(","),
           ),
         )
         .join("\n");
 
       res.setHeader("Content-Type", "text/csv");
-res.setHeader(
-  "Content-Disposition",
-  `attachment; filename="${table}_${Date.now()}.xlsx"`,
-);
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename="${table}_${Date.now()}.xlsx"`,
+      );
       res.send(csv);
     } catch (err) {
       console.error("Download CSV error:", err);
