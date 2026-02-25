@@ -5,6 +5,8 @@ import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
 import Select from "@/components/form/Select";
 import ListSearch from "@/components/common/ListSearch";
+import Label from "@/components/form/Label";
+import Button from "@/components/ui/button/Button";
 
 interface FreightOrder {
   id: number;
@@ -29,8 +31,7 @@ interface ShipmentTimeline {
   created_at: string;
 }
 
-export default function FreightManagementPage()
-{
+export default function FreightManagementPage() {
   const [orders, setOrders] = useState<FreightOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
@@ -72,7 +73,7 @@ export default function FreightManagementPage()
         // Failed to fetch orders
       }
     } catch (err) {
-      // Error occurred
+      console.error("Error fetching orders:", err);
     } finally {
       setLoading(false);
     }
@@ -89,7 +90,7 @@ export default function FreightManagementPage()
         setStats(data);
       }
     } catch (err) {
-      // Error occurred
+      console.error("Error fetching stats:", err);
     }
   }
 
@@ -106,7 +107,7 @@ export default function FreightManagementPage()
         setShowDetails(true);
       }
     } catch (err) {
-      // Error occurred
+      console.error("Error fetching order details:", err);
     }
   }
 
@@ -214,14 +215,18 @@ export default function FreightManagementPage()
           </div>
         </div>
 
-        {loading ? (
+        {loading && (
           <div className="flex flex-col items-center justify-center py-16 text-gray-500">
             <Loader size="md" />
             <p className="mt-4 text-sm">Loading Shipments...</p>
           </div>
-        ) : filteredOrders.length === 0 ? (
+        )}
+
+        {!loading && filteredOrders.length === 0 && (
           <div className="text-center py-8 text-gray-500">No shipments match your search</div>
-        ) : (
+        )}
+
+        {!loading && filteredOrders.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -363,11 +368,10 @@ export default function FreightManagementPage()
                 <div key={event.id} className="flex gap-4">
                   <div className="flex flex-col items-center">
                     <div
-                      className={`w-3 h-3 rounded-full ${
-                        idx === timeline.length - 1
-                          ? "bg-blue-500"
-                          : "bg-green-500"
-                      }`}
+                      className={`w-3 h-3 rounded-full ${idx === timeline.length - 1
+                        ? "bg-blue-500"
+                        : "bg-green-500"
+                        }`}
                     ></div>
                     {idx < timeline.length - 1 && (
                       <div className="w-0.5 h-12 bg-gray-200 dark:bg-gray-700"></div>

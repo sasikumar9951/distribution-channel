@@ -31,7 +31,7 @@ function QuotationContent() {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [vehicle, setVehicle] = useState<string>(initialVehicle);
-  const [product, setProduct] = useState<string>(productId);
+  const [product] = useState<string>(productId);
 
   // Schedule States
   const [scheduleType, setScheduleType] = useState<
@@ -71,6 +71,15 @@ function QuotationContent() {
     };
     fetchRecentQuotations();
   }, []);
+
+  const getStatusClass = (status: string) => {
+    switch (status) {
+      case "Sent": return "bg-blue-100 text-blue-800";
+      case "Failed": return "bg-red-100 text-red-800";
+      case "Partial Send": return "bg-yellow-100 text-yellow-800";
+      default: return "bg-gray-100 text-gray-800";
+    }
+  };
 
   const handleSendQuote = async () => {
     if (!toEmail || !clientName) {
@@ -247,17 +256,17 @@ function QuotationContent() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Send Type</Label>
-                    <Select
-                      options={[
-                        { label: "Send Immediately", value: "immediate" },
-                        { label: "Send Once", value: "once" },
-                        { label: "Weekly", value: "weekly" },
-                        { label: "Monthly", value: "monthly" },
-                        { label: "Custom (Cron)", value: "custom" },
-                      ]}
-                      value={scheduleType}
-                      onChange={(e) => setScheduleType(e.target.value as any)}
-                    />
+                  <Select
+                    options={[
+                      { label: "Send Immediately", value: "immediate" },
+                      { label: "Send Once", value: "once" },
+                      { label: "Weekly", value: "weekly" },
+                      { label: "Monthly", value: "monthly" },
+                      { label: "Custom (Cron)", value: "custom" },
+                    ]}
+                    value={scheduleType}
+                    onChange={(e) => setScheduleType(e.target.value as any)}
+                  />
                 </div>
 
                 {scheduleType !== "immediate" && (
@@ -303,12 +312,13 @@ function QuotationContent() {
               <div className="space-y-3">
                 <div className="flex items-center">
                   <input
+                    id="send-reminder"
                     type="checkbox"
                     checked={sendReminder}
                     onChange={(e) => setSendReminder(e.target.checked)}
                     className="rounded"
                   />
-                  <label className="ml-2">Send Reminder</label>
+                  <label htmlFor="send-reminder" className="ml-2">Send Reminder</label>
                 </div>
 
                 {sendReminder && (
@@ -352,12 +362,13 @@ function QuotationContent() {
               <div className="space-y-3">
                 <div className="flex items-center">
                   <input
+                    id="send-whatsapp"
                     type="checkbox"
                     checked={sendViaWhatsApp}
                     onChange={(e) => setSendViaWhatsApp(e.target.checked)}
                     className="rounded"
                   />
-                  <label className="ml-2">Send via WhatsApp</label>
+                  <label htmlFor="send-whatsapp" className="ml-2">Send via WhatsApp</label>
                 </div>
 
                 {sendViaWhatsApp && (
@@ -376,7 +387,7 @@ function QuotationContent() {
 
             {/* Send Button */}
             <div className="flex justify-end gap-2">
-              <Button size="sm" variant="outline" onClick={() => {}}>
+              <Button size="sm" variant="outline" onClick={() => { }}>
                 Save as Draft
               </Button>
               <Button
@@ -438,14 +449,18 @@ function QuotationContent() {
       {/* Recent Quotations */}
       <div className="col-span-12 mt-8">
         <ComponentCard title="📨 Recent Quotations & Feedback">
-          {loadingRecent ? (
+          {loadingRecent && (
             <div className="p-8 flex flex-col items-center justify-center min-h-[300px] text-gray-500">
               <Loader size="md" />
               <p className="mt-4 text-sm">Loading recent quotations...</p>
             </div>
-          ) : recentQuotations.length === 0 ? (
+          )}
+
+          {!loadingRecent && recentQuotations.length === 0 && (
             <div className="p-8 text-center text-gray-500">No quotations sent yet</div>
-          ) : (
+          )}
+
+          {!loadingRecent && recentQuotations.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
@@ -461,12 +476,7 @@ function QuotationContent() {
                     <tr key={q.id} className="hover:bg-gray-50 dark:hover:bg-gray-800 border-b">
                       <td className="border px-4 py-3 text-sm font-medium">{q.subject}</td>
                       <td className="border px-4 py-3 text-sm">
-                        <span className={`px-2 py-1 rounded text-xs font-semibold ${
-                          q.status === "Sent" ? "bg-blue-100 text-blue-800" :
-                          q.status === "Failed" ? "bg-red-100 text-red-800" :
-                          q.status === "Partial Send" ? "bg-yellow-100 text-yellow-800" :
-                          "bg-gray-100 text-gray-800"
-                        }`}>
+                        <span className={`px-2 py-1 rounded text-xs font-semibold ${getStatusClass(q.status)}`}>
                           {q.status}
                         </span>
                       </td>

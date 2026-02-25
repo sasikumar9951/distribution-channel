@@ -14,7 +14,6 @@ import {
   FiCheckCircle,
   FiClock,
   FiAlertCircle,
-  FiX,
   FiRefreshCw
 } from "react-icons/fi";
 interface DashboardData {
@@ -83,15 +82,12 @@ export default function DashboardPage() {
   const [endDate, setEndDate] = useState<string>(() => new Date().toISOString().slice(0, 10));
   const [period, setPeriod] = useState<string>("month");
   const [revenueSeries, setRevenueSeries] = useState<Array<{ period: string; revenue: number }>>([]);
-  const [quotationSeries, setQuotationSeries] = useState<any[]>([]);
   const [quotationSummary, setQuotationSummary] = useState<any>(null);
   const [mailStats, setMailStats] = useState<any>(null);
-  const [freightPerformance, setFreightPerformance] = useState<any>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState<boolean>(false);
   const [revenueError, setRevenueError] = useState<string | null>(null);
   const [quotationError, setQuotationError] = useState<string | null>(null);
   const [mailError, setMailError] = useState<string | null>(null);
-  const [freightError, setFreightError] = useState<string | null>(null);
 
   // 1. Fetch System Stats
   useEffect(() => {
@@ -134,7 +130,6 @@ export default function DashboardPage() {
     setRevenueError(null);
     setQuotationError(null);
     setMailError(null);
-    setFreightError(null);
     try {
       const base = process.env.NEXT_PUBLIC_API_BASE || "";
 
@@ -159,12 +154,10 @@ export default function DashboardPage() {
         const qRes = await fetch(`${base}/api/analytics/quotation?start_date=${startDate}&end_date=${endDate}&period=${period}`);
         if (!qRes.ok) throw new Error(`Status ${qRes.status}`);
         const qData = await qRes.json();
-        setQuotationSeries(qData.timeseries || []);
         setQuotationSummary(qData.summary || null);
       } catch (e: any) {
         console.error("Quotation fetch error:", e);
         setQuotationError(String(e.message || e));
-        setQuotationSeries([]);
         setQuotationSummary(null);
       }
 
@@ -178,18 +171,6 @@ export default function DashboardPage() {
         console.error("Mail analytics fetch error:", e);
         setMailError(String(e.message || e));
         setMailStats(null);
-      }
-
-      // Freight performance
-      try {
-        const fRes = await fetch(`${base}/api/analytics/freight?start_date=${startDate}&end_date=${endDate}`);
-        if (!fRes.ok) throw new Error(`Status ${fRes.status}`);
-        const fData = await fRes.json();
-        setFreightPerformance(fData || null);
-      } catch (e: any) {
-        console.error("Freight analytics fetch error:", e);
-        setFreightError(String(e.message || e));
-        setFreightPerformance(null);
       }
 
     } finally {
@@ -216,13 +197,10 @@ export default function DashboardPage() {
       }
 
       if (data.quotation) {
-        setQuotationSeries(data.quotation.timeseries || []);
         setQuotationSummary(data.quotation.summary || null);
       }
 
       if (data.mail) setMailStats(data.mail || null);
-
-      if (data.freight) setFreightPerformance(data.freight || null);
     } catch (err) {
       console.error('Failed to load sample data', err);
       alert('Failed to load sample data: ' + String(err));
@@ -346,8 +324,9 @@ export default function DashboardPage() {
               {/* Date & Period Filters */}
               <div className="flex flex-wrap items-center gap-3 mb-6 pb-6 border-b border-gray-100 dark:border-gray-700">
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-medium text-gray-600 dark:text-gray-400">From</label>
+                  <label htmlFor="start-date" className="text-xs font-medium text-gray-600 dark:text-gray-400">From</label>
                   <input
+                    id="start-date"
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
@@ -355,8 +334,9 @@ export default function DashboardPage() {
                   />
                 </div>
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-medium text-gray-600 dark:text-gray-400">To</label>
+                  <label htmlFor="end-date" className="text-xs font-medium text-gray-600 dark:text-gray-400">To</label>
                   <input
+                    id="end-date"
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
@@ -364,8 +344,9 @@ export default function DashboardPage() {
                   />
                 </div>
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-medium text-gray-600 dark:text-gray-400">Period</label>
+                  <label htmlFor="period-select" className="text-xs font-medium text-gray-600 dark:text-gray-400">Period</label>
                   <select
+                    id="period-select"
                     value={period}
                     onChange={(e) => setPeriod(e.target.value)}
                     className="border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -385,7 +366,7 @@ export default function DashboardPage() {
 
               {/* Revenue Chart - Enhanced Visualization */}
               <div className="h-72 flex flex-col">
-                {revenueSeries && revenueSeries.length > 0 ? (
+                {revenueSeries && revenueSeries.length > 0 && (
                   <div className="flex-1 flex flex-col gap-2.5 overflow-y-auto pr-2">
                     {(() => {
                       const vals = revenueSeries.map((r) => r.revenue);
@@ -393,23 +374,24 @@ export default function DashboardPage() {
                       const min = Math.min(...vals, 1);
                       const sorted = [...revenueSeries].sort((a, b) => new Date(b.period).getTime() - new Date(a.period).getTime()).slice(0, 12);
 
-                      return sorted.map((r, i) => {
+                      return sorted.map((r) => {
                         const percentage = ((r.revenue - min) / (max - min || 1)) * 100;
                         const revenueNum = Number(r.revenue) || 0;
                         const isHigher = revenueNum > (max * 0.7);
                         const isLower = revenueNum < (max * 0.3);
+                        let bgClass = 'bg-linear-to-r from-blue-400 to-blue-600 dark:from-blue-500 dark:to-blue-700';
+                        if (isHigher) bgClass = 'bg-linear-to-r from-green-400 to-green-600';
+                        else if (isLower) bgClass = 'bg-linear-to-r from-amber-400 to-amber-600';
+
                         return (
-                          <div key={`rev-${i}`} className="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30 p-2 rounded-lg transition-all duration-200">
+                          <div key={r.period} className="flex items-center gap-3 group cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30 p-2 rounded-lg transition-all duration-200">
                             <span className="text-xs font-medium text-gray-700 dark:text-gray-300 w-24 shrink-0">
                               {new Date(r.period).toLocaleDateString('en-IN', { month: 'short', year: '2-digit' })}
                             </span>
                             <div className="flex-1 relative h-8 bg-linear-to-r from-gray-50 to-gray-100 dark:from-gray-700 dark:to-gray-600 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-600">
                               {/* Gradient bar with animation */}
                               <div
-                                className={`h-full transition-all duration-500 ease-out flex items-center justify-end pr-3 relative group/bar ${isHigher ? 'bg-linear-to-r from-green-400 to-green-600' :
-                                    isLower ? 'bg-linear-to-r from-amber-400 to-amber-600' :
-                                      'bg-linear-to-r from-blue-400 to-blue-600 dark:from-blue-500 dark:to-blue-700'
-                                  } shadow-sm group-hover:shadow-md`}
+                                className={`h-full transition-all duration-500 ease-out flex items-center justify-end pr-3 relative group/bar ${bgClass} shadow-sm group-hover:shadow-md`}
                                 style={{
                                   width: `${Math.max(percentage, 8)}%`,
                                 }}
@@ -432,7 +414,9 @@ export default function DashboardPage() {
                       });
                     })()}
                   </div>
-                ) : analyticsLoading ? (
+                )}
+
+                {(!revenueSeries || revenueSeries.length === 0) && analyticsLoading && (
                   <div className="h-full flex items-center justify-center">
                     <div className="w-3/4 space-y-3 animate-pulse">
                       {[1, 2, 3].map((i) => (
@@ -440,7 +424,9 @@ export default function DashboardPage() {
                       ))}
                     </div>
                   </div>
-                ) : (
+                )}
+
+                {(!revenueSeries || revenueSeries.length === 0) && !analyticsLoading && (
                   <div className="h-full flex items-center justify-center">
                     <div className="text-center">
                       <FiAlertCircle size={32} className="mx-auto text-gray-400 dark:text-gray-600 mb-2" />
@@ -466,7 +452,7 @@ export default function DashboardPage() {
             title="Quotations Summary"
             icon={<FiCheckCircle size={20} />}
           >
-            {quotationError ? (
+            {quotationError && (
               <div className="text-center py-8">
                 <FiAlertCircle size={32} className="mx-auto text-red-500 mb-2" />
                 <p className="text-sm text-red-600 dark:text-red-400 mb-3">Failed to load quotations</p>
@@ -474,7 +460,9 @@ export default function DashboardPage() {
                   Retry
                 </button>
               </div>
-            ) : quotationSummary && quotationSummary.total_quotations > 0 ? (
+            )}
+
+            {!quotationError && quotationSummary && quotationSummary.total_quotations > 0 && (
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   <StatusBadge
@@ -509,13 +497,17 @@ export default function DashboardPage() {
                   />
                 </div>
               </div>
-            ) : analyticsLoading ? (
+            )}
+
+            {!quotationError && (!quotationSummary || quotationSummary.total_quotations <= 0) && analyticsLoading && (
               <div className="space-y-3 animate-pulse">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={`sk-q-${i}`} className="h-16 bg-gray-200 dark:bg-gray-700 rounded-lg" />
                 ))}
               </div>
-            ) : (
+            )}
+
+            {!quotationError && (!quotationSummary || quotationSummary.total_quotations <= 0) && !analyticsLoading && (
               <div className="text-center py-8">
                 <FiAlertCircle size={32} className="mx-auto text-gray-400 dark:text-gray-600 mb-2" />
                 <p className="text-sm text-gray-500 dark:text-gray-400">No quotation data available</p>
@@ -528,7 +520,7 @@ export default function DashboardPage() {
             title="Mail Insights"
             icon={<FiClock size={20} />}
           >
-            {mailError ? (
+            {mailError && (
               <div className="text-center py-8">
                 <FiAlertCircle size={32} className="mx-auto text-red-500 mb-2" />
                 <p className="text-sm text-red-600 dark:text-red-400 mb-3">Failed to load mail analytics</p>
@@ -536,7 +528,9 @@ export default function DashboardPage() {
                   Retry
                 </button>
               </div>
-            ) : mailStats && (mailStats.status_breakdown || mailStats.stats) ? (
+            )}
+
+            {!mailError && mailStats && (mailStats.status_breakdown || mailStats.stats) && (
               <div className="space-y-4">
                 {/* Status Breakdown */}
                 {mailStats.status_breakdown && mailStats.status_breakdown.length > 0 && (
@@ -573,7 +567,9 @@ export default function DashboardPage() {
                   </div>
                 )}
               </div>
-            ) : (
+            )}
+
+            {!mailError && (!mailStats || (!mailStats.status_breakdown && !mailStats.stats)) && (
               <div className="text-center py-8">
                 <FiAlertCircle size={32} className="mx-auto text-gray-400 dark:text-gray-600 mb-2" />
                 <p className="text-sm text-gray-500 dark:text-gray-400">No mail data available</p>

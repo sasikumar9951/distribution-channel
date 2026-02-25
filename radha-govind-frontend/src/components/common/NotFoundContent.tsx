@@ -4,7 +4,7 @@ import Link from "next/link";
 import React from "react";
 
 interface NotFoundContentProps {
-    footerText?: string;
+    readonly footerText?: string;
 }
 
 export default function NotFoundContent({ footerText = "Radha Govind Extractions" }: NotFoundContentProps) {

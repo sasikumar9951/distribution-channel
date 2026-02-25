@@ -1,11 +1,9 @@
 "use client";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import Checkbox from "@/components/form/input/Checkbox";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
-import Link from "next/link";
 
 export default function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -37,6 +35,7 @@ export default function SignInForm() {
         setError(data.message || "Login failed. Please try again.");
       }
     } catch (err) {
+      console.error("Login error:", err);
       setError("Could not connect to the server.");
     }
   };
@@ -82,34 +81,18 @@ export default function SignInForm() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                     />
-                    <span
+                    <button
+                      type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setShowPassword(!showPassword);
-                        }
-                      }}
-                      role="button"
-                      tabIndex={0}
-                      className="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2"
+                      className="absolute z-30 -translate-y-1/2 cursor-pointer right-4 top-1/2 bg-transparent border-none p-0"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
-                      {showPassword ? (
-                        <img
-                          src="/icons/eye.svg"
-                          alt="Show password"
-                          className="w-5 h-5"
-                        />
-                      ) : (
-                        <img
-                          src="/icons/eye-close.svg"
-                          alt="Hide password"
-                          className="w-5 h-5"
-                        />
-                      )}
-
-                    </span>
+                      <img
+                        src={showPassword ? "/icons/eye.svg" : "/icons/eye-close.svg"}
+                        alt=""
+                        className="w-5 h-5"
+                      />
+                    </button>
                   </div>
                 </div>
 

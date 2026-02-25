@@ -4,7 +4,6 @@ import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
 import Button from "@/components/ui/button/Button";
-import Label from "@/components/form/Label";
 import Input from "@/components/form/input/InputField";
 import ListSearch from "@/components/common/ListSearch";
 import { TrashBinIcon, PencilIcon } from "@/icons";
@@ -107,7 +106,7 @@ export default function ViewPartyPage() {
       console.error("No ID provided for delete");
       return;
     }
-    
+
     if (!confirm("Are you sure you want to delete this party?")) {
       return;
     }

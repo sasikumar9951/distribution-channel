@@ -146,7 +146,7 @@ const extractRouteData = (result: google.maps.DirectionsResult) => {
     distance: distanceStr,
     duration: durationStr,
     distanceKm: kmValue,
-    lastLeg: legs[legs.length - 1],
+    lastLeg: legs.at(-1),
   };
 };
 
@@ -227,6 +227,25 @@ const retryRouteWithGeocoding = async (
     return null;
   }
 };
+
+const getPlantClass = (source: string) => {
+  if (source === "History") return "border-green-300 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30";
+  if (source === "DB") return "border-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30";
+  return "border-orange-300 bg-orange-50 dark:bg-orange-900/20 hover:bg-orange-100 dark:hover:bg-orange-900/30";
+};
+
+const getPlantBadgeClass = (source: string) => {
+  if (source === "History") return "bg-green-500";
+  if (source === "DB") return "bg-blue-500";
+  return "bg-orange-500";
+};
+
+const getPlantMarkerIcon = (source: string) => {
+  if (source === "History") return "http://maps.google.com/mapfiles/ms/icons/green-dot.png";
+  if (source === "DB") return "http://maps.google.com/mapfiles/ms/icons/blue-dot.png";
+  return "http://maps.google.com/mapfiles/ms/icons/red-dot.png";
+};
+
 export default function RoutePlanningPage() {
   const router = useRouter();
   const { isLoaded } = useJsApiLoader({
@@ -237,20 +256,17 @@ export default function RoutePlanningPage() {
 
   // State
   const [map, setMap] = useState<google.maps.Map | null>(null);
-  const [waypoints, setWaypoints] = useState<string[]>([]);
+  const [waypoints, setWaypoints] = useState<{ id: string; value: string }[]>([]);
   const [directionsResponse, setDirectionsResponse] = useState<google.maps.DirectionsResult | null>(null);
   const [distance, setDistance] = useState("");
   const [duration, setDuration] = useState("");
-  const [distanceKm, setDistanceKm] = useState(0);
   const [cost, setCost] = useState<number | null>(null);
   const [costSource, setCostSource] = useState<string>("");
   const [vehicleType, setVehicleType] = useState<string>("Standard Truck");
   const [manufacturers, setManufacturers] = useState<Plant[]>([]);
-  const [isLoadingPlants, setIsLoadingPlants] = useState(false);
   const [fetchSource, setFetchSource] = useState<string | null>(null);
   const [selectedManufacturer, setSelectedManufacturer] = useState<Plant | null>(null);
   const [showSaveModal, setShowSaveModal] = useState(false);
-  const [saveRouteName, setSaveRouteName] = useState("");
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<string>("");
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -309,7 +325,6 @@ export default function RoutePlanningPage() {
     setDirectionsResponse(result);
     setDistance(routeData.distance);
     setDuration(routeData.duration);
-    setDistanceKm(routeData.distanceKm);
     showToast("Route calculated successfully!", "success");
 
     // Fetch cost prediction
@@ -322,9 +337,11 @@ export default function RoutePlanningPage() {
     }
 
     // Trigger Smart Manufacturer Search
-    const endLat = routeData.lastLeg.end_location.lat();
-    const endLng = routeData.lastLeg.end_location.lng();
-    fetchNearbyManufacturers(endLat, endLng, destVal);
+    const endLat = routeData.lastLeg?.end_location.lat();
+    const endLng = routeData.lastLeg?.end_location.lng();
+    if (endLat && endLng) {
+      fetchNearbyManufacturers(endLat, endLng, destVal);
+    }
 
     return true;
   };
@@ -401,7 +418,7 @@ export default function RoutePlanningPage() {
       const directionsService = new google.maps.DirectionsService();
 
       const wp = waypoints
-        .map((w) => w.trim())
+        .map((w) => w.value.trim())
         .filter((w) => w.length > 0)
         .map((w) => ({ location: w, stopover: true }));
 
@@ -418,7 +435,7 @@ export default function RoutePlanningPage() {
     } catch (error: any) {
       const directionsService = new google.maps.DirectionsService();
       const wp = waypoints
-        .map((w) => w.trim())
+        .map((w) => w.value.trim())
         .filter((w) => w.length > 0)
         .map((w) => ({ location: w, stopover: true }));
 
@@ -429,20 +446,20 @@ export default function RoutePlanningPage() {
   }
 
   function addWaypoint() {
-    setWaypoints((s) => [...s, ""]);
+    setWaypoints((s) => [...s, { id: Date.now().toString() + Math.random(), value: "" }]);
   }
 
-  function updateWaypoint(idx: number, val: string) {
-    setWaypoints((s) => s.map((w, i) => (i === idx ? val : w)));
+  function updateWaypoint(id: string, val: string) {
+    setWaypoints((s) => s.map((w) => (w.id === id ? { ...w, value: val } : w)));
   }
 
-  function removeWaypoint(idx: number) {
-    setWaypoints((s) => s.filter((_, i) => i !== idx));
+  function removeWaypoint(id: string) {
+    setWaypoints((s) => s.filter((w) => w.id !== id));
   }
 
   // --- 2. Smart Manufacturer Search (History -> DB -> Google) ---
   async function fetchNearbyManufacturers(lat: number, lng: number, destinationName: string) {
-    setIsLoadingPlants(true);
+    setManufacturers([]);
     setManufacturers([]);
     setFetchSource(null);
 
@@ -478,7 +495,7 @@ export default function RoutePlanningPage() {
 
           setManufacturers([historyPlant]);
           setFetchSource("History");
-          setIsLoadingPlants(false);
+          setFetchSource("History");
           return;
         }
       }
@@ -511,7 +528,7 @@ export default function RoutePlanningPage() {
             }));
             setManufacturers(dbData);
             setFetchSource("DB");
-            setIsLoadingPlants(false);
+            setFetchSource("DB");
             return;
           }
         }
@@ -556,7 +573,6 @@ export default function RoutePlanningPage() {
         setManufacturers([]);
         setFetchSource("None");
       }
-      setIsLoadingPlants(false);
     });
   }
 
@@ -564,7 +580,6 @@ export default function RoutePlanningPage() {
     setDirectionsResponse(null);
     setDistance("");
     setDuration("");
-    setDistanceKm(0);
     setCost(null);
     setCostSource("");
     if (originRef.current) originRef.current.value = "";
@@ -586,7 +601,7 @@ export default function RoutePlanningPage() {
         body: JSON.stringify({
           origin: originRef.current.value,
           destination: destRef.current.value,
-          waypoints: waypoints.filter((w) => w.trim()).join("|") || null,
+          waypoints: waypoints.map(w => w.value).filter((w) => w.trim()).join("|") || null,
           distance: distance,
           duration: duration,
           cost: Math.round(cost),
@@ -598,7 +613,6 @@ export default function RoutePlanningPage() {
       if (res.ok) {
         showToast("Route saved successfully!", "success");
         setShowSaveModal(false);
-        setSaveRouteName("");
       } else {
         showToast("Failed to save route", "error");
       }
@@ -736,22 +750,22 @@ export default function RoutePlanningPage() {
                   <Label className="text-sm font-semibold mb-2 block">Waypoints (Optional)</Label>
                   <div className="space-y-2">
                     {waypoints.map((wp, idx) => (
-                      <div key={`wp-${idx}`} className="flex gap-2">
+                      <div key={wp.id} className="flex gap-2">
                         <div className="relative flex-1">
                           <FiMapPin className="absolute left-4 top-3 text-gray-400" size={16} />
                           <Autocomplete>
                             <input
                               type="text"
                               placeholder={`Waypoint ${idx + 1}`}
-                              value={wp}
-                              onChange={(e) => updateWaypoint(idx, e.target.value)}
+                              value={wp.value}
+                              onChange={(e) => updateWaypoint(wp.id, e.target.value)}
                               className={inputStyle}
                             />
                           </Autocomplete>
                         </div>
                         <button
                           type="button"
-                          onClick={() => removeWaypoint(idx)}
+                          onClick={() => removeWaypoint(wp.id)}
                           className="px-3 py-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
                         >
                           <FiX size={18} />
@@ -851,28 +865,18 @@ export default function RoutePlanningPage() {
                 <div className="max-h-80 overflow-y-auto space-y-2">
                   {manufacturers.map((plant, idx) => (
                     <button
-                      key={`mfg-${idx}`}
+                      key={`mfg-${plant.source}-${plant.name}-${plant.lat}`}
                       onClick={() => {
                         setSelectedManufacturer(plant);
                         map?.panTo({ lat: plant.lat, lng: plant.lng });
                         map?.setZoom(12);
                       }}
-                      className={`w-full text-left rounded-xl p-4 border-2 transition-all ${plant.source === "History"
-                          ? "border-green-300 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30"
-                          : plant.source === "DB"
-                            ? "border-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30"
-                            : "border-orange-300 bg-orange-50 dark:bg-orange-900/20 hover:bg-orange-100 dark:hover:bg-orange-900/30"
-                        }`}
+                      className={`w-full text-left rounded-xl p-4 border-2 transition-all ${getPlantClass(plant.source)}`}
                     >
                       <div className="flex justify-between items-start">
                         <h4 className="font-semibold text-gray-900 dark:text-white text-sm">{plant.name}</h4>
                         <span
-                          className={`text-xs px-2 py-1 rounded-full text-white font-semibold ${plant.source === "History"
-                              ? "bg-green-500"
-                              : plant.source === "DB"
-                                ? "bg-blue-500"
-                                : "bg-orange-500"
-                            }`}
+                          className={`text-xs px-2 py-1 rounded-full text-white font-semibold ${getPlantBadgeClass(plant.source)}`}
                         >
                           {plant.source}
                         </span>
@@ -909,16 +913,10 @@ export default function RoutePlanningPage() {
                   {/* Render Manufacturer Markers */}
                   {manufacturers.map((plant, idx) => (
                     <Marker
-                      key={`mfg-mark-${idx}`}
+                      key={`mfg-mark-${plant.source}-${plant.name}-${plant.lat}`}
                       position={{ lat: plant.lat, lng: plant.lng }}
                       onClick={() => setSelectedManufacturer(plant)}
-                      icon={
-                        plant.source === "History"
-                          ? "http://maps.google.com/mapfiles/ms/icons/green-dot.png"
-                          : plant.source === "DB"
-                            ? "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-                            : "http://maps.google.com/mapfiles/ms/icons/red-dot.png"
-                      }
+                      icon={getPlantMarkerIcon(plant.source)}
                     />
                   ))}
 

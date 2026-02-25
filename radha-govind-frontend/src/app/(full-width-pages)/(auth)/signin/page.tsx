@@ -66,17 +66,10 @@ export default function SignInPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <span
-              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
+            <button
+              type="button"
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer bg-transparent border-none p-0"
               onClick={() => setShowPassword(!showPassword)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setShowPassword(!showPassword);
-                }
-              }}
-              role="button"
-              tabIndex={0}
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               <img
@@ -86,9 +79,9 @@ export default function SignInPage() {
                     : "/icons/eye-close.svg"
                 }
                 className="w-5 h-5"
-                alt="toggle password"
+                alt=""
               />
-            </span>
+            </button>
           </div>
         </div>
 

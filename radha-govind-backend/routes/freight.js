@@ -1,5 +1,4 @@
 import express from "express";
-import axios from "axios";
 const router = express.Router();
 import { limiters } from "../utils/rate-limiter.js";
 // 1. IMPORT REQUIRED MODULES FOR PYTHON EXECUTION

@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Badge from "../ui/badge/Badge";
-import { ArrowDownIcon, ArrowUpIcon, BoxIconLine, GroupIcon } from "@/icons";
+import { ArrowUpIcon, BoxIconLine, GroupIcon } from "@/icons";
 
 export const EcommerceMetrics = () => {
   // State for Real Data
@@ -22,7 +22,7 @@ export const EcommerceMetrics = () => {
           setStats(data);
         }
       } catch (error) {
-        // Error fetching dashboard stats
+        console.error("Error fetching dashboard stats:", error);
       }
     };
 
@@ -31,7 +31,7 @@ export const EcommerceMetrics = () => {
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
-      
+
       {/* --- Card 1: Total Customers --- */}
       <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/3 md:p-6">
         <div className="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-xl dark:bg-gray-800">

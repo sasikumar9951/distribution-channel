@@ -33,9 +33,11 @@ export default function SavedRouteDetailPage() {
     if (id) fetchRoute();
   }, [id]);
 
-  const shareUrl = route?.share_token 
-    ? `${typeof globalThis !== 'undefined' ? globalThis.location.origin : ''}/share/${route.share_token}` 
-    : null;
+  let shareUrl: string | null = null;
+  if (route?.share_token) {
+    const origin = typeof globalThis !== "undefined" ? globalThis.location.origin : "";
+    shareUrl = `${origin}/share/${route.share_token}`;
+  }
 
   async function handleRegenerateToken() {
     setUpdating(true);
@@ -90,6 +92,73 @@ export default function SavedRouteDetailPage() {
     }
   }
 
+  const getStatusClass = (isPublic: boolean) => {
+    if (isPublic) return "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
+    return "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300";
+  };
+
+  const renderShareLink = () => {
+    if (!shareUrl || !route.is_public) return null;
+    return (
+      <div>
+        <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Share Link:</p>
+        <div className="flex gap-2 items-center">
+          <input
+            type="text"
+            readOnly
+            value={shareUrl}
+            className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded bg-gray-50 dark:bg-gray-800 text-sm text-gray-600 dark:text-gray-400"
+          />
+          <Button
+            size="sm"
+            variant={copied ? "primary" : "outline"}
+            onClick={copyToClipboard}
+            className={copied ? "bg-green-600 text-white" : ""}
+          >
+            {copied ? "✓ Copied" : "Copy"}
+          </Button>
+        </div>
+      </div>
+    );
+  };
+
+  const renderActionButtons = () => {
+    if (route.is_public) {
+      return (
+        <>
+          <Button
+            size="sm"
+            onClick={handleRegenerateToken}
+            disabled={updating}
+            className="bg-blue-600 hover:bg-blue-700 text-white"
+          >
+            {updating ? "Updating..." : "🔄 Regenerate Link"}
+          </Button>
+          <Button
+            size="sm"
+            onClick={handleRevokeToken}
+            disabled={updating}
+            variant="outline"
+            className="text-red-600 border-red-300"
+          >
+            {updating ? "Updating..." : "🔒 Make Private"}
+          </Button>
+        </>
+      );
+    }
+
+    return (
+      <Button
+        size="sm"
+        onClick={handleRegenerateToken}
+        disabled={updating}
+        className="bg-green-600 hover:bg-green-700 text-white"
+      >
+        {updating ? "Updating..." : "🔓 Make Public & Generate Link"}
+      </Button>
+    );
+  };
+
   if (loading) return <div className="p-6 flex flex-col items-center justify-center min-h-[400px]"><Loader size="md" /><p className="mt-4 text-gray-600">Loading Route...</p></div>;
   if (!route) return <div className="p-6">Route not found.</div>;
 
@@ -131,69 +200,16 @@ export default function SavedRouteDetailPage() {
             <div className="space-y-3">
               <div>
                 <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  Status: <span className={`ml-2 px-2 py-1 rounded text-xs font-medium ${
-                    route.is_public 
-                      ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300' 
-                      : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
-                  }`}>
+                  Status: <span className={`ml-2 px-2 py-1 rounded text-xs font-medium ${getStatusClass(route.is_public)}`}>
                     {route.is_public ? 'Public' : 'Private'}
                   </span>
                 </p>
               </div>
 
-              {shareUrl && route.is_public && (
-                <div>
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Share Link:</p>
-                  <div className="flex gap-2 items-center">
-                    <input
-                      type="text"
-                      readOnly
-                      value={shareUrl}
-                      className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-700 rounded bg-gray-50 dark:bg-gray-800 text-sm text-gray-600 dark:text-gray-400"
-                    />
-                    <Button
-                      size="sm"
-                      variant={copied ? "primary" : "outline"}
-                      onClick={copyToClipboard}
-                      className={copied ? "bg-green-600 text-white" : ""}
-                    >
-                      {copied ? "✓ Copied" : "Copy"}
-                    </Button>
-                  </div>
-                </div>
-              )}
+              {renderShareLink()}
 
               <div className="flex gap-2">
-                {route.is_public ? (
-                  <>
-                    <Button
-                      size="sm"
-                      onClick={handleRegenerateToken}
-                      disabled={updating}
-                      className="bg-blue-600 hover:bg-blue-700 text-white"
-                    >
-                      {updating ? "Updating..." : "🔄 Regenerate Link"}
-                    </Button>
-                    <Button
-                      size="sm"
-                      onClick={handleRevokeToken}
-                      disabled={updating}
-                      variant="outline"
-                      className="text-red-600 border-red-300"
-                    >
-                      {updating ? "Updating..." : "🔒 Make Private"}
-                    </Button>
-                  </>
-                ) : (
-                  <Button
-                    size="sm"
-                    onClick={handleRegenerateToken}
-                    disabled={updating}
-                    className="bg-green-600 hover:bg-green-700 text-white"
-                  >
-                    {updating ? "Updating..." : "🔓 Make Public & Generate Link"}
-                  </Button>
-                )}
+                {renderActionButtons()}
               </div>
             </div>
           </div>

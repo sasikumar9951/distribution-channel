@@ -70,6 +70,12 @@ const tableData: Product[] = [
   },
 ];
 
+const getStatusColor = (status: "Delivered" | "Pending" | "Canceled") => {
+  if (status === "Delivered") return "success";
+  if (status === "Pending") return "warning";
+  return "error";
+};
+
 export default function RecentOrders() {
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white px-4 pb-3 pt-4 dark:border-gray-800 dark:bg-white/[0.03] sm:px-6">
@@ -197,13 +203,7 @@ export default function RecentOrders() {
                 <TableCell className="py-3 text-gray-500 text-theme-sm dark:text-gray-400">
                   <Badge
                     size="sm"
-                    color={
-                      product.status === "Delivered"
-                        ? "success"
-                        : product.status === "Pending"
-                        ? "warning"
-                        : "error"
-                    }
+                    color={getStatusColor(product.status)}
                   >
                     {product.status}
                   </Badge>

@@ -37,9 +37,13 @@ export default function SharedRoutePage() {
   if (!route) return <div className="p-6">Shared route not found or not public.</div>;
 
   // Build a Google Maps directions link as a convenience
-  const gmapsLink = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+  const gmapsLinkBase = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
     route.origin || ""
-  )}&destination=${encodeURIComponent(route.destination || "")}${route.waypoints ? `&waypoints=${encodeURIComponent(route.waypoints)}` : ""}`;
+  )}&destination=${encodeURIComponent(route.destination || "")}`;
+
+  const gmapsLink = route.waypoints
+    ? `${gmapsLinkBase}&waypoints=${encodeURIComponent(route.waypoints)}`
+    : gmapsLinkBase;
 
   return (
     <div className="p-6">

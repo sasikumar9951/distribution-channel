@@ -16,6 +16,66 @@ import { uploadToS3 } from "../utils/s3.js";
 import { createFeedbackToken, verifyFeedbackToken, buildFeedbackUrl, getTokenStatus } from "../utils/tokens.js";
 import { limiters } from "../utils/rate-limiter.js";
 
+// Helper to process recipients for POST /
+async function processQuotationRecipients(client, parsedRecipients, quotationId, pool) {
+  for (const rcpt of parsedRecipients) {
+    const recipientEmail = rcpt.email || null;
+    const recipientPhone = rcpt.phone || null;
+
+    const existingRcp = await client.query(
+      `SELECT id, recipient_phone FROM quotation_recipients 
+       WHERE quotation_id=$1 AND (recipient_email=$2 OR recipient_phone=$3)`,
+      [quotationId, recipientEmail, recipientPhone]
+    );
+
+    let recipientId;
+    if (existingRcp.rows.length > 0) {
+      recipientId = existingRcp.rows[0].id;
+      if (recipientPhone && !existingRcp.rows[0].recipient_phone) {
+        await client.query(
+          "UPDATE quotation_recipients SET recipient_phone=$1 WHERE id=$2",
+          [recipientPhone, recipientId]
+        );
+      }
+      console.log(`✅ Reusing existing recipient: ID ${recipientId} for ${recipientEmail || recipientPhone}`);
+    } else {
+      const insertRes = await client.query(
+        "INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4) RETURNING id",
+        [quotationId, recipientEmail, recipientPhone, rcpt.name || null]
+      );
+      recipientId = insertRes.rows[0].id;
+      console.log(`✅ Created new recipient: ID ${recipientId} for ${recipientEmail || recipientPhone}`);
+    }
+
+    const tokenCheck = await client.query("SELECT feedback_token FROM quotation_recipients WHERE id=$1", [recipientId]);
+    if (!tokenCheck.rows[0].feedback_token) {
+      await createFeedbackToken(recipientId, pool, 48);
+    }
+  }
+}
+
+// Helper to process recipients for POST /send
+async function processSendRecipients(client, parsedRecipients, quotationId) {
+  for (const rcpt of parsedRecipients) {
+    const recipientEmail = rcpt.email || rcpt;
+    const recipientPhone = rcpt.phone || null;
+
+    const existingRcp = await client.query(
+      `SELECT id, recipient_phone FROM quotation_recipients 
+       WHERE quotation_id=$1 AND (recipient_email=$2 OR recipient_phone=$3)`,
+      [quotationId, recipientEmail, recipientPhone]
+    );
+
+    if (existingRcp.rows.length > 0) {
+      if (recipientPhone && !existingRcp.rows[0].recipient_phone) {
+        await client.query("UPDATE quotation_recipients SET recipient_phone=$1 WHERE id=$2", [recipientPhone, existingRcp.rows[0].id]);
+      }
+    } else {
+      await client.query("INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4)", [quotationId, recipientEmail, recipientPhone, rcpt.name || null]);
+    }
+  }
+}
+
 const quotationRouterFactory = (pool) => {
   const router = express.Router();
 
@@ -94,62 +154,162 @@ const quotationRouterFactory = (pool) => {
     next();
   };
 
-  // Helper to process recipients for POST /
-  async function processQuotationRecipients(client, parsedRecipients, quotationId, pool) {
-    for (const rcpt of parsedRecipients) {
-      const recipientEmail = rcpt.email || null;
-      const recipientPhone = rcpt.phone || null;
+  async function processQuotationPdfGen(client, quotation, reqBody, origin, destination, attachments) {
+    let finalPdfS3Key = null;
+    try {
+      const path = require("node:path");
+      const logoPath = path.join(__dirname, "../public/images/logo.png");
 
-      const existingRcp = await client.query(
-        `SELECT id, recipient_phone FROM quotation_recipients 
-         WHERE quotation_id=$1 AND (recipient_email=$2 OR recipient_phone=$3)`,
-        [quotationId, recipientEmail, recipientPhone]
+      let productName = "Freight Services";
+      if (quotation.product_id) {
+        try {
+          const productResult = await client.query(
+            `SELECT name FROM products WHERE id = $1`,
+            [quotation.product_id]
+          );
+          if (productResult.rows.length > 0) {
+            productName = productResult.rows[0].name;
+            console.log(`   Product: ${productName}`);
+          }
+        } catch (err) {
+          console.warn(`⚠️ Failed to fetch product name:`, err.message);
+        }
+      }
+
+      const pdfBuffer = await generateQuotationPdf(
+        {
+          quote_number: `QT-${quotation.id}`,
+          date: new Date().toLocaleDateString("en-IN"),
+          validity: "4 hours",
+          client_name: reqBody.clientName || reqBody.client_name || "Client",
+          client_email: reqBody.clientEmail || "email@example.com",
+          client_phone: reqBody.clientPhone || "",
+          subject: productName || reqBody.subject || "Freight Services",
+          items: [{ name: productName || reqBody.subject || "Freight Services" }],
+          specification: reqBody.specification || "",
+          quantity: reqBody.quantity || "",
+          unit: reqBody.unit || "MT",
+          unit_price: reqBody.price || "0",
+          total_price: reqBody.price || "0",
+          price_basis: reqBody.price_basis || "CIF",
+          delivery_port: destination || reqBody.delivery_port || "",
+          price_validity: "4 hours",
+          packing: reqBody.packing || "",
+          port_of_loading: origin || reqBody.port_of_loading || "",
+          free_days_pod: reqBody.free_days_pod || "14 days",
+          payment_terms: reqBody.payment_terms || "Sight LC",
+          shipment_schedule: reqBody.shipment_schedule || "",
+          quality_report: reqBody.quality_report || "Surveyor at POL",
+          fcl: reqBody.fcl || "40' HC",
+          subtotal: reqBody.price || "0",
+          tax: reqBody.tax || "0",
+        },
+        logoPath
       );
 
-      let recipientId;
-      if (existingRcp.rows.length > 0) {
-        recipientId = existingRcp.rows[0].id;
-        if (recipientPhone && !existingRcp.rows[0].recipient_phone) {
-          await client.query(
-            "UPDATE quotation_recipients SET recipient_phone=$1 WHERE id=$2",
-            [recipientPhone, recipientId]
-          );
-        }
-        console.log(`✅ Reusing existing recipient: ID ${recipientId} for ${recipientEmail || recipientPhone}`);
-      } else {
-        const insertRes = await client.query(
-          "INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4) RETURNING id",
-          [quotationId, recipientEmail, recipientPhone, rcpt.name || null]
-        );
-        recipientId = insertRes.rows[0].id;
-        console.log(`✅ Created new recipient: ID ${recipientId} for ${recipientEmail || recipientPhone}`);
-      }
+      if (pdfBuffer) {
+        attachments.push({
+          filename: "quotation.pdf",
+          content: pdfBuffer,
+          contentType: "application/pdf",
+        });
 
-      const tokenCheck = await client.query("SELECT feedback_token FROM quotation_recipients WHERE id=$1", [recipientId]);
-      if (!tokenCheck.rows[0].feedback_token) {
-        await createFeedbackToken(recipientId, pool, 48);
+        try {
+          const timestamp = Date.now();
+          const s3Key = `quotations/${quotation.id}/quotation-${timestamp}.pdf`;
+          await uploadToS3(pdfBuffer, s3Key, "application/pdf");
+          finalPdfS3Key = s3Key;
+          await client.query(
+            `INSERT INTO quotation_attachments(quotation_id, file_name, file_path, file_type, file_size) VALUES($1, $2, $3, $4, $5)`,
+            [quotation.id, "quotation.pdf", s3Key, "application/pdf", pdfBuffer.length]
+          );
+          await client.query(
+            `UPDATE quotations SET pdf_s3_key=$1 WHERE id=$2`,
+            [s3Key, quotation.id]
+          );
+        } catch (s3Err) {
+          console.warn("⚠️  Failed to persist PDF to S3:", s3Err.message);
+        }
       }
+    } catch (pdfErr) {
+      console.error("❌ Failed to generate PDF quotation:", pdfErr.message);
     }
+    return finalPdfS3Key;
   }
 
-  // Helper to process recipients for POST /send
-  async function processSendRecipients(client, parsedRecipients, quotationId) {
-    for (const rcpt of parsedRecipients) {
-      const recipientEmail = rcpt.email || rcpt;
-      const recipientPhone = rcpt.phone || null;
+  async function sendQuotationNotifications(client, pool, quotation, reqHeaders, finalPdfS3Key, attachments) {
+    let pdfPresignedUrl = null;
+    if (finalPdfS3Key) {
+      try {
+        pdfPresignedUrl = await generatePresignedUrl(finalPdfS3Key);
+      } catch (e) {
+        console.warn("Failed to generate PDF URL for WhatsApp", e);
+      }
+    }
 
-      const existingRcp = await client.query(
-        `SELECT id, recipient_phone FROM quotation_recipients 
-         WHERE quotation_id=$1 AND (recipient_email=$2 OR recipient_phone=$3)`,
-        [quotationId, recipientEmail, recipientPhone]
-      );
+    const rcRes = await client.query(
+      "SELECT * FROM quotation_recipients WHERE quotation_id=$1",
+      [quotation.id]
+    );
 
-      if (existingRcp.rows.length > 0) {
-        if (recipientPhone && !existingRcp.rows[0].recipient_phone) {
-          await client.query("UPDATE quotation_recipients SET recipient_phone=$1 WHERE id=$2", [recipientPhone, existingRcp.rows[0].id]);
+    const baseUrl = reqHeaders["x-forwarded-proto"]
+      ? `${reqHeaders["x-forwarded-proto"]}://${reqHeaders.host}`
+      : process.env.FRONTEND_URL || "http://localhost:3000";
+
+    for (const rcp of rcRes.rows) {
+      try {
+        const tokenRes = await client.query(
+          "SELECT feedback_token FROM quotation_recipients WHERE id=$1",
+          [rcp.id]
+        );
+        let token = tokenRes.rows[0].feedback_token;
+
+        if (!token) {
+          const td = await createFeedbackToken(rcp.id, pool, 48);
+          token = td.token;
         }
-      } else {
-        await client.query("INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4)", [quotationId, recipientEmail, recipientPhone, rcpt.name || null]);
+
+        const feedbackUrl = buildFeedbackUrl(baseUrl, token, quotation.id, rcp.id);
+
+        if (rcp.recipient_email) {
+          await sendMail(
+            {
+              from: quotation.from_email,
+              to: rcp.recipient_email,
+              subject: quotation.subject,
+              html: quotation.body,
+              attachments,
+              feedbackUrl,
+            },
+            pool,
+            quotation.id
+          );
+        }
+
+        if (rcp.recipient_phone) {
+          await sendQuotationViaWhatsApp(
+            rcp.recipient_phone,
+            rcp.recipient_name || "Customer",
+            {
+              subject: quotation.subject,
+              cost: quotation.price,
+              quotation_id: quotation.id,
+            },
+            pdfPresignedUrl,
+            pool
+          );
+        }
+
+        await client.query(
+          "UPDATE quotation_recipients SET status=$1, last_sent_at=NOW() WHERE id=$2",
+          ["Sent", rcp.id]
+        );
+      } catch (err) {
+        console.warn("Failed to send to", rcp.recipient_email, err.message);
+        await client.query(
+          "UPDATE quotation_recipients SET status=$1 WHERE id=$2",
+          ["Failed", rcp.id]
+        );
       }
     }
   }
@@ -496,217 +656,10 @@ const quotationRouterFactory = (pool) => {
         await client.query("COMMIT");
 
         // --- STEP 2: GENERATE PDF & SEND (After Commit) ---
-        let finalPdfS3Key = null; // To store the S3 key for WhatsApp
-
-        // Generate PDF in-memory using PDFKit
-        // ...existing code...
-
-        try {
-          // Use the new professional quotation PDF generator
-          const path = require("node:path");
-          const logoPath = path.join(__dirname, "../public/images/logo.png");
-
-          console.log(`🔄 Generating PDF for quotation ${quotation.id}`);
-          console.log(`   Logo path: ${logoPath}`);
-
-          // Fetch product name if product_id is available
-          let productName = "Freight Services";
-          if (quotation.product_id) {
-            try {
-              const productResult = await client.query(
-                `SELECT name FROM products WHERE id = $1`,
-                [quotation.product_id]
-              );
-              if (productResult.rows.length > 0) {
-                productName = productResult.rows[0].name;
-                console.log(`   Product: ${productName}`);
-              }
-            } catch (err) {
-              console.warn(`⚠️ Failed to fetch product name:`, err.message);
-            }
-          }
-
-          const pdfBuffer = await generateQuotationPdf(
-            {
-              quote_number: `QT-${quotation.id}`,
-              date: new Date().toLocaleDateString("en-IN"),
-              validity: "4 hours",
-              client_name: clientName || req.body.clientName || "Client",
-              client_email: req.body.clientEmail || "email@example.com",
-              client_phone: req.body.clientPhone || "",
-              // Provide both `subject` and `items` so the PDF generator
-              // can pick the product name correctly (it prefers data.items[0].name)
-              subject: productName || req.body.subject || "Freight Services",
-              items: [{ name: productName || req.body.subject || "Freight Services" }],
-              specification: req.body.specification || "",
-              quantity: req.body.quantity || "",
-              unit: req.body.unit || "MT",
-              unit_price: req.body.price || "0",
-              total_price: req.body.price || "0",
-              price_basis: req.body.price_basis || "CIF",
-              delivery_port: destination || req.body.delivery_port || "",
-              price_validity: "4 hours",
-              packing: req.body.packing || "",
-              port_of_loading: origin || req.body.port_of_loading || "",
-              free_days_pod: req.body.free_days_pod || "14 days",
-              payment_terms: req.body.payment_terms || "Sight LC",
-              shipment_schedule: req.body.shipment_schedule || "",
-              quality_report: req.body.quality_report || "Surveyor at POL",
-              fcl: req.body.fcl || "40' HC",
-              subtotal: req.body.price || "0",
-              tax: req.body.tax || "0",
-            },
-            logoPath
-          );
-
-          console.log(
-            `✅ PDF generated successfully: ${pdfBuffer ? pdfBuffer.length : 0
-            } bytes`
-          );
-
-          if (pdfBuffer) {
-            console.log(`📎 PDF Buffer generated: ${pdfBuffer.length} bytes`);
-
-            attachments.push({
-              filename: "quotation.pdf",
-              content: pdfBuffer,
-              contentType: "application/pdf",
-            });
-
-            console.log(
-              `📧 PDF added to email attachments. Total attachments: ${attachments.length}`
-            );
-
-            // ===== PERSIST PDF TO S3 =====
-            try {
-              const timestamp = Date.now();
-              const s3Key = `quotations/${quotation.id}/quotation-${timestamp}.pdf`;
-
-              await uploadToS3(pdfBuffer, s3Key, "application/pdf");
-              console.log(`✅ PDF uploaded to S3: ${s3Key}`);
-
-              // Save the key for WhatsApp sending
-              finalPdfS3Key = s3Key;
-
-              await client.query(
-                `INSERT INTO quotation_attachments(
-                  quotation_id, file_name, file_path, file_type, file_size
-                ) VALUES($1, $2, $3, $4, $5)`,
-                [
-                  quotation.id,
-                  "quotation.pdf",
-                  s3Key,
-                  "application/pdf",
-                  pdfBuffer.length,
-                ]
-              );
-
-              await client.query(
-                `UPDATE quotations SET pdf_s3_key=$1 WHERE id=$2`,
-                [s3Key, quotation.id]
-              );
-            } catch (s3Err) {
-              console.warn("⚠️  Failed to persist PDF to S3:", s3Err.message);
-            }
-          } else {
-            console.warn("❌ PDF Buffer is null or undefined!");
-          }
-        } catch (pdfErr) {
-          console.error("❌ Failed to generate PDF quotation:", pdfErr.message);
-          console.error("Stack:", pdfErr.stack);
-        }
-
-        // --- PREPARE WHATSAPP PDF LINK ---
-        let pdfPresignedUrl = null;
-        if (finalPdfS3Key) {
-          try {
-            pdfPresignedUrl = await generatePresignedUrl(finalPdfS3Key);
-          } catch (e) {
-            console.warn("Failed to generate PDF URL for WhatsApp", e);
-          }
-        }
+        const finalPdfS3Key = await processQuotationPdfGen(client, quotation, req.body, origin, destination, attachments);
 
         // --- SEND EMAILS & WHATSAPP ---
-        const rcRes = await client.query(
-          "SELECT * FROM quotation_recipients WHERE quotation_id=$1",
-          [quotation.id]
-        );
-
-        const baseUrl = req.headers["x-forwarded-proto"]
-          ? `${req.headers["x-forwarded-proto"]}://${req.headers.host}`
-          : process.env.FRONTEND_URL || "http://localhost:3000";
-
-        for (const rcp of rcRes.rows) {
-          try {
-            // Get/Create Token
-            const tokenRes = await client.query(
-              "SELECT feedback_token FROM quotation_recipients WHERE id=$1",
-              [rcp.id]
-            );
-            let token = tokenRes.rows[0].feedback_token;
-
-            if (!token) {
-              const td = await createFeedbackToken(rcp.id, pool, 48);
-              token = td.token;
-            }
-
-            const feedbackUrl = buildFeedbackUrl(
-              baseUrl,
-              token,
-              quotation.id,
-              rcp.id
-            );
-
-            // 1. Send Email
-            if (rcp.recipient_email) {
-              console.log(
-                `📧 Sending email to ${rcp.recipient_email} with ${attachments.length} attachments`
-              );
-              await sendMail(
-                {
-                  from: quotation.from_email,
-                  to: rcp.recipient_email,
-                  subject: quotation.subject,
-                  html: quotation.body,
-                  attachments,
-                  feedbackUrl,
-                },
-                pool,
-                quotation.id
-              );
-              console.log(`✅ Email sent to ${rcp.recipient_email}`);
-            }
-
-            // 2. Send WhatsApp (NEW TEMPLATE LOGIC)
-            if (rcp.recipient_phone) {
-              console.log(
-                `📲 Sending WhatsApp to ${rcp.recipient_name} (${rcp.recipient_phone})`
-              );
-              await sendQuotationViaWhatsApp(
-                rcp.recipient_phone,
-                rcp.recipient_name || "Customer",
-                {
-                  subject: quotation.subject,
-                  cost: quotation.price, // Maps to {{3}} in Template
-                  quotation_id: quotation.id,
-                },
-                pdfPresignedUrl, // Maps to Header Media
-                pool
-              );
-            }
-
-            await client.query(
-              "UPDATE quotation_recipients SET status=$1, last_sent_at=NOW() WHERE id=$2",
-              ["Sent", rcp.id]
-            );
-          } catch (err) {
-            console.warn("Failed to send to", rcp.recipient_email, err.message);
-            await client.query(
-              "UPDATE quotation_recipients SET status=$1 WHERE id=$2",
-              ["Failed", rcp.id]
-            );
-          }
-        }
+        await sendQuotationNotifications(client, pool, quotation, req.headers, finalPdfS3Key, attachments);
 
         await client.query(
           "UPDATE quotations SET status=$1, sent_at=NOW() WHERE id=$2",

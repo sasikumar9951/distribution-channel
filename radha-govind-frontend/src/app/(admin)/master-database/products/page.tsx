@@ -327,8 +327,8 @@ export default function ProductsPage() {
                         <td className="px-4 py-3 text-sm">
                           <span
                             className={`inline-block px-2 py-1 rounded text-xs font-medium ${product.status === "Active"
-                                ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
-                                : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
+                              ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
+                              : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
                               }`}
                           >
                             {product.status}
@@ -382,11 +382,11 @@ export default function ProductsPage() {
                   <div className="flex items-center gap-1">
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                       <button
-                        key={product.id || p}
+                        key={p}
                         onClick={() => setPage(p)}
                         className={`px-3 py-1 rounded text-sm font-medium transition ${p === page
-                            ? "bg-blue-600 text-white"
-                            : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-gray-200"
+                          ? "bg-blue-600 text-white"
+                          : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-gray-200"
                           }`}
                       >
                         {p}
@@ -544,8 +544,8 @@ export default function ProductsPage() {
                     <p className="text-sm text-gray-500">Status</p>
                     <span
                       className={`inline-block px-2 py-1 rounded text-xs font-medium ${selectedProduct.status === "Active"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-gray-100 text-gray-700"
+                        ? "bg-green-100 text-green-700"
+                        : "bg-gray-100 text-gray-700"
                         }`}
                     >
                       {selectedProduct.status}
@@ -554,10 +554,7 @@ export default function ProductsPage() {
                   <div>
                     <p className="text-sm text-gray-500">Period</p>
                     <p className="text-gray-800 dark:text-white">
-                      {selectedProduct.status_from
-                        ? `${new Date(selectedProduct.status_from).toLocaleDateString()} - ${selectedProduct.status_to ? new Date(selectedProduct.status_to).toLocaleDateString() : "Open"
-                        }`
-                        : "—"}
+                      {!selectedProduct.status_from ? "—" : `${new Date(selectedProduct.status_from).toLocaleDateString()} - ${selectedProduct.status_to ? new Date(selectedProduct.status_to).toLocaleDateString() : "Open"}`}
                     </p>
                   </div>
                 </div>

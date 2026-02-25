@@ -54,11 +54,13 @@ export default function SavedRoutesPage() {
     <div>
       <PageBreadcrumb pageTitle="Saved Routes" />
       <ComponentCard title="Route History">
-        {loading ? (
+        {loading && (
           <div className="text-center text-gray-500 py-6">Loading routes...</div>
-        ) : routes.length === 0 ? (
+        )}
+        {!loading && routes.length === 0 && (
           <div className="text-center text-gray-500 py-6">No saved routes found.</div>
-        ) : (
+        )}
+        {!loading && routes.length > 0 && (
           <>
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -83,11 +85,10 @@ export default function SavedRoutesPage() {
                       <td className="px-4 py-3 text-sm font-semibold text-green-600">₹{route.cost}</td>
                       <td className="px-4 py-3 text-sm">
                         <span
-                          className={`inline-block px-2 py-1 rounded text-xs font-medium ${
-                            route.is_public
+                          className={`inline-block px-2 py-1 rounded text-xs font-medium ${route.is_public
                               ? "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
                               : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300"
-                          }`}
+                            }`}
                         >
                           {route.is_public ? "Public" : "Private"}
                         </span>
@@ -141,13 +142,12 @@ export default function SavedRoutesPage() {
                 <div className="flex items-center gap-2">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                     <button
-                      key={route.id || p}
+                      key={p}
                       onClick={() => setPage(p)}
-                      className={`px-3 py-1 rounded text-sm font-medium transition ${
-                        p === page
+                      className={`px-3 py-1 rounded text-sm font-medium transition ${p === page
                           ? "bg-blue-600 text-white"
                           : "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-gray-200"
-                      }`}
+                        }`}
                     >
                       {p}
                     </button>

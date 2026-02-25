@@ -4,7 +4,8 @@ import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
 import ListSearch from "@/components/common/ListSearch";
-import { PencilIcon, CheckLineIcon, CloseLineIcon } from "@/icons";
+import Input from "@/components/form/input/InputField";
+import { PencilIcon, CheckLineIcon, CloseLineIcon, TrashBinIcon } from "@/icons";
 
 type Transport = {
   id?: number;
@@ -20,7 +21,6 @@ type Transport = {
 };
 
 export default function ViewTransportPage() {
-  const router = useRouter();
   const [transports, setTransports] = useState<Transport[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -40,7 +40,7 @@ export default function ViewTransportPage() {
       const data = await res.json();
       setTransports(data.data || []);
     } catch (err) {
-      // Error occurred
+      console.error("Error loading transports:", err);
       alert("Failed to load transports");
     } finally {
       setIsLoading(false);
@@ -48,9 +48,8 @@ export default function ViewTransportPage() {
   };
 
   const handleEdit = (transport: Transport) => {
-    // Editing transport
     setEditingId(transport.id || null);
-    setEditData({ ...transport, tname: transport.tname || "" });
+    setEditData(transport);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => setEditData({ ...editData, [e.target.name]: e.target.value });
@@ -75,11 +74,11 @@ export default function ViewTransportPage() {
         fetchTransports();
       } else {
         const errorText = await res.text();
-        // Update error
+        console.error("Update failed:", errorText);
         alert("Failed to update transport");
       }
     } catch (err) {
-      // Error occurred
+      console.error("Error updating transport:", err);
       alert("Error updating transport");
     }
   };
@@ -100,11 +99,11 @@ export default function ViewTransportPage() {
         fetchTransports();
       } else {
         const errorText = await res.text();
-        // Delete error
+        console.error("Delete failed:", errorText);
         alert("Failed to delete transport");
       }
     } catch (err) {
-      // Error occurred
+      console.error("Error deleting transport:", err);
       alert("Error deleting transport");
     }
   };

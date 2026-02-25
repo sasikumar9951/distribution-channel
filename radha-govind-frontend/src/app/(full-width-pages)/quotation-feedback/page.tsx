@@ -184,14 +184,14 @@ function FeedbackContent() {
           {quotation && (
             <div className="space-y-4 p-4 bg-gray-50 dark:bg-gray-800 rounded">
               <div>
-                <label className="text-sm font-semibold text-gray-600 dark:text-gray-400">Subject</label>
+                <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 block">Subject</span>
                 <p className="text-lg font-bold text-gray-900 dark:text-white mt-1">
                   {quotation.subject}
                 </p>
               </div>
 
               <div className="border-t pt-4">
-                <label className="text-sm font-semibold text-gray-600 dark:text-gray-400">Details</label>
+                <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 block">Details</span>
                 <div
                   className="mt-2 text-gray-700 dark:text-gray-300 prose prose-sm dark:prose-invert max-w-none"
                   dangerouslySetInnerHTML={{ __html: quotation.body }}
@@ -199,12 +199,12 @@ function FeedbackContent() {
               </div>
 
               <div className="border-t pt-4">
-                <label className="text-sm font-semibold text-gray-600 dark:text-gray-400">From</label>
+                <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 block">From</span>
                 <p className="text-gray-900 dark:text-white mt-1">{quotation.from_email}</p>
               </div>
 
               <div className="border-t pt-4">
-                <label className="text-sm font-semibold text-gray-600 dark:text-gray-400">Sent On</label>
+                <span className="text-sm font-semibold text-gray-600 dark:text-gray-400 block">Sent On</span>
                 <p className="text-gray-900 dark:text-white mt-1">
                   {new Date(quotation.created_at).toLocaleDateString("en-IN", {
                     year: "numeric",
@@ -231,11 +231,11 @@ function FeedbackContent() {
             )}
 
             {/* Feedback Type */}
-            <div>
-              <Label htmlFor="decision-approve">Your Decision</Label>
+            <fieldset>
+              <legend className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Decision</legend>
               <div className="space-y-3 mt-2">
-                <label htmlFor="decision-approve" className="flex items-center p-3 border-2 rounded cursor-pointer" 
-                  style={{borderColor: feedbackType === "Approve" ? "#28a745" : "#ccc"}}>
+                <label htmlFor="decision-approve" className="flex items-center p-3 border-2 rounded cursor-pointer"
+                  style={{ borderColor: feedbackType === "Approve" ? "#28a745" : "#ccc" }}>
                   <input
                     id="decision-approve"
                     name="decision"
@@ -251,7 +251,7 @@ function FeedbackContent() {
                 </label>
 
                 <label htmlFor="decision-reject" className="flex items-center p-3 border-2 rounded cursor-pointer"
-                  style={{borderColor: feedbackType === "Reject" ? "#dc3545" : "#ccc"}}>
+                  style={{ borderColor: feedbackType === "Reject" ? "#dc3545" : "#ccc" }}>
                   <input
                     id="decision-reject"
                     name="decision"
@@ -266,21 +266,20 @@ function FeedbackContent() {
                   </span>
                 </label>
               </div>
-            </div>
+            </fieldset>
 
             {/* Rating (only for Approve) */}
             {feedbackType === "Approve" && (
               <div>
-                <Label>Rating (out of 5)</Label>
+                <span className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Rating (out of 5)</span>
                 <div className="flex gap-2 mt-2">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setFeedbackRating(star)}
-                      className={`text-2xl transition-transform transform hover:scale-110 ${
-                        star <= feedbackRating ? "text-yellow-400" : "text-gray-300"
-                      }`}
+                      className={`text-2xl transition-transform transform hover:scale-110 ${star <= feedbackRating ? "text-yellow-400" : "text-gray-300"
+                        }`}
                     >
                       ★
                     </button>
@@ -292,8 +291,9 @@ function FeedbackContent() {
 
             {/* Comment */}
             <div>
-              <Label>Additional Comments (Optional)</Label>
+              <Label htmlFor="feedback_comment">Additional Comments (Optional)</Label>
               <TextArea
+                id="feedback_comment"
                 rows={4}
                 placeholder="Share any thoughts, questions, or reasons for your decision..."
                 value={feedbackComment}

@@ -5,7 +5,6 @@ import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Loader from "@/components/ui/loader/Loader";
 import Button from "@/components/ui/button/Button";
-import { CheckCircleIcon } from "@/icons";
 
 export default function QuotationDetailsPage() {
   const { id } = useParams();
@@ -92,6 +91,18 @@ export default function QuotationDetailsPage() {
     );
   }
 
+  const getStatusClass = (status: string) => {
+    if (status === "Sent") return "bg-blue-100 text-blue-800";
+    if (status === "Failed") return "bg-red-100 text-red-800";
+    return "bg-yellow-100 text-yellow-800";
+  };
+
+  const getRecipientDisplayName = (fb: any) => {
+    if (fb.recipient_name && fb.recipient_name !== "N/A") return fb.recipient_name;
+    if (fb.recipient_email) return fb.recipient_email.split("@")[0];
+    return "—";
+  };
+
   return (
     <div>
       <PageBreadcrumb pageTitle="Quotation Details" />
@@ -103,17 +114,13 @@ export default function QuotationDetailsPage() {
               <div className="space-y-6 p-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-semibold text-gray-600">Subject</label>
-                    <p className="text-lg font-bold mt-1">{quotation.subject}</p>
+                    <span className="text-sm font-semibold text-gray-600 block mb-1">Subject</span>
+                    <p className="text-lg font-bold">{quotation.subject}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-600">Status</label>
-                    <p className="text-lg font-bold mt-1">
-                      <span className={`px-3 py-1 rounded-full text-sm font-semibold ${
-                        quotation.status === "Sent" ? "bg-blue-100 text-blue-800" :
-                        quotation.status === "Failed" ? "bg-red-100 text-red-800" :
-                        "bg-yellow-100 text-yellow-800"
-                      }`}>
+                    <span className="text-sm font-semibold text-gray-600 block mb-1">Status</span>
+                    <p className="text-lg font-bold">
+                      <span className={`px-3 py-1 rounded-full text-sm font-semibold ${getStatusClass(quotation.status)}`}>
                         {quotation.status}
                       </span>
                     </p>
@@ -122,12 +129,12 @@ export default function QuotationDetailsPage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-sm font-semibold text-gray-600">From</label>
-                    <p className="mt-1">{quotation.from_email}</p>
+                    <span className="text-sm font-semibold text-gray-600 block mb-1">From</span>
+                    <p>{quotation.from_email}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-semibold text-gray-600">Created At</label>
-                    <p className="mt-1">
+                    <span className="text-sm font-semibold text-gray-600 block mb-1">Created At</span>
+                    <p>
                       {new Date(quotation.created_at).toLocaleDateString("en-IN", {
                         year: "numeric",
                         month: "short",
@@ -140,7 +147,7 @@ export default function QuotationDetailsPage() {
                 </div>
 
                 <div>
-                  <label className="text-sm font-semibold text-gray-600">Message Body</label>
+                  <span className="text-sm font-semibold text-gray-600 block mb-1">Message Body</span>
                   <div className="mt-2 p-4 bg-gray-50 rounded border border-gray-300 max-h-64 overflow-y-auto prose prose-sm max-w-none"
                     dangerouslySetInnerHTML={{ __html: quotation.body }}
                   ></div>
@@ -165,13 +172,12 @@ export default function QuotationDetailsPage() {
                   <tbody>
                     {feedback.feedback && feedback.feedback.length > 0 ? (
                       feedback.feedback.map((fb: any, idx: number) => (
-                          <tr key={fb.id || idx} className="hover:bg-gray-50 dark:hover:bg-gray-800 border-b">
+                        <tr key={fb.id || idx} className="hover:bg-gray-50 dark:hover:bg-gray-800 border-b">
                           <td className="border px-4 py-3 text-sm">{fb.recipient_email || "—"}</td>
-                          <td className="border px-4 py-3 text-sm">{fb.recipient_name && fb.recipient_name !== "N/A" ? fb.recipient_name : (fb.recipient_email ? fb.recipient_email.split("@")[0] : "—")}</td>
+                          <td className="border px-4 py-3 text-sm">{getRecipientDisplayName(fb)}</td>
                           <td className="border px-4 py-3 text-sm">
-                            <span className={`px-2 py-1 rounded text-xs font-semibold ${
-                              fb.feedback_type === "Quote Accepted" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
-                            }`}>
+                            <span className={`px-2 py-1 rounded text-xs font-semibold ${fb.feedback_type === "Quote Accepted" ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                              }`}>
                               {fb.feedback_type === "Quote Accepted" ? "✅ Approved" : "❌ Rejected"}
                             </span>
                           </td>
@@ -224,27 +230,25 @@ export default function QuotationDetailsPage() {
         {/* Sidebar: Feedback Details */}
         <div className="col-span-12 lg:col-span-4">
           <ComponentCard title="💬 Detailed Feedback">
-            {feedback && feedback.feedback && feedback.feedback.length > 0 ? (
+            {feedback?.feedback?.length > 0 ? (
               <div className="space-y-4 p-6 max-h-96 overflow-y-auto">
                 {feedback.feedback.map((fb: any, idx: number) => (
                   <div
-                    key={item.id || idx}
-                    className={`p-4 rounded border-l-4 ${
-                      fb.feedback_type === "Quote Accepted"
+                    key={fb.id || idx}
+                    className={`p-4 rounded border-l-4 ${fb.feedback_type === "Quote Accepted"
                         ? "bg-green-50 border-l-green-500"
                         : "bg-red-50 border-l-red-500"
-                    }`}
+                      }`}
                   >
                     <div className="flex justify-between items-start mb-2">
                       <div>
                         <p className="font-semibold text-sm">{fb.recipient_email}</p>
                         <p className="text-xs text-gray-500">{fb.recipient_name}</p>
                       </div>
-                      <span className={`text-xs px-2 py-1 rounded whitespace-nowrap ${
-                        fb.feedback_type === "Quote Accepted"
+                      <span className={`text-xs px-2 py-1 rounded whitespace-nowrap ${fb.feedback_type === "Quote Accepted"
                           ? "bg-green-200 text-green-800"
                           : "bg-red-200 text-red-800"
-                      }`}>
+                        }`}>
                         {fb.feedback_type === "Quote Accepted" ? "Approved" : "Rejected"}
                       </span>
                     </div>

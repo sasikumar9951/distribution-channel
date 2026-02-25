@@ -1,7 +1,7 @@
 export default function FullWidthPageLayout({
   children,
 }: {
-  children: React.ReactNode;
+  readonly children: React.ReactNode;
 }) {
   return <div>{children}</div>;
 }

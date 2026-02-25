@@ -1,13 +1,9 @@
-"use client"; 
-import React, { useState, useEffect } from "react"; 
+"use client";
+import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
-import Button from "@/components/ui/button/Button"; 
+import Button from "@/components/ui/button/Button";
 import { PlusIcon } from "@/icons";
-import { TrashBinIcon } from "@/icons";
-import { Modal } from "@/components/ui/modal";
-import Label from "@/components/form/Label";
-import Input from "@/components/form/input/InputField";
 
 type Party = {
   id?: number;
@@ -31,32 +27,8 @@ type Party = {
 };
 
 export default function PartySectionPage() {
-  const [partyData, setPartyData] = useState<Party[]>([]); 
+  const [partyData, setPartyData] = useState<Party[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const initialForm: Party = {
-    pname: "",
-    bname: "",
-    businesstype: "",
-    partytype: "",
-    address: "",
-    local: "",
-    city: "",
-    state: "",
-    pincode: "",
-    contactno: "",
-    hname: "",
-    desig: "",
-    hNo: "",
-    email: "",
-    msmestatus: "",
-    items: "",
-    group: "",
-  };
-  const [formData, setFormData] = useState<Party>(initialForm);
-
   const fetchParties = () => {
     setIsLoading(true);
     fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/party`)
@@ -81,50 +53,21 @@ export default function PartySectionPage() {
     fetchParties();
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/party`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      if (res.ok) {
-        alert("Party Added Successfully!");
-        setIsModalOpen(false);
-        setFormData(initialForm);
-        fetchParties();
-      } else {
-        alert("Failed to add party");
-      }
-    } catch (err) {
-      console.error(err);
-      alert("Error connecting to server");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
   return (
     <div>
       <PageBreadcrumb pageTitle="Party Section" />
       <div className="space-y-6">
         {/* Navigation Buttons */}
         <div className="flex gap-3 flex-wrap">
-          <Button 
-            size="sm" 
-            startIcon={<PlusIcon />} 
+          <Button
+            size="sm"
+            startIcon={<PlusIcon />}
             onClick={() => globalThis.location.href = '/admin/party-section/add-party'}
           >
             Add Party
           </Button>
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             variant="outline"
             onClick={() => globalThis.location.href = '/admin/party-section/view-party'}
           >
@@ -177,8 +120,8 @@ export default function PartySectionPage() {
                   </tr>
                 ) : (
                   partyData.map((party, index) => (
-                    <tr 
-                      key={party.id || index} 
+                    <tr
+                      key={party.id || index}
                       className="border-b border-gray-200 dark:border-gray-800"
                     >
                       <td className="px-5 py-4">{party.pname}</td>
@@ -225,7 +168,7 @@ export default function PartySectionPage() {
               </tbody>
             </table>
           </div>
-          
+
         </ComponentCard>
       </div>
     </div>

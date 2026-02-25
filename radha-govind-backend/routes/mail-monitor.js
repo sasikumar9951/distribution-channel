@@ -88,6 +88,41 @@ async function connectToImap(imapConfig) {
   }
 }
 
+// Helper to process a single message from IMAP
+async function processSingleMessage(item, pool) {
+  const all = item.parts.find((p) => p.which === "TEXT");
+  const header = item.parts.find((p) => p.which?.indexOf("HEADER") === 0);
+  const raw = all ? all.body : "";
+  const parsed = await simpleParser(item.attributes ? item.attributes["BODY[]"] : raw).catch(() => null);
+
+  let fromEmail = "";
+  let fromName = "";
+  if (parsed?.from?.value?.[0]) {
+    fromEmail = parsed.from.value[0].address;
+    fromName = parsed.from.value[0].name;
+  }
+
+  let subject = "";
+  if (parsed) {
+    subject = parsed.subject;
+  } else if (header) {
+    subject = header.body.subject;
+  }
+
+  const messageId = parsed ? parsed.messageId : null;
+  const inReplyTo = parsed ? parsed.inReplyTo : null;
+  const body = parsed ? parsed.text || parsed.html || "" : raw;
+
+  try {
+    await pool.query(
+      `INSERT INTO mail_replies(message_id, in_reply_to, from_email, from_name, to_email, subject, body, raw, received_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+      [messageId, inReplyTo, fromEmail, fromName, process.env.IMAP_USER, subject, body, raw, new Date()]
+    );
+  } catch (err) {
+    console.warn("Failed to store mail reply", err.message);
+  }
+}
+
 // Helper function to process unseen messages
 async function processMessages(connection, pool) {
   await connection.openBox("INBOX");
@@ -97,37 +132,7 @@ async function processMessages(connection, pool) {
   });
 
   for (const item of messages) {
-    const all = item.parts.find((p) => p.which === "TEXT");
-    const header = item.parts.find((p) => p.which?.indexOf("HEADER") === 0);
-    const raw = all ? all.body : "";
-    const parsed = await simpleParser(item.attributes ? item.attributes["BODY[]"] : raw).catch(() => null);
-
-    let fromEmail = "";
-    let fromName = "";
-    if (parsed?.from?.value?.[0]) {
-      fromEmail = parsed.from.value[0].address;
-      fromName = parsed.from.value[0].name;
-    }
-
-    let subject = "";
-    if (parsed) {
-      subject = parsed.subject;
-    } else if (header) {
-      subject = header.body.subject;
-    }
-
-    const messageId = parsed ? parsed.messageId : null;
-    const inReplyTo = parsed ? parsed.inReplyTo : null;
-    const body = parsed ? parsed.text || parsed.html || "" : raw;
-
-    try {
-      await pool.query(
-        `INSERT INTO mail_replies(message_id, in_reply_to, from_email, from_name, to_email, subject, body, raw, received_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
-        [messageId, inReplyTo, fromEmail, fromName, process.env.IMAP_USER, subject, body, raw, new Date()]
-      );
-    } catch (err) {
-      console.warn("Failed to store mail reply", err.message);
-    }
+    await processSingleMessage(item, pool);
   }
   await connection.end();
 }
