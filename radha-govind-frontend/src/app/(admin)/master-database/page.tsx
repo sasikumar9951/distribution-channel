@@ -14,12 +14,12 @@ export default function MasterDatabasePage() {
     setDownloading(table);
     try {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/master-data/download?table=${table}`);
-      
+
       if (!res.ok) {
         const error = await res.json().catch(() => ({ error: "Unknown error" }));
         throw new Error(error.error || `HTTP ${res.status}: Download failed`);
       }
-      
+
       const blob = await res.blob();
       const url = globalThis.URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -51,7 +51,7 @@ export default function MasterDatabasePage() {
         body: formData,
       });
       const result = await res.json();
-      
+
       if (res.ok) {
         alert(result.message);
         setFile(null);
@@ -73,34 +73,21 @@ export default function MasterDatabasePage() {
       {/* Download Section */}
       <ComponentCard title="Export Data (CSV)">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-          <Button 
-            onClick={() => handleDownload("freight")} 
-            disabled={downloading === "freight"}
-            className="bg-green-600 hover:bg-green-700 text-white"
-          >
-            {downloading === "freight" ? "Downloading..." : "📥 Freight List"}
-          </Button>
-          <Button 
-            onClick={() => handleDownload("party")} 
-            disabled={downloading === "party"}
-            className="bg-green-600 hover:bg-green-700 text-white"
-          >
-            {downloading === "party" ? "Downloading..." : "📥 Party List"}
-          </Button>
-          <Button 
-            onClick={() => handleDownload("plant")} 
-            disabled={downloading === "plant"}
-            className="bg-green-600 hover:bg-green-700 text-white"
-          >
-            {downloading === "plant" ? "Downloading..." : "📥 Plant List"}
-          </Button>
-          <Button 
-            onClick={() => handleDownload("transport")} 
-            disabled={downloading === "transport"}
-            className="bg-green-600 hover:bg-green-700 text-white"
-          >
-            {downloading === "transport" ? "Downloading..." : "📥 Transport List"}
-          </Button>
+          {[
+            { id: "freight", label: "📥 Freight List" },
+            { id: "party", label: "📥 Party List" },
+            { id: "plant", label: "📥 Plant List" },
+            { id: "transport", label: "📥 Transport List" },
+          ].map(({ id, label }) => (
+            <Button
+              key={id}
+              onClick={() => handleDownload(id)}
+              disabled={downloading === id}
+              className="bg-green-600 hover:bg-green-700 text-white"
+            >
+              {downloading === id ? "Downloading..." : label}
+            </Button>
+          ))}
         </div>
         <div className="mt-4 p-3 bg-green-50 dark:bg-gray-900 text-green-800 dark:text-green-300 text-sm rounded border border-green-100 dark:border-gray-700">
           <strong>Info:</strong> Download data from any table as CSV file with today's date in filename.
@@ -110,7 +97,7 @@ export default function MasterDatabasePage() {
       {/* Upload Section */}
       <ComponentCard title="Bulk Data Import (Excel/CSV)">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 items-end">
-          
+
           {/* 1. Select Table Type */}
           <div>
             <label className="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-400">Select Data Type</label>
@@ -144,7 +131,7 @@ export default function MasterDatabasePage() {
             </Button>
           </div>
         </div>
-        
+
         <div className="mt-4 p-3 bg-blue-50 dark:bg-gray-900 text-blue-800 dark:text-blue-300 text-sm rounded border border-blue-100 dark:border-gray-700">
           <strong>Tip:</strong> Upload the correct CSV file matching the selected type (e.g., Select "Freight List" before uploading <code>freight.csv</code>).
         </div>

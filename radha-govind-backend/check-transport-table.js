@@ -1,20 +1,3 @@
-require("dotenv").config();
-const { Pool } = require("pg");
+const checkTableColumns = require("./utils/check-table");
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-});
-
-
-try {
-  const result = await pool.query(
-    "SELECT column_name FROM information_schema.columns WHERE table_name='transport_list' ORDER BY ordinal_position"
-  );
-  console.log("transport_list columns:");
-  result.rows.forEach((row) => console.log("  -", row.column_name));
-  await pool.end();
-} catch (err) {
-  console.error(err.message);
-  await pool.end();
-}
+checkTableColumns("transport_list");

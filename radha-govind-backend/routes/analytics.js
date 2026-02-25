@@ -27,6 +27,23 @@ const validatePeriod = (period) => {
   return normalizedPeriod;
 }
 
+const buildDateFilter = (start_date, end_date, columnName, params, isQuotation = false) => {
+  let filter = "";
+  if (start_date) {
+    filter += ` AND ${columnName} >= $${params.length + 1}`;
+    params.push(isQuotation ? start_date + " 00:00:00" : start_date);
+  }
+  if (end_date) {
+    filter += isQuotation
+      ? ` AND ${columnName} < $${params.length + 1}`
+      : ` AND ${columnName} <= $${params.length + 1}`;
+    params.push(isQuotation
+      ? new Date(end_date).toISOString().split("T")[0] + " 23:59:59"
+      : end_date);
+  }
+  return filter;
+};
+
 const analyticsRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
 
@@ -47,23 +64,8 @@ const analyticsRouterFactory = (pool) => {
         return res.status(400).json({ error: err.message });
       }
 
-      let dateFilter = "";
       const params = [];
-
-      // Convert date strings to proper timestamps
-      // If start_date is '2023-12-03', convert to '2023-12-03 00:00:00'
-      // If end_date is '2025-12-03', convert to '2025-12-03 23:59:59' to include full day
-      if (start_date) {
-        dateFilter += ` AND q.created_at >= $${params.length + 1}`;
-        params.push(start_date + " 00:00:00");
-      }
-
-      if (end_date) {
-        dateFilter += ` AND q.created_at < $${params.length + 1}`;
-        params.push(
-          new Date(end_date).toISOString().split("T")[0] + " 23:59:59"
-        );
-      }
+      const dateFilter = buildDateFilter(start_date, end_date, "q.created_at", params, true);
 
 
 
@@ -132,18 +134,8 @@ const analyticsRouterFactory = (pool) => {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware
       const { start_date, end_date } = req.query;
 
-      let dateFilter = "";
       const params = [];
-
-      if (start_date) {
-        dateFilter += ` AND mr.received_at >= $${params.length + 1}`;
-        params.push(start_date);
-      }
-
-      if (end_date) {
-        dateFilter += ` AND mr.received_at <= $${params.length + 1}`;
-        params.push(end_date);
-      }
+      const dateFilter = buildDateFilter(start_date, end_date, "mr.received_at", params);
 
       // Status breakdown
       const statusQuery = `
@@ -202,18 +194,8 @@ const analyticsRouterFactory = (pool) => {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware
       const { start_date, end_date } = req.query;
 
-      let dateFilter = "";
       const params = [];
-
-      if (start_date) {
-        dateFilter += ` AND sr.created_at >= $${params.length + 1}`;
-        params.push(start_date);
-      }
-
-      if (end_date) {
-        dateFilter += ` AND sr.created_at <= $${params.length + 1}`;
-        params.push(end_date);
-      }
+      const dateFilter = buildDateFilter(start_date, end_date, "sr.created_at", params);
 
       // Route usage
       const usageQuery = `
@@ -279,18 +261,8 @@ const analyticsRouterFactory = (pool) => {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware
       const { start_date, end_date } = req.query;
 
-      let dateFilter = "";
       const params = [];
-
-      if (start_date) {
-        dateFilter += ` AND fs.created_at >= $${params.length + 1}`;
-        params.push(start_date);
-      }
-
-      if (end_date) {
-        dateFilter += ` AND fs.created_at <= $${params.length + 1}`;
-        params.push(end_date);
-      }
+      const dateFilter = buildDateFilter(start_date, end_date, "fs.created_at", params);
 
       // Status breakdown
       const statusQuery = `
@@ -369,18 +341,8 @@ const analyticsRouterFactory = (pool) => {
         return res.status(400).json({ error: err.message });
       }
 
-      let dateFilter = "";
       const params = [];
-
-      if (start_date) {
-        dateFilter += ` AND "fDate" >= $${params.length + 1}`;
-        params.push(start_date);
-      }
-
-      if (end_date) {
-        dateFilter += ` AND "fDate" <= $${params.length + 1}`;
-        params.push(end_date);
-      }
+      const dateFilter = buildDateFilter(start_date, end_date, '"fDate"', params);
 
       // Aggregate payments (pmt) by requested period. freight_list uses "fDate" as the date column.
       const revenueQuery = `
