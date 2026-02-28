@@ -47,7 +47,7 @@ function escapeAttribute(str) {
     .replaceAll('>', '&gt;');
 }
 
-module.exports = {
+export {
   escapeHtml,
   escapeAttribute,
 };

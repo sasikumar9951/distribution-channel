@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1772296471591" clover="3.2.0">
-  <project timestamp="1772296471591" name="All files">
-    <metrics statements="2200" coveredstatements="1812" conditionals="992" coveredconditionals="719" methods="224" coveredmethods="192" elements="3416" coveredelements="2723" complexity="0" loc="2200" ncloc="2200" packages="2" files="21" classes="21"/>
+<coverage generated="1772296761400" clover="3.2.0">
+  <project timestamp="1772296761400" name="All files">
+    <metrics statements="2210" coveredstatements="1822" conditionals="996" coveredconditionals="723" methods="226" coveredmethods="194" elements="3432" coveredelements="2739" complexity="0" loc="2210" ncloc="2210" packages="2" files="22" classes="22"/>
     <package name="routes">
       <metrics statements="1850" coveredstatements="1537" conditionals="799" coveredconditionals="579" methods="175" coveredmethods="158"/>
       <file name="admin-pricing.js" path="C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\admin-pricing.js">
@@ -1901,7 +1901,20 @@
       </file>
     </package>
     <package name="utils">
-      <metrics statements="350" coveredstatements="275" conditionals="193" coveredconditionals="140" methods="49" coveredmethods="34"/>
+      <metrics statements="360" coveredstatements="285" conditionals="197" coveredconditionals="144" methods="51" coveredmethods="36"/>
+      <file name="html-escape.js" path="C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\utils\html-escape.js">
+        <metrics statements="10" coveredstatements="10" conditionals="4" coveredconditionals="4" methods="2" coveredmethods="2"/>
+        <line num="12" count="6" type="cond" truecount="2" falsecount="0"/>
+        <line num="13" count="3" type="stmt"/>
+        <line num="16" count="3" type="stmt"/>
+        <line num="25" count="3" type="stmt"/>
+        <line num="26" count="3" type="stmt"/>
+        <line num="27" count="15" type="stmt"/>
+        <line num="29" count="3" type="stmt"/>
+        <line num="38" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="39" count="1" type="stmt"/>
+        <line num="42" count="4" type="stmt"/>
+      </file>
       <file name="mailer.js" path="C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\utils\mailer.js">
         <metrics statements="39" coveredstatements="33" conditionals="37" coveredconditionals="32" methods="4" coveredmethods="4"/>
         <line num="17" count="6" type="stmt"/>

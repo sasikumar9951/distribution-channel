@@ -1,23 +1,9 @@
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-const { escapeHtml, escapeAttribute } = require("../../utils/html-escape.js");
+import { escapeHtml, escapeAttribute } from "../../utils/html-escape.js";
 
 describe("html-escape utility", () => {
     describe("escapeHtml", () => {
-        test("should escape special HTML characters", () => {
+        test("should escape & < > \" '", () => {
             expect(escapeHtml('<div>&"\'</div>')).toBe('&lt;div&gt;&amp;&quot;&#39;&lt;/div&gt;');
-        });
-
-        test("should escape ampersand", () => {
-            expect(escapeHtml("a & b")).toBe("a &amp; b");
-        });
-
-        test("should escape angle brackets", () => {
-            expect(escapeHtml("<script>")).toBe("&lt;script&gt;");
-        });
-
-        test("should escape quotes", () => {
-            expect(escapeHtml('"quoted"')).toBe("&quot;quoted&quot;");
         });
 
         test("should return non-string inputs as-is", () => {
@@ -29,15 +15,17 @@ describe("html-escape utility", () => {
         test("should handle empty string", () => {
             expect(escapeHtml("")).toBe("");
         });
+
+        test("should escape only the characters in the map", () => {
+            expect(escapeHtml("hello world")).toBe("hello world");
+        });
     });
 
     describe("escapeAttribute", () => {
-        test("should escape attribute special characters", () => {
+        test("should escape special characters for HTML attributes", () => {
             expect(escapeAttribute('href="test"')).toBe("href=&quot;test&quot;");
-        });
-
-        test("should escape single quote in attribute", () => {
             expect(escapeAttribute("it's")).toBe("it&#x27;s");
+            expect(escapeAttribute("<b>")).toBe("&lt;b&gt;");
         });
 
         test("should return non-string inputs as-is", () => {
