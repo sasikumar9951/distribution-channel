@@ -1,0 +1,8 @@
+﻿
+> free-nextjs-admin-dashboard@2.0.2 build
+> next build
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...

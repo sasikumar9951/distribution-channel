@@ -1,0 +1,50 @@
+﻿  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.error
+    TypeError: Cannot destructure property 'subject' of '((cov_1utsp00ryt(...).s[101]++) , req.body)' as it is undefined.
+        at subject (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js:327:11)
+
+    [0m [90m 387 |[39m       } [36mcatch[39m (err) {
+     [90m 388 |[39m         [36mawait[39m client[33m.[39mquery([32m"ROLLBACK"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 389 |[39m         console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 390 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 391 |[39m       } [36mfinally[39m {
+     [90m 392 |[39m         client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:389:17)
+
+  console.error
+    TypeError: Cannot destructure property 'subject' of '((cov_1utsp00ryt(...).s[180]++) , req.body)' as it is undefined.
+        at subject (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js:567:15)
+
+    [0m [90m 674 |[39m           console[33m.[39merror([32m'Failed to rollback transaction:'[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m 675 |[39m         }
+    [31m[1m>[22m[39m[90m 676 |[39m         console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 677 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 678 |[39m       } [36mfinally[39m {
+     [90m 679 |[39m         client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:676:17)
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+
+=============================== Coverage summary ===============================
+Statements   : 68% ( 321/472 )
+Branches     : 61.21% ( 161/263 )
+Functions    : 68.18% ( 30/44 )
+Lines        : 68.29% ( 321/470 )
+================================================================================

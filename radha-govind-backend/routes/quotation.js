@@ -234,7 +234,7 @@ const quotationRouterFactory = (pool) => {
   async function processQuotationPdfGen(client, quotation, reqBody, origin, destination, attachments) {
     let finalPdfS3Key = null;
     try {
-      const path = require("node:path");
+      // Use path imported at top
       const logoPath = path.join(__dirname, "../public/images/logo.png");
 
       let productName = "Freight Services";

@@ -1,0 +1,37 @@
+﻿  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+  console.error
+    TypeError: Cannot read properties of undefined (reading 'total')
+        at total (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js:1088:61)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 1115 |[39m       })[33m;[39m
+     [90m 1116 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 1117 |[39m       console[33m.[39merror(err)[33m;[39m
+     [90m      |[39m               [31m[1m^[22m[39m
+     [90m 1118 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 1119 |[39m     }
+     [90m 1120 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:1117:15)
+
+
+=============================== Coverage summary ===============================
+Statements   : 65.67% ( 310/472 )
+Branches     : 61.21% ( 161/263 )
+Functions    : 68.18% ( 30/44 )
+Lines        : 65.95% ( 310/470 )
+================================================================================
