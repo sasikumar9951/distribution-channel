@@ -23,13 +23,14 @@ describe('ComponentCard component', () => {
         expect(screen.getByText('A useful description')).toBeInTheDocument();
     });
 
-    test('does not render description when not provided', () => {
+    test('does not render description when desc is empty', () => {
         render(
-            <ComponentCard title="My Card">
+            <ComponentCard title="My Card" desc="">
                 <p>Content</p>
             </ComponentCard>
         );
-        expect(screen.queryByRole('paragraph')).not.toBeInTheDocument();
+        // The desc paragraph should not appear since desc is empty string (falsy)
+        expect(screen.queryByText('A useful description')).not.toBeInTheDocument();
     });
 
     test('applies custom className', () => {

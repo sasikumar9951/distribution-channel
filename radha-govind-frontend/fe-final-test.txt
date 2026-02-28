@@ -1,0 +1,83 @@
+﻿node.exe : ΓùÅ Validation 
+Warning:
+At C:\Program 
+Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : No 
+   tSpecified: (ΓùÅ Validation   
+  Warning::String) [], RemoteE   
+ xception
+    + FullyQualifiedErrorId : Na 
+   tiveCommandError
+ 
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value 
+["<rootDir>/jest.setup.js"] was 
+found.
+  This is probably a typing 
+mistake. Fixing it will remove 
+this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configur
+ation
+
+ΓùÅ Validation Warning:
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value 
+["<rootDir>/jest.setup.js"] was 
+found.
+  This is probably a typing 
+mistake. Fixing it will remove 
+this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configur
+ation
+
+PASS src/hooks/__tests__/useModal
+.test.ts
+PASS src/components/form/__tests_
+_/Label.test.tsx (5.119 s)
+PASS src/components/ui/avatar/__t
+ests__/AvatarText.test.tsx 
+(5.005 s)
+PASS src/components/ui/badge/__te
+sts__/Badge.test.tsx (5.217 s)
+PASS src/components/common/__test
+s__/ComponentCard.test.tsx 
+(5.217 s)
+PASS src/components/form/input/__
+tests__/InputField.test.tsx 
+(5.343 s)
+PASS src/context/__tests__/Sideba
+rContext.test.tsx (5.348 s)
+PASS src/components/ui/avatar/__t
+ests__/Avatar.test.tsx (5.371 s)
+PASS src/components/ui/button/__t
+ests__/Button.test.tsx (5.503 s)
+PASS src/components/common/__test
+s__/PageBreadCrumb.test.tsx 
+(5.642 s)
+PASS src/components/ui/alert/__te
+sts__/Alert.test.tsx (5.579 s)
+PASS src/context/__tests__/ThemeC
+ontext.test.tsx
+
+Test Suites: 12 passed, 12 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        10.585 s, estimated 
+12 s
+Ran all test suites matching 
+__tests__.
+Force exiting Jest: Have you 
+considered using 
+`--detectOpenHandles` to detect 
+async operations that kept 
+running after all tests finished?

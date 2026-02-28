@@ -1,0 +1,322 @@
+﻿node.exe : ΓùÅ Validation 
+Warning:
+At C:\Program 
+Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : No 
+   tSpecified: (ΓùÅ Validation   
+  Warning::String) [], RemoteE   
+ xception
+    + FullyQualifiedErrorId : Na 
+   tiveCommandError
+ 
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value 
+["<rootDir>/jest.setup.js"] was 
+found.
+  This is probably a typing 
+mistake. Fixing it will remove 
+this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configur
+ation
+
+ΓùÅ Validation Warning:
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value 
+["<rootDir>/jest.setup.js"] was 
+found.
+  This is probably a typing 
+mistake. Fixing it will remove 
+this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configur
+ation
+
+PASS src/hooks/__tests__/useModal
+.test.ts (8.355 s)
+PASS src/components/ui/avatar/__t
+ests__/AvatarText.test.tsx 
+(9.834 s)
+PASS src/components/ui/badge/__te
+sts__/Badge.test.tsx (9.936 s)
+PASS src/components/form/__tests_
+_/Label.test.tsx (9.96 s)
+PASS src/components/form/input/__
+tests__/InputField.test.tsx 
+(10.141 s)
+PASS src/context/__tests__/Sideba
+rContext.test.tsx (10.414 s)
+PASS src/components/ui/avatar/__t
+ests__/Avatar.test.tsx (10.499 s)
+FAIL src/components/common/__test
+s__/ComponentCard.test.tsx 
+(10.843 s)
+  ΓùÅ ComponentCard component 
+ΓÇ║ does not render description 
+when not provided
+
+    expect(element).not.toBeInThe
+Document()
+
+    expected document not to 
+contain element, found 
+<p>Content</p> instead
+
+    [0m [90m 30 |[39m         
+    [33m<[39m[33m/[39m[33mCo
+mponentCard[39m[33m>[39m
+     [90m 31 |[39m         
+)[33m;[39m
+    [31m[1m>[22m[39m[90m 32 
+|[39m         expect(screen[33m
+.[39mqueryByRole([32m'paragraph
+'[39m))[33m.[39mnot[33m.[39m
+toBeInTheDocument()[33m;[39m
+     [90m    |[39m             
+                                 
+       [31m[1m^[22m[39m
+     [90m 33 |[39m     
+})[33m;[39m
+     [90m 34 |[39m
+     [90m 35 |[39m     
+test([32m'applies custom 
+className'[39m[33m,[39m () 
+[33m=>[39m {[0m
+
+      at 
+Object.toBeInTheDocument (C:\User
+s\SASIKUMAR\Downloads\distributio
+n-channel-main (2)../../../../../
+../../distribution-channel-main/R
+adha-Govind-Distribution/radha-go
+vind-frontend/src/components/comm
+on/__tests__/ComponentCard.test.t
+sx:32:53)
+
+PASS src/components/ui/button/__t
+ests__/Button.test.tsx (10.958 s)
+PASS src/components/ui/alert/__te
+sts__/Alert.test.tsx (11.469 s)
+FAIL src/components/common/__test
+s__/PageBreadCrumb.test.tsx 
+(11.482 s)
+  ΓùÅ PageBreadcrumb component 
+ΓÇ║ renders page title
+
+    TestingLibraryElementError: 
+Found multiple elements with the 
+text: Test Page
+
+    Here are the matching 
+elements:
+
+    Ignored nodes: comments, 
+script, style
+    [36m<h2[39m
+      
+[33mclass[39m=[32m"text-xl 
+font-semibold text-gray-800 
+dark:text-white/90"[39m
+    [36m>[39m
+      [0mTest Page[0m
+    [36m</h2>[39m
+
+    Ignored nodes: comments, 
+script, style
+    [36m<li[39m
+      
+[33mclass[39m=[32m"text-sm 
+text-gray-800 
+dark:text-white/90"[39m
+    [36m>[39m
+      [0mTest Page[0m
+    [36m</li>[39m
+
+    (If this is intentional, 
+then use the `*AllBy*` variant 
+of the query (like 
+`queryAllByText`, 
+`getAllByText`, or 
+`findAllByText`)).
+
+    Ignored nodes: comments, 
+script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          
+[33mclass[39m=[32m"flex 
+flex-wrap items-center 
+justify-between gap-3 mb-6"[39m
+        [36m>[39m
+          [36m<h2[39m
+            
+[33mclass[39m=[32m"text-xl 
+font-semibold text-gray-800 
+dark:text-white/90"[39m
+          [36m>[39m
+            [0mTest Page[0m
+          [36m</h2>[39m
+          [36m<nav>[39m
+            [36m<ol[39m
+              
+[33mclass[39m=[32m"flex 
+items-center gap-1.5"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<a[39m
+                  [33mclass[39m
+=[32m"inline-flex items-center 
+gap-1.5 text-sm text-gray-500 
+dark:text-gray-400"[39m
+                  
+[33mhref[39m=[32m"/"[39m
+                [36m>[39m
+                  [0mHome[0m
+                  [36m<svg[39m
+                    [33mclass[3
+9m=[32m"stroke-current"[39m
+                    
+[33mfill[39m=[32m"none"[39m
+                    
+[33mheight[39m=[32m"16"[39m
+                    
+[33mviewBox[39m=[32m"0 0 17 
+16"[39m
+                    
+[33mwidth[39m=[32m"17"[39m
+                    [33mxmlns[3
+9m=[32m"http://www.w3.org/2000/s
+vg"[39m
+                  [36m>[39m
+                    
+[36m<path[39m
+                      
+[33md[39m=[32m"M6.0765 
+12.667L10.2432 8.50033L6.0765 
+4.33366"[39m
+                      
+[33mstroke[39m=[32m""[39m
+                      [33mstroke
+-linecap[39m=[32m"round"[39m
+                      [33mstroke
+-linejoin[39m=[32m"round"[39m
+                      [33mstroke
+-width[39m=[32m"1.2"[39m
+                    [36m/>[39m
+                  
+[36m</svg>[39m
+                [36m</a>[39m
+              [36m</li>[39m
+              [36m<li[39m
+                
+[33mclass[39m=[32m"text-sm 
+text-gray-800 
+dark:text-white/90"[39m
+              [36m>[39m
+                [0mTest Page[0m
+              [36m</li>[39m
+            [36m</ol>[39m
+          [36m</nav>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m  7 |[39m     
+test([32m'renders page 
+title'[39m[33m,[39m () 
+[33m=>[39m {
+     [90m  8 |[39m         rend
+er([33m<[39m[33mPageBreadcrumb
+[39m 
+pageTitle[33m=[39m[32m"Test 
+Page"[39m [33m/[39m[33m>[39m
+)[33m;[39m
+    [31m[1m>[22m[39m[90m  9 
+|[39m         expect(screen[33m
+.[39mgetByText([32m'Test Page'
+[39m))[33m.[39mtoBeInTheDocumen
+t()[33m;[39m
+     [90m    |[39m             
+          [31m[1m^[22m[39m
+     [90m 10 |[39m     
+})[33m;[39m
+     [90m 11 |[39m
+     [90m 12 |[39m     
+test([32m'renders Home 
+link'[39m[33m,[39m () 
+[33m=>[39m {[0m
+
+      at Object.getElementError (
+C:\Users\SASIKUMAR\Downloads\dist
+ribution-channel-main (2)../../..
+/../../../../distribution-channel
+-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules
+/@testing-library/dom/dist/config
+.js:37:19)
+      at getElementError (C:\User
+s\SASIKUMAR\Downloads\distributio
+n-channel-main (2)../../../../../
+../../distribution-channel-main/R
+adha-Govind-Distribution/radha-go
+vind-frontend/node_modules/@testi
+ng-library/dom/dist/query-helpers
+.js:20:35)
+      at 
+getMultipleElementsFoundError (C:
+\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../.
+./../../../distribution-channel-m
+ain/Radha-Govind-Distribution/rad
+ha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-he
+lpers.js:23:10)
+      at C:\Users\SASIKUMAR\Downl
+oads\distribution-channel-main (2
+)../../../../../../../distributio
+n-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/nod
+e_modules/@testing-library/dom/di
+st/query-helpers.js:55:13
+      at C:\Users\SASIKUMAR\Downl
+oads\distribution-channel-main (2
+)../../../../../../../distributio
+n-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/nod
+e_modules/@testing-library/dom/di
+st/query-helpers.js:95:19
+      at Object.getByText (C:\Use
+rs\SASIKUMAR\Downloads\distributi
+on-channel-main (2)../../../../..
+/../../distribution-channel-main/
+Radha-Govind-Distribution/radha-g
+ovind-frontend/src/components/com
+mon/__tests__/PageBreadCrumb.test
+.tsx:9:23)
+
+PASS src/context/__tests__/ThemeC
+ontext.test.tsx
+
+Test Suites: 2 failed, 10 
+passed, 12 total
+Tests:       2 failed, 48 
+passed, 50 total
+Snapshots:   0 total
+Time:        17.733 s, estimated 
+19 s
+Ran all test suites matching 
+__tests__.
+Force exiting Jest: Have you 
+considered using 
+`--detectOpenHandles` to detect 
+async operations that kept 
+running after all tests finished?

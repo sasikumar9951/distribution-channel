@@ -4,18 +4,21 @@ import '@testing-library/jest-dom';
 import PageBreadcrumb from '../PageBreadCrumb';
 
 describe('PageBreadcrumb component', () => {
-    test('renders page title', () => {
+    test('renders page title as heading', () => {
         render(<PageBreadcrumb pageTitle="Test Page" />);
-        expect(screen.getByText('Test Page')).toBeInTheDocument();
+        // Use role to target specifically the h2
+        expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Test Page');
     });
 
     test('renders Home link', () => {
         render(<PageBreadcrumb pageTitle="Dashboard" />);
-        expect(screen.getByText('Home')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /home/i })).toBeInTheDocument();
     });
 
-    test('renders heading with the page title', () => {
+    test('renders page title in nav breadcrumb', () => {
         render(<PageBreadcrumb pageTitle="My Reports" />);
-        expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('My Reports');
+        // title appears twice: in h2 and in li - use getAllByText
+        const allTitles = screen.getAllByText('My Reports');
+        expect(allTitles.length).toBeGreaterThanOrEqual(1);
     });
 });

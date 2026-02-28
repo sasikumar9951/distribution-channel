@@ -1,3 +1,4 @@
+import { jest } from "@jest/globals";
 import { RateLimiter } from "../../utils/rate-limiter.js";
 
 describe("RateLimiter utility", () => {
@@ -48,9 +49,9 @@ describe("RateLimiter utility", () => {
 
         expect(next).toHaveBeenCalledTimes(2);
         expect(mockRes.status).toHaveBeenCalledWith(429);
-        expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({
-            error: expect.any(String),
-        }));
+        expect(mockRes.json).toHaveBeenCalledWith(
+            expect.objectContaining({ error: expect.any(String) })
+        );
     });
 
     test("should use user.id in key if available", () => {
@@ -65,18 +66,23 @@ describe("RateLimiter utility", () => {
 
         middleware(mockReq, mockRes, next);
         middleware(mockReq, mockRes, next);
-
         limiter.reset(key);
-
         middleware(mockReq, mockRes, next);
+
         expect(next).toHaveBeenCalledTimes(3);
     });
 
     test("should clear all data", () => {
         const middleware = limiter.middleware();
         middleware(mockReq, mockRes, next);
-
         limiter.clear();
         expect(limiter.store.size).toBe(0);
+    });
+
+    test("cleanup removes expired entries", () => {
+        // Add a fake old entry
+        limiter.store.set("old-key", [Date.now() - 2000]);
+        limiter.cleanup();
+        expect(limiter.store.has("old-key")).toBe(false);
     });
 });
