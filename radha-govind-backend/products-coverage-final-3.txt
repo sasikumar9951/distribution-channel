@@ -1,0 +1,258 @@
+﻿  console.error
+    Error fetching products: Error: List Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\products.test.js:106:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 175 |[39m       })[33m;[39m
+     [90m 176 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 177 |[39m       console[33m.[39merror([32m"Error fetching products:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 178 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 179 |[39m     }
+     [90m 180 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:177:15)
+
+  console.error
+    Error fetching product: Error: Fetch Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\products.test.js:122:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 204 |[39m       })[33m;[39m
+     [90m 205 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 206 |[39m       console[33m.[39merror([32m"Error fetching product:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 207 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 208 |[39m     }
+     [90m 209 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:206:15)
+
+  console.warn
+    Failed to parse parameters: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+
+    [0m [90m 245 |[39m             } [36mcatch[39m (e) {
+     [90m 246 |[39m               [90m// Log error message only, avoid logging user data[39m
+    [31m[1m>[22m[39m[90m 247 |[39m               console[33m.[39mwarn([32m"Failed to parse parameters:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                       [31m[1m^[22m[39m
+     [90m 248 |[39m               parsedParams [33m=[39m {}[33m;[39m
+     [90m 249 |[39m             }
+     [90m 250 |[39m           }[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:247:23)
+
+  console.error
+    Error creating product: Error: S3 Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\products.test.js:199:50)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 306 |[39m         }
+     [90m 307 |[39m       } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 308 |[39m         console[33m.[39merror([32m"Error creating product:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 309 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 310 |[39m       }
+     [90m 311 |[39m     }[33m,[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:308:17)
+
+  console.error
+    Error uploading excel: Error: Bulk Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\products.test.js:285:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 347 |[39m         }
+     [90m 348 |[39m       } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 349 |[39m         console[33m.[39merror([32m"Error uploading excel:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 350 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 351 |[39m       }
+     [90m 352 |[39m     }[33m,[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:349:17)
+
+  console.warn
+    Failed to delete from S3: S3 Delete Fail
+
+    [0m [90m 502 |[39m           } [36mcatch[39m (e) {
+     [90m 503 |[39m             [90m// Log error message only, avoid logging user data[39m
+    [31m[1m>[22m[39m[90m 504 |[39m             console[33m.[39mwarn([32m"Failed to delete from S3:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                     [31m[1m^[22m[39m
+     [90m 505 |[39m           }
+     [90m 506 |[39m         }
+     [90m 507 |[39m       }[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:504:21)
+
+  console.error
+    Error streaming from S3: Stream Fail
+
+    [0m [90m 602 |[39m           [36mawait[39m streamFromS3(attachment[33m.[39mfile_path[33m,[39m res)[33m;[39m
+     [90m 603 |[39m         } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 604 |[39m           console[33m.[39merror([32m"Error streaming from S3:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 605 |[39m           [36mreturn[39m res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ message[33m:[39m [32m"Failed to download file"[39m })[33m;[39m
+     [90m 606 |[39m         }
+     [90m 607 |[39m       } [36mcatch[39m (err) {[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:604:19)
+
+  console.log
+    ≡ƒôè Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+  console.log
+    ≡ƒôª Found 1 products for update
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:639:15)
+
+  console.log
+    ≡ƒôï Rates List Constructed:
+     A 10 / +gst ≡ƒôª
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:653:15)
+
+  console.log
+    ≡ƒæÑ Found 1 customers for broadcast
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:675:15)
+
+  console.log
+    ≡ƒô▒ Sending daily rates to +111
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:719:19)
+
+  console.log
+    Γ£à Message sent to +111 - SID: SM123
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:741:19)
+
+  console.log
+    ≡ƒôè Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+  console.log
+    ≡ƒôª Found 1 products for update
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:639:15)
+
+  console.log
+    ≡ƒôï Rates List Constructed:
+     A 10 / +tax
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:653:15)
+
+  console.log
+    ≡ƒæÑ Found 2 customers for broadcast
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:675:15)
+
+  console.log
+    ≡ƒô▒ Sending daily rates to +111
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:719:19)
+
+  console.log
+    Γ£à Message sent to +111 - SID: SM123
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:741:19)
+
+  console.log
+    ≡ƒô▒ Sending daily rates to +222
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:719:19)
+
+  console.warn
+    Γ¥î Failed to send to +222: Twilio Error
+
+    [0m [90m 750 |[39m           })[33m;[39m
+     [90m 751 |[39m
+    [31m[1m>[22m[39m[90m 752 |[39m           console[33m.[39mwarn([32m`Γ¥î Failed to send to ${phone}:`[39m[33m,[39m phoneErr[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 753 |[39m         }
+     [90m 754 |[39m       }
+     [90m 755 |[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:752:19)
+
+  console.log
+    ≡ƒôè Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+  console.log
+    ≡ƒôª Found 1 products for update
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:639:15)
+
+  console.log
+    ≡ƒôï Rates List Constructed:
+     A N/A / +tax
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:653:15)
+
+
+=============================== Coverage summary ===============================
+Statements   : 76.41% ( 256/335 )
+Branches     : 57.55% ( 80/139 )
+Functions    : 65% ( 26/40 )
+Lines        : 77.67% ( 254/327 )
+================================================================================

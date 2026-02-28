@@ -1,0 +1,516 @@
+﻿
+> radha-govind-backend@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --passWithNoTests tests/routes/quotation.test.js
+
+node.exe : (node:12704) 
+ExperimentalWarning: VM Modules is 
+an experimental feature and might 
+change at any time
+At C:\Program 
+Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: ((node:12704) Ex...nge a  
+  t any time:String) [], RemoteExc   
+ eption
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 
+(Use `node --trace-warnings ...` to 
+show where the warning was created)
+  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    Γ£à Created new recipient: ID 10 for a@b.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    Γ£à Reusing existing recipient: ID 10 for a@b.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:40:15)
+
+  console.warn
+    Failed parsing recipients JSON, treating as CSV: Unexpected token 'u', "user@test."... is not valid JSON
+
+    [0m [90m 579 |[39m                 [36mreturn[39m [33mJSON[39m[33m.[39mparse(recipients)[33m;[39m
+     [90m 580 |[39m               } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 581 |[39m                 console[33m.[39mwarn([32m"Failed parsing recipients JSON, treating as CSV:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 582 |[39m                 [36mreturn[39m recipients
+     [90m 583 |[39m                   [33m.[39msplit([32m","[39m)
+     [90m 584 |[39m                   [33m.[39mmap((s) [33m=>[39m ({ email[33m:[39m s[33m.[39mtrim() }))[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:581:25)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:586:14
+
+  console.error
+    Γ¥î Failed to generate PDF quotation: PDF Fail
+
+    [0m [90m 310 |[39m       }
+     [90m 311 |[39m     } [36mcatch[39m (pdfErr) {
+    [31m[1m>[22m[39m[90m 312 |[39m       console[33m.[39merror([32m"Γ¥î Failed to generate PDF quotation:"[39m[33m,[39m pdfErr[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 313 |[39m     }
+     [90m 314 |[39m     [36mreturn[39m finalPdfS3Key[33m;[39m
+     [90m 315 |[39m   }[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:312:15)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:659:31
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+  console.error
+    Error: Insert Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:658:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 387 |[39m       } [36mcatch[39m (err) {
+     [90m 388 |[39m         [36mawait[39m client[33m.[39mquery([32m"ROLLBACK"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 389 |[39m         console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 390 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 391 |[39m       } [36mfinally[39m {
+     [90m 392 |[39m         client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:389:17)
+
+  console.warn
+    Failed parsing recipients JSON, treating as CSV: Unexpected token 'e', "test@test.com" is not valid JSON
+
+    [0m [90m 579 |[39m                 [36mreturn[39m [33mJSON[39m[33m.[39mparse(recipients)[33m;[39m
+     [90m 580 |[39m               } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 581 |[39m                 console[33m.[39mwarn([32m"Failed parsing recipients JSON, treating as CSV:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 582 |[39m                 [36mreturn[39m recipients
+     [90m 583 |[39m                   [33m.[39msplit([32m","[39m)
+     [90m 584 |[39m                   [33m.[39mmap((s) [33m=>[39m ({ email[33m:[39m s[33m.[39mtrim() }))[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:581:25)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:586:14
+
+  console.error
+    Γ¥î Failed to generate PDF quotation: PDF Fail
+
+    [0m [90m 310 |[39m       }
+     [90m 311 |[39m     } [36mcatch[39m (pdfErr) {
+    [31m[1m>[22m[39m[90m 312 |[39m       console[33m.[39merror([32m"Γ¥î Failed to generate PDF quotation:"[39m[33m,[39m pdfErr[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 313 |[39m     }
+     [90m 314 |[39m     [36mreturn[39m finalPdfS3Key[33m;[39m
+     [90m 315 |[39m   }[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:312:15)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:659:31
+
+  console.error
+    TypeError: rcRes.rows is not iterable
+        at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js:98:27)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js:662:9
+
+    [0m [90m 674 |[39m           console[33m.[39merror([32m'Failed to rollback transaction:'[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m 675 |[39m         }
+    [31m[1m>[22m[39m[90m 676 |[39m         console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 677 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 678 |[39m       } [36mfinally[39m {
+     [90m 679 |[39m         client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:676:17)
+
+  console.error
+    Error: Feedback DB Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:732:50)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 1164 |[39m       res[33m.[39mjson({ reminders[33m:[39m result[33m.[39mrows })[33m;[39m
+     [90m 1165 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 1166 |[39m       console[33m.[39merror(err)[33m;[39m
+     [90m      |[39m               [31m[1m^[22m[39m
+     [90m 1167 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 1168 |[39m     }
+     [90m 1169 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:1166:15)
+
+FAIL tests/routes/quotation.test.js 
+(5.091 s)
+  Quotation Routes
+    POST /api/quotation
+      ΓêÜ should create a draft 
+quotation (249 ms)
+      ΓêÜ should return 400 if 
+subject is missing (17 ms)
+      ΓêÜ should handle recipients 
+as array and multiple files (40 ms)
+      ΓêÜ should handle recipient 
+update if phone added later (21 ms)
+    GET /api/quotation
+      ΓêÜ should list all quotations 
+(18 ms)
+    POST /api/quotation/send
+      ΓêÜ should send a quotation 
+immediately (160 ms)
+      ΓêÜ should handle CSV 
+recipients and auto-subject (70 ms)
+      ΓêÜ should return 400 if no 
+recipients found in send (24 ms)
+      ΓêÜ should handle PDF 
+generation failure gracefully (57 ms)
+    POST /api/quotation/:id/feedback
+      ΓêÜ should record feedback (29 
+ms)
+      ΓêÜ should normalize feedback 
+types (37 ms)
+      ΓêÜ should fail on invalid 
+feedback type (27 ms)
+    POST /api/quotation/:id/schedule
+      ΓêÜ should schedule a 
+quotation (27 ms)
+    GET /api/quotation/health/test
+      ΓêÜ should return system 
+health (21 ms)
+    GET /api/quotation/:id/details
+      ΓêÜ should return full details 
+(16 ms)
+    POST 
+/api/quotation/:id/send-whatsapp
+      ΓêÜ should send whatsapp (14 
+ms)
+    POST 
+/api/quotation/:id/finalize-order
+      ΓêÜ should finalize order (13 
+ms)
+    GET /api/quotation/health/jobs
+      ΓêÜ should return job health 
+(18 ms)
+    POST 
+/api/quotation/:id/cancel-schedule
+      ΓêÜ should cancel schedule (14 
+ms)
+    GET /api/quotation/download/:id
+      ΓêÜ should redirect to 
+presigned url (16 ms)
+    GET /api/quotation/:id/recipient/
+:rid/token-status
+      ΓêÜ should return token status 
+(15 ms)
+      ΓêÜ should return token status 
+(11 ms)
+    POST /api/quotation/:id/feedback/
+validate-token
+      ΓêÜ should validate token and 
+record feedback (20 ms)
+      ΓêÜ should return 400 if token 
+missing (12 ms)
+      ΓêÜ should return 403 if token 
+invalid (10 ms)
+      ΓêÜ should return 403 if 
+quotation id mismatch (13 ms)
+    GET 
+/api/quotation/:id/feedback/list
+      ΓêÜ should return formatted 
+feedback list (14 ms)
+      ΓêÜ should return feedback 
+list (9 ms)
+    POST 
+/api/quotation/:id/send-reminder
+      ΓêÜ should schedule a reminder 
+(14 ms)
+      ΓêÜ should schedule/send a 
+reminder (8 ms)
+    GET /api/quotation/:id/reminders
+      ΓêÜ should list reminders (12 
+ms)
+      ΓêÜ should return reminders 
+list (10 ms)
+    GET 
+/api/quotation/:id/whatsapp-history
+      ΓêÜ should list whatsapp send 
+history (10 ms)
+      ΓêÜ should return whatsapp 
+history (15 ms)
+    GET /api/quotation/manufacturer-l
+earning/:id
+      ΓêÜ should return learning 
+data (13 ms)
+    GET /api/quotation/health/recent
+      ΓêÜ should return recent 
+activity (10 ms)
+    POST 
+/api/quotation/health/test-send
+      ΓêÜ should send a test email 
+(11 ms)
+      ΓêÜ should return 400 if 
+recipient_email missing in test-send 
+(8 ms)
+    GET /api/quotation/health/schedul
+ed-jobs-status
+      ΓêÜ should return jobs status 
+(8 ms)
+    GET /api/quotation with filters
+      ΓêÜ should return quotations 
+with subject filter (8 ms)
+      ΓêÜ should return quotations 
+with status filter (8 ms)
+      ΓêÜ should return quotations 
+with email filter (8 ms)
+    GET /api/quotation/:id/details 
+404
+      ΓêÜ should return 404 if 
+quotation not found (11 ms)
+    POST /api/quotation/:id/feedback/
+validate-token errors
+      ΓêÜ should return 400 if token 
+or recipient_id missing (15 ms)
+    GET 
+/api/quotation/download/:quotationId
+      ΓêÜ should redirect to 
+presigned URL (14 ms)
+      ΓêÜ should return 404 if 
+pdf_s3_key missing (13 ms)
+    GET /api/quotation/manufacturer-l
+earning/:manufacturer_id
+      ΓêÜ should return learning 
+data (14 ms)
+    POST 
+/api/quotation/:id/finalize-order 
+error
+      ΓêÜ should return 400 if 
+missing fields (15 ms)
+    Extra Coverage Tests
+      ΓêÜ should handle DB error 
+during quotation creation (ROLLBACK) 
+(78 ms)
+      ΓêÜ should handle PDF 
+generation error in send-now flow 
+(30 ms)
+      ├ù should handle recipients as 
+JSON string in send (67 ms)
+      ├ù should handle WhatsApp send 
+failure in notifications (12 ms)
+      ├ù should handle feedback 
+recording DB error (12 ms)
+      ΓêÜ should return recent 
+health activity (7 ms)
+      ΓêÜ should return scheduled 
+jobs status (7 ms)
+      ├ù should list reminders for a 
+quotation (18 ms)
+
+  ΓùÅ Quotation Routes ΓÇ║ Extra 
+Coverage Tests ΓÇ║ should handle 
+recipients as JSON string in send
+
+    expect(received).toBe(expected) 
+// Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 707 |[39m            
+     })[33m;[39m
+     [90m 708 |[39m
+    [31m[1m>[22m[39m[90m 709 
+|[39m             expect(response[3
+3m.[39mstatus)[33m.[39mtoBe([35m2
+00[39m)[33m;[39m
+     [90m     |[39m                
+                     
+[31m[1m^[22m[39m
+     [90m 710 |[39m         
+})[33m;[39m
+     [90m 711 |[39m
+     [90m 712 |[39m         
+it([32m'should handle WhatsApp send 
+failure in 
+notifications'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-ma
+in (2)../../../../../../../distributi
+on-channel-main/Radha-Govind-Distribu
+tion/radha-govind-backend/tests/route
+s/quotation.test.js:709:37)
+
+  ΓùÅ Quotation Routes ΓÇ║ Extra 
+Coverage Tests ΓÇ║ should handle 
+WhatsApp send failure in 
+notifications
+
+    expect(received).toBe(expected) 
+// Object.is equality
+
+    Expected: 200
+    Received: 400
+
+    [0m [90m 726 |[39m
+     [90m 727 |[39m             
+[36mconst[39m response [33m=[39m 
+[36mawait[39m request(app)[33m.[3
+9mpost([32m'/api/quotation/1/send-wh
+atsapp'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 728 
+|[39m             expect(response[3
+3m.[39mstatus)[33m.[39mtoBe([35m2
+00[39m)[33m;[39m
+     [90m     |[39m                
+                     
+[31m[1m^[22m[39m
+     [90m 729 |[39m         
+})[33m;[39m
+     [90m 730 |[39m
+     [90m 731 |[39m         
+it([32m'should handle feedback 
+recording DB error'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-ma
+in (2)../../../../../../../distributi
+on-channel-main/Radha-Govind-Distribu
+tion/radha-govind-backend/tests/route
+s/quotation.test.js:728:37)
+
+  ΓùÅ Quotation Routes ΓÇ║ Extra 
+Coverage Tests ΓÇ║ should handle 
+feedback recording DB error
+
+    expect(received).toBe(expected) 
+// Object.is equality
+
+    Expected: 500
+    Received: 400
+
+    [0m [90m 732 |[39m            
+ mockPool[33m.[39mquery[33m.[39mm
+ockRejectedValueOnce([36mnew[39m 
+[33mError[39m([32m'Feedback DB 
+Fail'[39m))[33m;[39m
+     [90m 733 |[39m             
+[36mconst[39m response [33m=[39m 
+[36mawait[39m request(app)[33m.[3
+9mpost([32m'/api/quotation/1/feedbac
+k'[39m)[33m.[39msend({ 
+type[33m:[39m 
+[32m'General'[39m[33m,[39m 
+comment[33m:[39m [32m'C'[39m 
+})[33m;[39m
+    [31m[1m>[22m[39m[90m 734 
+|[39m             expect(response[3
+3m.[39mstatus)[33m.[39mtoBe([35m5
+00[39m)[33m;[39m
+     [90m     |[39m                
+                     
+[31m[1m^[22m[39m
+     [90m 735 |[39m         
+})[33m;[39m
+     [90m 736 |[39m
+     [90m 737 |[39m         
+it([32m'should return recent health 
+activity'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-ma
+in (2)../../../../../../../distributi
+on-channel-main/Radha-Govind-Distribu
+tion/radha-govind-backend/tests/route
+s/quotation.test.js:734:37)
+
+  ΓùÅ Quotation Routes ΓÇ║ Extra 
+Coverage Tests ΓÇ║ should list 
+reminders for a quotation
+
+    expect(received).toBe(expected) 
+// Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 749 |[39m            
+ mockPool[33m.[39mquery[33m.[39mm
+ockResolvedValueOnce({ 
+rows[33m:[39m [{ id[33m:[39m 
+[35m1[39m }] })[33m;[39m
+     [90m 750 |[39m             
+[36mconst[39m response [33m=[39m 
+[36mawait[39m request(app)[33m.[3
+9m[36mget[39m([32m'/api/quotation/
+1/reminders'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 751 
+|[39m             expect(response[3
+3m.[39mstatus)[33m.[39mtoBe([35m2
+00[39m)[33m;[39m
+     [90m     |[39m                
+                     
+[31m[1m^[22m[39m
+     [90m 752 |[39m         
+})[33m;[39m
+     [90m 753 |[39m     
+})[33m;[39m
+     [90m 754 |[39m 
+})[33m;[39m[0m
+
+      at Object.toBe (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-ma
+in (2)../../../../../../../distributi
+on-channel-main/Radha-Govind-Distribu
+tion/radha-govind-backend/tests/route
+s/quotation.test.js:751:37)
+
+--------------|---------|----------|---------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+File          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                                                                                                                                                                                                                                                        
+--------------|---------|----------|---------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+All files     |   75.21 |    75.28 |   84.09 |   75.53 |                                                                                                                                                                                                                                                                                                                                                                                          
+ quotation.js |   75.21 |    75.28 |   84.09 |   75.53 | 52,70-71,85,107-108,129,147-148,185-186,192-202,216-231,242-252,308,345-346,371-372,406-407,413-427,446,453,469,500-505,520,544-545,643-648,674,686-697,717,749-750,769,785-786,840-841,852,855-856,917-918,982-983,1019-1020,1025-1026,1034-1045,1060,1117-1118,1149-1150,1186-1187,1225,1288-1289,1294-1295,1360-1361,1406-1407,1439-1440,1485-1486,1501,1533-1534,1575-1576,1611-1612 
+--------------|---------|----------|---------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 52 passed, 56 
+total
+Snapshots:   0 total
+Time:        5.714 s
+Ran all test suites matching 
+tests/routes/quotation.test.js.

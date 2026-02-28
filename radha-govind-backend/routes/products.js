@@ -178,6 +178,54 @@ const productsRouterFactory = (pool) => {
       res.status(500).json({ error: err.message });
     }
   });
+  // GET: Export all products as Excel
+  router.get("/export", moderateLimiter, async (req, res) => {
+    try {
+      const client = await pool.connect();
+      const q = `SELECT id, name, famous_name, grade, status, status_from, status_to, parameters, description, created_at, updated_at FROM products ORDER BY created_at DESC`;
+      const result = await client.query(q);
+      client.release();
+
+      const ExcelJS = (await import("exceljs")).default;
+      const data = result.rows.map((r) => ({
+        id: r.id,
+        name: r.name,
+        famous_name: r.famous_name,
+        grade: r.grade,
+        status: r.status,
+        status_from: r.status_from,
+        status_to: r.status_to,
+        parameters: r.parameters ? JSON.stringify(r.parameters) : "",
+        description: r.description || "",
+        created_at: r.created_at,
+        updated_at: r.updated_at,
+      }));
+
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet("Products");
+
+      if (data.length > 0) {
+        const headers = Object.keys(data[0]);
+        worksheet.columns = headers.map((header) => ({ header, key: header }));
+        data.forEach((row) => worksheet.addRow(row));
+      }
+
+      const buf = await workbook.xlsx.writeBuffer();
+
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename=products_export_${Date.now()}.xlsx`,
+      );
+      res.setHeader(
+        "Content-Type",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      );
+      return res.send(buf);
+    } catch (err) {
+      console.error("Error exporting products:", err);
+      res.status(500).json({ error: err.message });
+    }
+  });
 
   // GET: Fetch single product by ID with attachments
   router.get("/:id", lenientLimiter, async (req, res) => {
@@ -352,54 +400,6 @@ const productsRouterFactory = (pool) => {
     },
   );
 
-  // GET: Export all products as Excel
-  router.get("/export", moderateLimiter, async (req, res) => {
-    try {
-      const client = await pool.connect();
-      const q = `SELECT id, name, famous_name, grade, status, status_from, status_to, parameters, description, created_at, updated_at FROM products ORDER BY created_at DESC`;
-      const result = await client.query(q);
-      client.release();
-
-      const ExcelJS = (await import("exceljs")).default;
-      const data = result.rows.map((r) => ({
-        id: r.id,
-        name: r.name,
-        famous_name: r.famous_name,
-        grade: r.grade,
-        status: r.status,
-        status_from: r.status_from,
-        status_to: r.status_to,
-        parameters: r.parameters ? JSON.stringify(r.parameters) : "",
-        description: r.description || "",
-        created_at: r.created_at,
-        updated_at: r.updated_at,
-      }));
-
-      const workbook = new ExcelJS.Workbook();
-      const worksheet = workbook.addWorksheet("Products");
-
-      if (data.length > 0) {
-        const headers = Object.keys(data[0]);
-        worksheet.columns = headers.map((header) => ({ header, key: header }));
-        data.forEach((row) => worksheet.addRow(row));
-      }
-
-      const buf = await workbook.xlsx.writeBuffer();
-
-      res.setHeader(
-        "Content-Disposition",
-        `attachment; filename=products_export_${Date.now()}.xlsx`,
-      );
-      res.setHeader(
-        "Content-Type",
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      );
-      return res.send(buf);
-    } catch (err) {
-      console.error("Error exporting products:", err);
-      res.status(500).json({ error: err.message });
-    }
-  });
 
   // PUT: Update product
   router.put("/:id", moderateLimiter, async (req, res) => {

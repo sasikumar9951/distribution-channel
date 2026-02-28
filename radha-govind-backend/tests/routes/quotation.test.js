@@ -12,7 +12,17 @@ const mockCreateReminder = jest.fn().mockResolvedValue({ id: 1 });
 const mockSendWhatsApp = jest.fn().mockResolvedValue({ sid: 'wa-1' });
 const mockGeneratePresignedUrl = jest.fn().mockResolvedValue('http://s3.com/pdf');
 const mockUploadToS3 = jest.fn().mockResolvedValue({});
-const mockCreateToken = jest.fn().mockResolvedValue({ token: 'token-1' });
+const mockDeleteFromS3 = jest.fn().mockResolvedValue({});
+
+// Mock rate-limiter
+const mockMiddleware = jest.fn((req, res, next) => next());
+const mockLimiter = jest.fn(() => mockMiddleware);
+jest.unstable_mockModule('../../utils/rate-limiter.js', () => ({
+    limiters: { moderate: mockLimiter, lenient: mockLimiter }
+}));
+
+// Mock tokens
+const mockCreateFeedbackToken = jest.fn().mockResolvedValue({ token: 'test-token' });
 const mockVerifyToken = jest.fn().mockResolvedValue({ valid: true, quotationId: 1 });
 const mockBuildUrl = jest.fn().mockReturnValue('http://feedback.com/1');
 const mockGetTokenStatus = jest.fn().mockResolvedValue({ status: 'active' });
@@ -29,16 +39,10 @@ jest.unstable_mockModule('../../utils/twilio.js', () => ({ sendQuotationViaWhats
 jest.unstable_mockModule('../../utils/media-upload.js', () => ({ generatePresignedUrl: mockGeneratePresignedUrl }));
 jest.unstable_mockModule('../../utils/s3.js', () => ({ uploadToS3: mockUploadToS3 }));
 jest.unstable_mockModule('../../utils/tokens.js', () => ({
-    createFeedbackToken: mockCreateToken,
+    createFeedbackToken: mockCreateFeedbackToken,
     verifyFeedbackToken: mockVerifyToken,
     buildFeedbackUrl: mockBuildUrl,
     getTokenStatus: mockGetTokenStatus
-}));
-
-const mockMiddleware = jest.fn((req, res, next) => next());
-const mockLimiter = jest.fn(() => mockMiddleware);
-jest.unstable_mockModule('../../utils/rate-limiter.js', () => ({
-    limiters: { moderate: mockLimiter, lenient: mockLimiter }
 }));
 
 // Mock multer
@@ -60,99 +64,106 @@ jest.unstable_mockModule('multer', () => {
 
 // Mock DB pool
 const commonQueryMock = (sql, params) => {
-    console.log('SQL:', sql, params); // Uncomment for deep debugging
-    if (sql.includes('BEGIN') || sql.includes('COMMIT') || sql.includes('ROLLBACK')) {
+    const s = sql.toUpperCase();
+    if (s.includes('BEGIN') || s.includes('COMMIT') || s.includes('ROLLBACK')) {
         return Promise.resolve({ rows: [], rowCount: 0 });
     }
-    if (sql.includes('INSERT INTO quotations')) {
+    if (s.includes('INSERT INTO QUOTATIONS')) {
         return Promise.resolve({ rows: [{ id: 1, subject: 'Test', from_email: 'from@test.com' }], rowCount: 1 });
     }
-    if (sql.includes('SELECT id, recipient_phone FROM quotation_recipients')) {
+    if (s.includes('SELECT ID, RECIPIENT_PHONE FROM QUOTATION_RECIPIENTS')) {
         return Promise.resolve({ rows: [], rowCount: 0 });
     }
-    if (sql.includes('INSERT INTO quotation_recipients')) {
+    if (s.includes('INSERT INTO QUOTATION_RECIPIENTS')) {
         return Promise.resolve({ rows: [{ id: 10 }], rowCount: 1 });
     }
-    if (sql.includes('SELECT feedback_token FROM quotation_recipients')) {
+    if (s.includes('SELECT FEEDBACK_TOKEN FROM QUOTATION_RECIPIENTS')) {
         return Promise.resolve({ rows: [{ feedback_token: 'token-1' }], rowCount: 1 });
     }
-    if (sql.includes('SELECT * FROM quotations WHERE id')) {
+    if (s.includes('FROM QUOTATIONS') && s.includes('WHERE ID =')) {
+        if (params && params[0] == 999) return Promise.resolve({ rows: [], rowCount: 0 });
         return Promise.resolve({ rows: [{ id: 1, subject: 'Test', price: 100, origin: 'A', destination: 'B', pdf_s3_key: 'key.pdf' }], rowCount: 1 });
     }
-    if (sql.includes('SELECT * FROM quotation_recipients WHERE quotation_id')) {
-        return Promise.resolve({ rows: [{ id: 10, recipient_email: 'test@test.com', recipient_name: 'Test User' }], rowCount: 1 });
+    if (s.includes('SELECT * FROM QUOTATIONS WHERE ID')) {
+        if (params && params[0] == 999) return Promise.resolve({ rows: [], rowCount: 0 });
+        return Promise.resolve({ rows: [{ id: 1, subject: 'Test', price: 100, origin: 'A', destination: 'B', pdf_s3_key: 'key.pdf' }], rowCount: 1 });
     }
-    if (sql.includes('SELECT * FROM quotation_attachments WHERE quotation_id=$1')) {
-        return Promise.resolve({ rows: [{ id: 20, file_name: 'test.pdf' }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT * FROM quotation_feedback WHERE quotation_id=$1')) {
-        return Promise.resolve({ rows: [{ id: 100, feedback_type: 'Interested', recipient_id: 10 }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT * FROM mail_replies WHERE quotation_id=$1')) {
-        return Promise.resolve({ rows: [], rowCount: 0 });
-    }
-    if (sql.includes('SELECT COUNT(*) as total FROM quotation_recipients')) {
-        return Promise.resolve({ rows: [{ total: 1 }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT * FROM quotation_feedback fb')) {
-        return Promise.resolve({ rows: [{ id: 100, feedback_type: 'Quote Accepted', recipient_id: 10, recipient_email: 'test@test.com' }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT * FROM quotation_reminders WHERE quotation_id=$1')) {
-        return Promise.resolve({ rows: [{ id: 30, reminder_type: 'Followup' }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT * FROM quotation_whatsapp_sends WHERE quotation_id=$1')) {
-        return Promise.resolve({ rows: [{ id: 40, recipient_phone: '123' }], rowCount: 1 });
-    }
-    if (sql.includes('FROM manufacturer_pricing_history mph')) {
-        return Promise.resolve({ rows: [{ id: 50, final_price: 500 }], rowCount: 1 });
-    }
-    if (sql.includes('FROM manufacturer_pricing_history')) {
-        return Promise.resolve({ rows: [{ total_orders: 1, avg_final_price: 500 }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT id, subject, status, created_at, updated_at')) {
+    if (s.includes('SELECT * FROM QUOTATIONS')) {
         return Promise.resolve({ rows: [{ id: 1, subject: 'Test' }], rowCount: 1 });
     }
-    if (sql.includes('SELECT COUNT(*) as total_failures')) {
-        return Promise.resolve({ rows: [{ total_failures: 0 }], rowCount: 1 });
+    if (s.includes('SELECT * FROM QUOTATION_RECIPIENTS WHERE QUOTATION_ID')) {
+        return Promise.resolve({ rows: [{ id: 10, recipient_email: 'test@test.com', recipient_name: 'Test User' }], rowCount: 1 });
     }
-    if (sql.includes('INSERT INTO quotation_feedback')) {
-        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
+    if (s.includes('FROM QUOTATION_ATTACHMENTS WHERE QUOTATION_ID')) {
+        return Promise.resolve({ rows: [{ id: 20, file_name: 'test.pdf' }], rowCount: 1 });
     }
-    if (sql.includes('INSERT INTO manufacturer_pricing_history')) {
-        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
+    if (s.includes('FROM QUOTATION_FEEDBACK') && s.includes('WHERE')) {
+        return Promise.resolve({ rows: [{ id: 100, feedback_type: 'Interested', recipient_id: 10, recipient_email: 'test@test.com' }], rowCount: 1 });
     }
-    if (sql.includes('INSERT INTO manufacturer_route_pricing')) {
-        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
-    }
-    if (sql.includes('UPDATE quotations SET status')) {
-        return Promise.resolve({ rows: [], rowCount: 1 });
-    }
-    if (sql.includes('SELECT job_id FROM quotation_schedule_jobs')) {
-        return Promise.resolve({ rows: [{ job_id: 'job-1' }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT * FROM quotations ORDER BY created_at DESC')) {
-        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT COUNT(*) FROM quotations')) {
-        return Promise.resolve({ rows: [{ count: 10 }], rowCount: 1 });
-    }
-    if (sql.includes("SELECT COUNT(*) FROM quotation_reminders WHERE status='Pending'")) {
-        return Promise.resolve({ rows: [{ count: 2 }], rowCount: 1 });
-    }
-    if (sql.includes('SELECT qsj.*, q.subject as quotation_subject')) {
+    if (s.includes('SELECT * FROM MAIL_REPLIES')) {
         return Promise.resolve({ rows: [], rowCount: 0 });
     }
-    if (sql.includes('SELECT COUNT(*) as total_sends')) {
-        return Promise.resolve({ rows: [{ total_sends: 5, successful: 4, failed: 1 }], rowCount: 1 });
+    if (s.includes('SELECT COUNT(*) AS TOTAL FROM QUOTATION_RECIPIENTS')) {
+        return Promise.resolve({ rows: [{ total: 1 }], rowCount: 1 });
     }
-    if (sql.includes('INSERT INTO quotation_attachments')) {
+    if (s.includes('SELECT * FROM QUOTATION_FEEDBACK FB')) {
+        return Promise.resolve({ rows: [{ id: 100, feedback_type: 'Quote Accepted', recipient_id: 10, recipient_email: 'test@test.com' }], rowCount: 1 });
+    }
+    if (s.includes('FROM QUOTATION_REMINDERS WHERE QUOTATION_ID')) {
+        return Promise.resolve({ rows: [{ id: 30, reminder_type: 'Followup' }], rowCount: 1 });
+    }
+    if (s.includes('FROM QUOTATION_WHATSAPP_SENDS WHERE QUOTATION_ID')) {
+        return Promise.resolve({ rows: [{ id: 40, recipient_phone: '123' }], rowCount: 1 });
+    }
+    if (s.includes('FROM MANUFACTURER_PRICING_HISTORY MPH')) {
+        return Promise.resolve({ rows: [{ id: 50, final_price: 500 }], rowCount: 1 });
+    }
+    if (s.includes('FROM MANUFACTURER_PRICING_HISTORY')) {
+        return Promise.resolve({ rows: [{ total_orders: 1, avg_final_price: 500 }], rowCount: 1 });
+    }
+    if (s.includes('ID, SUBJECT, STATUS, CREATED_AT, UPDATED_AT') && s.includes('FROM QUOTATIONS Q')) {
+        return Promise.resolve({ rows: [{ id: 1, subject: 'Test', status: 'Sent', created_at: new Date(), updated_at: new Date(), recipient_count: 1, sent_count: 1, failed_count: 0 }], rowCount: 1 });
+    }
+    if (s.includes('SELECT COUNT(*) AS TOTAL_FAILURES')) {
+        return Promise.resolve({ rows: [{ total_failures: 0 }], rowCount: 1 });
+    }
+    if (s.includes('INSERT INTO QUOTATION_FEEDBACK')) {
         return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
     }
-    // Finalize order specific queries
-    if (sql.includes('UPDATE quotation_recipients SET is_finalized=true')) {
+    if (s.includes('INSERT INTO MANUFACTURER_PRICING_HISTORY')) {
+        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
+    }
+    if (s.includes('INSERT INTO MANUFACTURER_ROUTE_PRICING')) {
+        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
+    }
+    if (s.includes('UPDATE QUOTATIONS SET STATUS')) {
         return Promise.resolve({ rows: [], rowCount: 1 });
     }
-    if (sql.includes('UPDATE quotation_products SET final_price=')) {
+    if (s.includes('SELECT JOB_ID FROM QUOTATION_SCHEDULE_JOBS')) {
+        return Promise.resolve({ rows: [{ job_id: 'job-1' }], rowCount: 1 });
+    }
+    if (s.includes('SELECT * FROM QUOTATIONS ORDER BY CREATED_AT DESC')) {
+        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
+    }
+    if (s.includes('SELECT COUNT(*) FROM QUOTATIONS')) {
+        return Promise.resolve({ rows: [{ count: 10 }], rowCount: 1 });
+    }
+    if (s.includes("SELECT COUNT(*) FROM QUOTATION_REMINDERS WHERE STATUS='PENDING'")) {
+        return Promise.resolve({ rows: [{ count: 2 }], rowCount: 1 });
+    }
+    if (s.includes('SELECT QSJ.*, Q.SUBJECT AS QUOTATION_SUBJECT')) {
+        return Promise.resolve({ rows: [{ id: 1, job_id: 'job-1', quotation_subject: 'Test' }], rowCount: 1 });
+    }
+    if (s.includes('SELECT COUNT(*) AS TOTAL_SENDS')) {
+        return Promise.resolve({ rows: [{ total_sends: 5, successful: 4, failed: 1 }], rowCount: 1 });
+    }
+    if (s.includes('INSERT INTO QUOTATION_ATTACHMENTS')) {
+        return Promise.resolve({ rows: [{ id: 1 }], rowCount: 1 });
+    }
+    if (s.includes('UPDATE QUOTATION_RECIPIENTS SET IS_FINALIZED')) {
+        return Promise.resolve({ rows: [], rowCount: 1 });
+    }
+    if (s.includes('UPDATE QUOTATION_PRODUCTS SET FINAL_PRICE')) {
         return Promise.resolve({ rows: [], rowCount: 1 });
     }
     return Promise.resolve({ rows: [], rowCount: 0 });
@@ -181,13 +192,13 @@ describe('Quotation Routes', () => {
         app.use(express.urlencoded({ extended: true }));
         // Mock middleware to populate body for multipart tests where multer mock fails
         app.use((req, res, next) => {
+            req.body = req.body || {};
             if (req.headers['content-type']?.includes('multipart/form-data')) {
                 // If it's a known test case, populate the body
                 if (req.headers['x-test-subject']) req.body.subject = req.headers['x-test-subject'];
                 if (req.headers['x-test-body']) req.body.body = req.headers['x-test-body'];
                 if (req.headers['x-test-recipients']) req.body.recipients = req.headers['x-test-recipients'];
             }
-            console.log('DEBUG BODY:', req.url, req.body); // Uncomment for deep debugging
             next();
         });
         app.use('/api/quotation', quotationRouterFactory(mockPool));
@@ -229,6 +240,24 @@ describe('Quotation Routes', () => {
 
             expect(response.status).toBe(200);
         });
+
+        it('should handle recipient update if phone added later', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1 }] }); // INSERT quotation
+            // Mock existing recipient without phone
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_phone: null }], rowCount: 1 }); // SELECT existing
+            mockClient.query.mockResolvedValueOnce({}); // UPDATE phone
+            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 't' }] }); // token check
+            mockClient.query.mockResolvedValueOnce({}); // COMMIT
+
+            const response = await request(app)
+                .post('/api/quotation')
+                .send({
+                    subject: 'Update Test',
+                    recipients: JSON.stringify([{ email: 'a@b.com', phone: '123' }])
+                });
+            expect(response.status).toBe(200);
+        });
     });
 
     describe('GET /api/quotation', () => {
@@ -260,12 +289,26 @@ describe('Quotation Routes', () => {
             const response = await request(app)
                 .post('/api/quotation/send')
                 .set('x-test-body', 'Content')
-                .set('x-test-recipients', 'name,email\nUser,user@test.com')
+                .set('x-test-recipients', 'user@test.com, other@test.com')
                 .field('body', 'Content')
-                .field('recipients', 'name,email\nUser,user@test.com')
+                .field('recipients', 'user@test.com, other@test.com')
                 .attach('attachments', Buffer.from('test'), 'doc.txt');
 
+            // console.log('CSV Response:', response.body);
             expect(response.status).toBe(200);
+        });
+
+        it('should return 400 if no recipients found in send', async () => {
+            const response = await request(app).post('/api/quotation/send').send({ subject: 'No Recipient' });
+            expect(response.status).toBe(400);
+        });
+
+        it('should handle PDF generation failure gracefully', async () => {
+            mockGeneratePdf.mockRejectedValueOnce(new Error('PDF Fail'));
+            const response = await request(app)
+                .post('/api/quotation/send')
+                .send({ subject: 'PDF Fail', recipients: JSON.stringify([{ email: 'a@b.com' }]) });
+            expect(response.status).toBe(200); // It logs error but sends what it can
         });
     });
 
@@ -293,6 +336,13 @@ describe('Quotation Routes', () => {
                 expect.stringContaining('INSERT INTO quotation_feedback'),
                 expect.arrayContaining(['Quote Accepted'])
             );
+        });
+
+        it('should fail on invalid feedback type', async () => {
+            const response = await request(app)
+                .post('/api/quotation/1/feedback')
+                .send({ recipient_id: 10, feedback_type: 'Invalid' });
+            expect(response.status).toBe(400);
         });
     });
 
@@ -408,6 +458,22 @@ describe('Quotation Routes', () => {
                 .send({ recipient_id: 10 });
             expect(response.status).toBe(400);
         });
+
+        it('should return 403 if token invalid', async () => {
+            mockVerifyToken.mockResolvedValueOnce({ valid: false, message: 'Expired' });
+            const response = await request(app)
+                .post('/api/quotation/1/feedback/validate-token')
+                .send({ token: 'bad', recipient_id: 10 });
+            expect(response.status).toBe(403);
+        });
+
+        it('should return 403 if quotation id mismatch', async () => {
+            mockVerifyToken.mockResolvedValueOnce({ valid: true, quotationId: 999 });
+            const response = await request(app)
+                .post('/api/quotation/1/feedback/validate-token')
+                .send({ token: 'wrong-q', recipient_id: 10 });
+            expect(response.status).toBe(403);
+        });
     });
 
     describe('GET /api/quotation/:id/feedback/list', () => {
@@ -472,6 +538,11 @@ describe('Quotation Routes', () => {
             expect(response.status).toBe(200);
             expect(mockSendMail).toHaveBeenCalled();
         });
+
+        it('should return 400 if recipient_email missing in test-send', async () => {
+            const response = await request(app).post('/api/quotation/health/test-send').send({});
+            expect(response.status).toBe(400);
+        });
     });
 
     describe('GET /api/quotation/health/scheduled-jobs-status', () => {
@@ -482,10 +553,274 @@ describe('Quotation Routes', () => {
         });
     });
 
-    describe('PUT /api/quotation/:id', () => {
-        it('should update status', async () => {
+    describe('GET /api/quotation with filters', () => {
+        it('should return quotations with subject filter', async () => {
+            const response = await request(app).get('/api/quotation?subject=Test');
+            expect(response.status).toBe(200);
+            expect(response.body.data).toBeDefined();
+        });
+        it('should return quotations with status filter', async () => {
+            const response = await request(app).get('/api/quotation?status=Sent');
+            expect(response.status).toBe(200);
+        });
+        it('should return quotations with email filter', async () => {
+            const response = await request(app).get('/api/quotation?from_email=test@test.com');
+            expect(response.status).toBe(200);
+        });
+    });
+
+    describe('GET /api/quotation/:id/details 404', () => {
+        it('should return 404 if quotation not found', async () => {
+            const response = await request(app).get('/api/quotation/999/details');
+            expect(response.status).toBe(404);
+        });
+    });
+
+    describe('POST /api/quotation/:id/feedback/validate-token errors', () => {
+        it('should return 400 if token or recipient_id missing', async () => {
+            const response = await request(app).post('/api/quotation/1/feedback/validate-token').send({});
+            expect(response.status).toBe(400);
+        });
+    });
+
+    describe('GET /api/quotation/:id/feedback/list', () => {
+        it('should return feedback list', async () => {
+            const response = await request(app).get('/api/quotation/1/feedback/list');
+            expect(response.status).toBe(200);
+            expect(response.body.feedback).toBeDefined();
+        });
+    });
+
+    describe('POST /api/quotation/:id/send-reminder', () => {
+        it('should schedule/send a reminder', async () => {
+            const response = await request(app)
+                .post('/api/quotation/1/send-reminder')
+                .send({ reminder_type: 'Email', recipient_email: 'test@test.com', scheduled_for: '2023-12-31' });
+            expect(response.status).toBe(200);
+        });
+    });
+
+    describe('GET /api/quotation/:id/reminders', () => {
+        it('should return reminders list', async () => {
+            const response = await request(app).get('/api/quotation/1/reminders');
+            expect(response.status).toBe(200);
+            expect(response.body.reminders).toBeDefined();
+        });
+    });
+
+    describe('GET /api/quotation/:id/whatsapp-history', () => {
+        it('should return whatsapp history', async () => {
+            const response = await request(app).get('/api/quotation/1/whatsapp-history');
+            expect(response.status).toBe(200);
+            expect(response.body.whatsapp_sends).toBeDefined();
+        });
+    });
+
+    describe('GET /api/quotation/download/:quotationId', () => {
+        it('should redirect to presigned URL', async () => {
+            const response = await request(app).get('/api/quotation/download/1');
+            expect(response.status).toBe(302);
+        });
+
+        it('should return 404 if pdf_s3_key missing', async () => {
+            mockPool.query.mockResolvedValueOnce({ rows: [] });
+            const response = await request(app).get('/api/quotation/download/999');
+            expect(response.status).toBe(404);
+        });
+    });
+
+    describe('GET /api/quotation/manufacturer-learning/:manufacturer_id', () => {
+        it('should return learning data', async () => {
+            const response = await request(app).get('/api/quotation/manufacturer-learning/5');
+            expect(response.status).toBe(200);
+            expect(response.body.history).toBeDefined();
+        });
+    });
+
+    describe('GET /api/quotation/:id/recipient/:rid/token-status', () => {
+        it('should return token status', async () => {
+            const response = await request(app).get('/api/quotation/1/recipient/10/token-status');
+            expect(response.status).toBe(200);
+            expect(response.body.token_status).toBeDefined();
+        });
+    });
+
+    describe('POST /api/quotation/:id/finalize-order error', () => {
+        it('should return 400 if missing fields', async () => {
+            const response = await request(app).post('/api/quotation/1/finalize-order').send({});
+            expect(response.status).toBe(400);
+        });
+    });
+
+    describe('Extra Coverage Tests', () => {
+        beforeEach(() => {
+            mockClient.query.mockReset();
+            mockPool.query.mockReset();
+            // Default success for common queries
+            mockClient.query.mockResolvedValue({ rows: [], rowCount: 0 });
+            mockPool.query.mockResolvedValue({ rows: [], rowCount: 0 });
+        });
+
+        it('should handle DB error during quotation creation (ROLLBACK)', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockRejectedValueOnce(new Error('Insert Fail'));
+            mockClient.query.mockResolvedValueOnce({}); // ROLLBACK
+
+            const response = await request(app)
+                .post('/api/quotation')
+                .field('subject', 'Fail Test')
+                .field('recipients', '[]');
+            
+            expect(response.status).toBe(500);
+        });
+
+        it('should update a quotation status', async () => {
+            mockPool.query.mockResolvedValueOnce({ rowCount: 1 });
             const response = await request(app).put('/api/quotation/1').send({ status: 'Accepted' });
             expect(response.status).toBe(200);
+        });
+
+        it('should handle error in PUT /:id', async () => {
+            mockPool.query.mockRejectedValueOnce(new Error('Update Fail'));
+            const response = await request(app).put('/api/quotation/1').send({ status: 'Accepted' });
+            expect(response.status).toBe(500);
+        });
+
+        it('should delete a quotation', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockResolvedValueOnce({ rowCount: 1 }); // DELETE attachments
+            mockClient.query.mockResolvedValueOnce({ rowCount: 1 }); // DELETE recipients
+            mockClient.query.mockResolvedValueOnce({ rowCount: 1 }); // DELETE quotation
+            mockClient.query.mockResolvedValueOnce({}); // COMMIT
+
+            const response = await request(app).delete('/api/quotation/1');
+            expect(response.status).toBe(200);
+        });
+
+        it('should handle DB failure in delete (ROLLBACK)', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockRejectedValueOnce(new Error('Delete Fail'));
+            mockClient.query.mockResolvedValueOnce({}); // ROLLBACK
+
+            const response = await request(app).delete('/api/quotation/1');
+            expect(response.status).toBe(500);
+        });
+
+        it('should handle PDF generation error in send-now flow', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1 }] }); // INSERT quotation
+            mockClient.query.mockResolvedValueOnce({ rows: [] }); // processSendRecipients select
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10 }] }); // processSendRecipients insert
+            mockGeneratePdf.mockRejectedValueOnce(new Error('PDF Fail'));
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_email: 'a@b.com' }] }); // notify select recipients
+            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 'tk' }] }); // notify select token
+            mockClient.query.mockResolvedValueOnce({}); // notify update status
+            mockClient.query.mockResolvedValueOnce({}); // COMMIT
+
+            const response = await request(app)
+                .post('/api/quotation/send')
+                .field('subject', 'PDF Fail Test')
+                .field('recipients', 'test@test.com');
+            
+            expect(response.status).toBe(200);
+        });
+
+        it('should handle recipients as JSON string in send', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1, subject: 'S' }] }); // INSERT/SELECT quotation
+            mockClient.query.mockResolvedValueOnce({ rows: [] }); // processSendRecipients select
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10 }] }); // processSendRecipients insert
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_email: 'a@b.com' }] }); // notify select recipients
+            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 'tk' }] }); // notify select token
+            mockClient.query.mockResolvedValueOnce({}); // notify update status
+            mockClient.query.mockResolvedValueOnce({}); // COMMIT
+
+            const response = await request(app)
+                .post('/api/quotation/send')
+                .field('subject', 'JSON Test')
+                .field('recipients', JSON.stringify([{ email: 'user@test.com' }]));
+            
+            expect(response.status).toBe(200);
+        });
+
+        it('should handle WhatsApp send failure in notifications', async () => {
+            mockPool.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_phone: '123' }] }); // GET recipient
+            mockPool.query.mockResolvedValueOnce({ rows: [{ id: 1, subject: 'S' }] }); // GET quotation
+
+            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_phone: '123' }] }); // notify select recipients
+            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 'tk' }] }); // notify select token
+            mockSendWhatsApp.mockRejectedValueOnce(new Error('WA Fail'));
+            mockClient.query.mockResolvedValueOnce({}); // notify update status to Failed
+
+            const response = await request(app).post('/api/quotation/1/send-whatsapp');
+            expect(response.status).toBe(200);
+        });
+
+        it('should return 404 for missing quotation in cancel-schedule', async () => {
+            mockClient.query.mockResolvedValueOnce({ rows: [], rowCount: 0 }); // Fetch job
+            const response = await request(app).post('/api/quotation/999/cancel-schedule');
+            expect(response.status).toBe(404);
+        });
+
+        it('should handle DB failure in schedule cancellation', async () => {
+            mockClient.query.mockResolvedValueOnce({ rows: [{ job_id: 'j1' }] }); // Fetch job
+            mockClient.query.mockRejectedValueOnce(new Error('Cancel Fail')); // cancelScheduledQuotation or next update?
+            // Wait, cancelScheduledQuotation uses POOL.
+            mockPool.query.mockRejectedValueOnce(new Error('Pool Cancel Fail'));
+            const response = await request(app).post('/api/quotation/1/cancel-schedule');
+            expect(response.status).toBe(500);
+        });
+
+        it('should handle feedback recording DB error', async () => {
+            mockPool.query.mockRejectedValueOnce(new Error('Feedback DB Fail'));
+            const response = await request(app).post('/api/quotation/1/feedback').send({ feedback_type: 'Interested', comment: 'C' });
+            expect(response.status).toBe(500);
+        });
+
+        it('should handle DB failure in order finalization', async () => {
+            mockClient.query.mockResolvedValueOnce({}); // BEGIN
+            mockClient.query.mockRejectedValueOnce(new Error('Finalize Fail'));
+            mockClient.query.mockResolvedValueOnce({}); // ROLLBACK
+            const response = await request(app).post('/api/quotation/1/finalize-order').send({ manufacturer_id: 1, purchase_order_no: 'PO1' });
+            expect(response.status).toBe(500);
+        });
+
+        it('should return recent health activity', async () => {
+            mockPool.query.mockResolvedValueOnce({ rows: [{ id: 1 }] });
+            const response = await request(app).get('/api/quotation/health/recent');
+            expect(response.status).toBe(200);
+        });
+
+        it('should return scheduled jobs status', async () => {
+            const response = await request(app).get('/api/quotation/health/scheduled-jobs-status');
+            expect(response.status).toBe(200);
+        });
+
+        it('should handle job health error', async () => {
+            mockPool.query.mockRejectedValueOnce(new Error('Health Fail'));
+            const response = await request(app).get('/api/quotation/health/jobs');
+            expect(response.status).toBe(500);
+        });
+    });
+    describe('GET /:id Errors', () => {
+        it('should return 404 for missing quotation in GET /:id', async () => {
+            mockPool.query.mockResolvedValueOnce({ rows: [], rowCount: 0 });
+            const response = await request(app).get('/api/quotation/999');
+            expect(response.status).toBe(404);
+        });
+
+        it('should handle DB error in GET /:id', async () => {
+            mockPool.query.mockRejectedValueOnce(new Error('DB Fail'));
+            const response = await request(app).get('/api/quotation/1');
+            expect(response.status).toBe(500);
+        });
+    });
+
+    describe('GET /:id/details error', () => {
+        it('should handle 404 in details', async () => {
+            mockPool.query.mockResolvedValueOnce({ rows: [], rowCount: 0 });
+            const response = await request(app).get('/api/quotation/999/details');
+            expect(response.status).toBe(404);
         });
     });
 });

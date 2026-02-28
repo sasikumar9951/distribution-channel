@@ -1,0 +1,41 @@
+﻿  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    Γ£à Created new recipient: ID 10 for a@b.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.warn
+    Failed parsing recipients JSON, treating as CSV: Unexpected token 'u', "user@test."... is not valid JSON
+
+    [0m [90m 579 |[39m                 [36mreturn[39m [33mJSON[39m[33m.[39mparse(recipients)[33m;[39m
+     [90m 580 |[39m               } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 581 |[39m                 console[33m.[39mwarn([32m"Failed parsing recipients JSON, treating as CSV:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 582 |[39m                 [36mreturn[39m recipients
+     [90m 583 |[39m                   [33m.[39msplit([32m","[39m)
+     [90m 584 |[39m                   [33m.[39mmap((s) [33m=>[39m ({ email[33m:[39m s[33m.[39mtrim() }))[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:581:25)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:586:14
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+
+=============================== Coverage summary ===============================
+Statements   : 69.49% ( 328/472 )
+Branches     : 66.92% ( 176/263 )
+Functions    : 75% ( 33/44 )
+Lines        : 69.78% ( 328/470 )
+================================================================================
