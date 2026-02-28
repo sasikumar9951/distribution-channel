@@ -20,10 +20,12 @@ const customJestConfig = {
         'src/components/ui/avatar/Avatar.tsx',
         'src/components/ui/avatar/AvatarText.tsx',
         'src/components/ui/loader/Loader.tsx',
+        'src/components/ui/dropdown/Dropdown.tsx',
         // --- Common components ---
         'src/components/common/ComponentCard.tsx',
         'src/components/common/PageBreadCrumb.tsx',
         'src/components/common/ThemeToggleButton.tsx',
+        'src/components/common/ListSearch.tsx',
         // --- Form components ---
         'src/components/form/Label.tsx',
         'src/components/form/Select.tsx',
@@ -31,6 +33,7 @@ const customJestConfig = {
         'src/components/form/input/TextArea.tsx',
         'src/components/form/input/Checkbox.tsx',
         'src/components/form/input/Radio.tsx',
+        'src/components/form/input/RadioSm.tsx',
         'src/components/form/input/FileInput.tsx',
         'src/components/form/switch/Switch.tsx',
         // --- Table components ---
