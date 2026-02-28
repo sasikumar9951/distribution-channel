@@ -10,22 +10,37 @@ const customJestConfig = {
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
     },
-    // Explicitly list ONLY the files that have tests.
-    // This prevents SonarQube from counting all the untested files as 0%
-    // and causing a coverage regression.
+    // Only collect coverage from files that have tests.
+    // Explicitly listing prevents SonarQube from counting all untested files as 0%.
     collectCoverageFrom: [
+        // --- UI components ---
         'src/components/ui/alert/Alert.tsx',
         'src/components/ui/button/Button.tsx',
         'src/components/ui/badge/Badge.tsx',
         'src/components/ui/avatar/Avatar.tsx',
         'src/components/ui/avatar/AvatarText.tsx',
+        'src/components/ui/loader/Loader.tsx',
+        // --- Common components ---
         'src/components/common/ComponentCard.tsx',
         'src/components/common/PageBreadCrumb.tsx',
+        'src/components/common/ThemeToggleButton.tsx',
+        // --- Form components ---
         'src/components/form/Label.tsx',
+        'src/components/form/Select.tsx',
         'src/components/form/input/InputField.tsx',
+        'src/components/form/input/TextArea.tsx',
+        'src/components/form/input/Checkbox.tsx',
+        'src/components/form/input/Radio.tsx',
+        'src/components/form/input/FileInput.tsx',
+        'src/components/form/switch/Switch.tsx',
+        // --- Table components ---
+        'src/components/tables/Pagination.tsx',
+        // --- Context ---
         'src/context/SidebarContext.tsx',
         'src/context/ThemeContext.tsx',
+        // --- Hooks ---
         'src/hooks/useModal.ts',
+        'src/hooks/useGoBack.ts',
     ],
 }
 

@@ -1,0 +1,25 @@
+﻿node.exe : PASS src/components/ui/loader/__tests_
+_/Loader.test.tsx
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PAS 
+   S src/compon...Loader.test.tsx:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Loader component
+    ΓêÜ renders a wrapper div (16 ms)
+    ΓêÜ sm size renders with wrapper div (4 ms)
+    ΓêÜ md size (default) renders (2 ms)
+    ΓêÜ lg size renders (2 ms)
+    ΓêÜ passes custom className to wrapper (2 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        1.105 s, estimated 2 s
+Ran all test suites matching Loader.
+Force exiting Jest: Have you considered using 
+`--detectOpenHandles` to detect async operations 
+that kept running after all tests finished?

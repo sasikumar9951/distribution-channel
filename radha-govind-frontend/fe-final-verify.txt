@@ -1,0 +1,266 @@
+﻿node.exe : PASS 
+src/hooks/__tests__/useGoBack.test.ts
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PAS 
+   S src/hooks/...eGoBack.test.ts:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/components/form/input/__tests__/FileInpu
+t.test.tsx
+PASS src/components/tables/__tests__/Pagination.t
+est.tsx
+FAIL src/components/ui/loader/__tests__/Loader.te
+st.tsx
+  ΓùÅ Loader component ΓÇ║ renders with sm size
+
+    expect(element).toHaveClass("w-6 h-6")
+
+    Expected the element to have class:
+      w-6 h-6
+    Received:
+      flex items-center justify-center
+
+    [0m [90m 12 |[39m     test([32m'renders 
+with sm size'[39m[33m,[39m () [33m=>[39m {
+     [90m 13 |[39m         [36mconst[39m { 
+container } [33m=[39m 
+render([33m<[39m[33mLoader[39m 
+size[33m=[39m[32m"sm"[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 14 |[39m         e
+xpect(container[33m.[39mquerySelector([32m'div
+ > div'[39m))[33m.[39mtoHaveClass([32m'w-6'[
+39m[33m,[39m [32m'h-6'[39m)[33m;[39m
+     [90m    |[39m                             
+                         [31m[1m^[22m[39m
+     [90m 15 |[39m     })[33m;[39m
+     [90m 16 |[39m
+     [90m 17 |[39m     test([32m'renders with 
+md size (default)'[39m[33m,[39m () 
+[33m=>[39m {[0m
+
+      at Object.toHaveClass (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../../..
+/../../../distribution-channel-main/Radha-Govind-
+Distribution/radha-govind-frontend/src/components
+/ui/loader/__tests__/Loader.test.tsx:14:54)
+
+  ΓùÅ Loader component ΓÇ║ renders with md size 
+(default)
+
+    expect(element).toHaveClass("w-10 h-10")
+
+    Expected the element to have class:
+      w-10 h-10
+    Received:
+      flex items-center justify-center
+
+    [0m [90m 17 |[39m     test([32m'renders 
+with md size (default)'[39m[33m,[39m () 
+[33m=>[39m {
+     [90m 18 |[39m         [36mconst[39m { 
+container } [33m=[39m 
+render([33m<[39m[33mLoader[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 19 |[39m         e
+xpect(container[33m.[39mquerySelector([32m'div
+ > div'[39m))[33m.[39mtoHaveClass([32m'w-10'
+[39m[33m,[39m [32m'h-10'[39m)[33m;[39m
+     [90m    |[39m                             
+                         [31m[1m^[22m[39m
+     [90m 20 |[39m     })[33m;[39m
+     [90m 21 |[39m
+     [90m 22 |[39m     test([32m'renders with 
+lg size'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toHaveClass (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../../..
+/../../../distribution-channel-main/Radha-Govind-
+Distribution/radha-govind-frontend/src/components
+/ui/loader/__tests__/Loader.test.tsx:19:54)
+
+  ΓùÅ Loader component ΓÇ║ renders with lg size
+
+    expect(element).toHaveClass("w-16 h-16")
+
+    Expected the element to have class:
+      w-16 h-16
+    Received:
+      flex items-center justify-center
+
+    [0m [90m 22 |[39m     test([32m'renders 
+with lg size'[39m[33m,[39m () [33m=>[39m {
+     [90m 23 |[39m         [36mconst[39m { 
+container } [33m=[39m 
+render([33m<[39m[33mLoader[39m 
+size[33m=[39m[32m"lg"[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 24 |[39m         e
+xpect(container[33m.[39mquerySelector([32m'div
+ > div'[39m))[33m.[39mtoHaveClass([32m'w-16'
+[39m[33m,[39m [32m'h-16'[39m)[33m;[39m
+     [90m    |[39m                             
+                         [31m[1m^[22m[39m
+     [90m 25 |[39m     })[33m;[39m
+     [90m 26 |[39m
+     [90m 27 |[39m     test([32m'applies 
+custom className'[39m[33m,[39m () 
+[33m=>[39m {[0m
+
+      at Object.toHaveClass (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../../..
+/../../../distribution-channel-main/Radha-Govind-
+Distribution/radha-govind-frontend/src/components
+/ui/loader/__tests__/Loader.test.tsx:24:54)
+
+PASS 
+src/components/form/__tests__/Select.test.tsx
+PASS src/components/form/switch/__tests__/Switch.
+test.tsx
+PASS src/components/common/__tests__/ThemeToggleB
+utton.test.tsx
+PASS src/components/form/input/__tests__/TextArea
+.test.tsx
+PASS src/components/form/input/__tests__/Checkbox
+.test.tsx
+PASS 
+src/components/ui/alert/__tests__/Alert.test.tsx
+PASS src/components/form/input/__tests__/Radio.te
+st.tsx
+PASS src/components/ui/avatar/__tests__/AvatarTex
+t.test.tsx
+PASS 
+src/components/ui/badge/__tests__/Badge.test.tsx
+PASS src/components/ui/avatar/__tests__/Avatar.te
+st.tsx
+PASS 
+src/context/__tests__/SidebarContext.test.tsx
+PASS src/components/form/input/__tests__/InputFie
+ld.test.tsx
+PASS src/hooks/__tests__/useModal.test.ts
+PASS src/components/common/__tests__/ComponentCar
+d.test.tsx
+PASS src/components/form/__tests__/Label.test.tsx
+PASS src/components/ui/button/__tests__/Button.te
+st.tsx
+PASS src/context/__tests__/ThemeContext.test.tsx
+PASS src/components/common/__tests__/PageBreadCru
+mb.test.tsx
+
+Summary of all failing tests
+FAIL src/components/ui/loader/__tests__/Loader.te
+st.tsx
+  ΓùÅ Loader component ΓÇ║ renders with sm size
+
+    expect(element).toHaveClass("w-6 h-6")
+
+    Expected the element to have class:
+      w-6 h-6
+    Received:
+      flex items-center justify-center
+
+    [0m [90m 12 |[39m     test([32m'renders 
+with sm size'[39m[33m,[39m () [33m=>[39m {
+     [90m 13 |[39m         [36mconst[39m { 
+container } [33m=[39m 
+render([33m<[39m[33mLoader[39m 
+size[33m=[39m[32m"sm"[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 14 |[39m         e
+xpect(container[33m.[39mquerySelector([32m'div
+ > div'[39m))[33m.[39mtoHaveClass([32m'w-6'[
+39m[33m,[39m [32m'h-6'[39m)[33m;[39m
+     [90m    |[39m                             
+                         [31m[1m^[22m[39m
+     [90m 15 |[39m     })[33m;[39m
+     [90m 16 |[39m
+     [90m 17 |[39m     test([32m'renders with 
+md size (default)'[39m[33m,[39m () 
+[33m=>[39m {[0m
+
+      at Object.toHaveClass (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../../..
+/../../../distribution-channel-main/Radha-Govind-
+Distribution/radha-govind-frontend/src/components
+/ui/loader/__tests__/Loader.test.tsx:14:54)
+
+  ΓùÅ Loader component ΓÇ║ renders with md size 
+(default)
+
+    expect(element).toHaveClass("w-10 h-10")
+
+    Expected the element to have class:
+      w-10 h-10
+    Received:
+      flex items-center justify-center
+
+    [0m [90m 17 |[39m     test([32m'renders 
+with md size (default)'[39m[33m,[39m () 
+[33m=>[39m {
+     [90m 18 |[39m         [36mconst[39m { 
+container } [33m=[39m 
+render([33m<[39m[33mLoader[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 19 |[39m         e
+xpect(container[33m.[39mquerySelector([32m'div
+ > div'[39m))[33m.[39mtoHaveClass([32m'w-10'
+[39m[33m,[39m [32m'h-10'[39m)[33m;[39m
+     [90m    |[39m                             
+                         [31m[1m^[22m[39m
+     [90m 20 |[39m     })[33m;[39m
+     [90m 21 |[39m
+     [90m 22 |[39m     test([32m'renders with 
+lg size'[39m[33m,[39m () [33m=>[39m {[0m
+
+      at Object.toHaveClass (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../../..
+/../../../distribution-channel-main/Radha-Govind-
+Distribution/radha-govind-frontend/src/components
+/ui/loader/__tests__/Loader.test.tsx:19:54)
+
+  ΓùÅ Loader component ΓÇ║ renders with lg size
+
+    expect(element).toHaveClass("w-16 h-16")
+
+    Expected the element to have class:
+      w-16 h-16
+    Received:
+      flex items-center justify-center
+
+    [0m [90m 22 |[39m     test([32m'renders 
+with lg size'[39m[33m,[39m () [33m=>[39m {
+     [90m 23 |[39m         [36mconst[39m { 
+container } [33m=[39m 
+render([33m<[39m[33mLoader[39m 
+size[33m=[39m[32m"lg"[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 24 |[39m         e
+xpect(container[33m.[39mquerySelector([32m'div
+ > div'[39m))[33m.[39mtoHaveClass([32m'w-16'
+[39m[33m,[39m [32m'h-16'[39m)[33m;[39m
+     [90m    |[39m                             
+                         [31m[1m^[22m[39m
+     [90m 25 |[39m     })[33m;[39m
+     [90m 26 |[39m
+     [90m 27 |[39m     test([32m'applies 
+custom className'[39m[33m,[39m () 
+[33m=>[39m {[0m
+
+      at Object.toHaveClass (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../../..
+/../../../distribution-channel-main/Radha-Govind-
+Distribution/radha-govind-frontend/src/components
+/ui/loader/__tests__/Loader.test.tsx:24:54)
+
+
+Test Suites: 1 failed, 21 passed, 22 total
+Tests:       3 failed, 96 passed, 99 total
+Snapshots:   0 total
+Time:        7.281 s
+Ran all test suites.
+Force exiting Jest: Have you considered using 
+`--detectOpenHandles` to detect async operations 
+that kept running after all tests finished?
