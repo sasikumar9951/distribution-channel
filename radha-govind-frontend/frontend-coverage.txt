@@ -1,0 +1,218 @@
+﻿node.exe : ΓùÅ Validation Warning:
+At C:\Program 
+Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: (ΓùÅ Validation Warning:  
+  :String) [], RemoteException
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value ["<rootDir>/jest.setup.js"] 
+was found.
+  This is probably a typing mistake. 
+Fixing it will remove this message.
+
+  Configuration Documentation:
+  
+https://jestjs.io/docs/configuration
+
+ΓùÅ Validation Warning:
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value ["<rootDir>/jest.setup.js"] 
+was found.
+  This is probably a typing mistake. 
+Fixing it will remove this message.
+
+  Configuration Documentation:
+  
+https://jestjs.io/docs/configuration
+
+PASS src/components/ui/avatar/__tests
+__/Avatar.test.tsx
+PASS src/components/ui/badge/__tests_
+_/Badge.test.tsx
+PASS src/context/__tests__/SidebarCon
+text.test.tsx
+PASS src/components/ui/alert/__tests_
+_/Alert.test.tsx
+PASS src/components/ui/button/__tests
+__/Button.test.tsx
+--------------------------------------------------|---------|----------|---------|---------|-------------------
+File                                              | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------------------------------------|---------|----------|---------|---------|-------------------
+All files                                         |    3.36 |     17.5 |    6.66 |    3.36 |                   
+ app                                              |       0 |        0 |       0 |       0 |                   
+  head.tsx                                        |       0 |        0 |       0 |       0 | 1-11              
+  layout.tsx                                      |       0 |        0 |       0 |       0 | 1-25              
+  not-found.tsx                                   |       0 |        0 |       0 |       0 | 1-6               
+ app/(admin)                                      |       0 |        0 |       0 |       0 |                   
+  layout.tsx                                      |       0 |        0 |       0 |       0 | 1-68              
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-582             
+ app/(admin)/(others-pages)/(forms)/form-elements |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-43              
+ app/(admin)/(others-pages)/(tables)/basic-tables |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-25              
+ app/(admin)/(others-pages)/blank                 |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-27              
+ app/(admin)/freight-management                   |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-191             
+ app/(admin)/freight-management/add-freight       |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-192             
+ app/(admin)/freight-management/view-freight      |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-351             
+ app/(admin)/location-management                  |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-192             
+ app/(admin)/location-management/add-location     |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-222             
+ app/(admin)/location-management/view-location    |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-342             
+ app/(admin)/mail-monitoring                      |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-256             
+ app/(admin)/master-database                      |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-160             
+ app/(admin)/master-database/products             |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-633             
+ app/(admin)/party-section                        |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-176             
+ app/(admin)/party-section/add-party              |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-305             
+ app/(admin)/party-section/view-party             |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-352             
+ app/(admin)/quotation                            |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-519             
+ app/(admin)/quotation/[id]                       |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-311             
+ app/(admin)/route-planning                       |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-1010            
+ app/(admin)/saved-routes                         |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-171             
+ app/(admin)/saved-routes/[id]                    |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-220             
+ app/(admin)/transport-management                 |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-409             
+ app/(admin)/transport-management/add-transport   |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-153             
+ app/(admin)/transport-management/view-transport  |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-301             
+ app/(full-width-pages)                           |       0 |        0 |       0 |       0 |                   
+  layout.tsx                                      |       0 |        0 |       0 |       0 | 1-7               
+ app/(full-width-pages)/(auth)                    |       0 |        0 |       0 |       0 |                   
+  layout.tsx                                      |       0 |        0 |       0 |       0 | 1-48              
+ app/(full-width-pages)/(auth)/signin             |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-96              
+ app/(full-width-pages)/(error-pages)/error-404   |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-13              
+ app/(full-width-pages)/quotation-feedback        |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-346             
+ app/share/[token]                                |       0 |        0 |       0 |       0 |                   
+  page.tsx                                        |       0 |        0 |       0 |       0 | 1-83              
+ components/auth                                  |       0 |        0 |       0 |       0 |                   
+  SignInForm.tsx                                  |       0 |        0 |       0 |       0 | 1-117             
+ components/charts                                |       0 |        0 |       0 |       0 |                   
+  chartConfig.ts                                  |       0 |        0 |       0 |       0 | 1-197             
+ components/charts/bar                            |       0 |        0 |       0 |       0 |                   
+  BarChartOne.tsx                                 |       0 |        0 |       0 |       0 | 1-24              
+ components/charts/line                           |       0 |        0 |       0 |       0 |                   
+  LineChartOne.tsx                                |       0 |        0 |       0 |       0 | 1-24              
+ components/common                                |       0 |        0 |       0 |       0 |                   
+  ChartTab.tsx                                    |       0 |        0 |       0 |       0 | 1-45              
+  ComponentCard.tsx                               |       0 |        0 |       0 |       0 | 1-40              
+  GridShape.tsx                                   |       0 |        0 |       0 |       0 | 1-25              
+  ListSearch.tsx                                  |       0 |        0 |       0 |       0 | 1-29              
+  NotFoundContent.tsx                             |       0 |        0 |       0 |       0 | 1-51              
+  PageBreadCrumb.tsx                              |       0 |        0 |       0 |       0 | 1-51              
+  ThemeToggleButton.tsx                           |       0 |        0 |       0 |       0 | 1-42              
+  ThemeTogglerTwo.tsx                             |       0 |        0 |       0 |       0 | 1-42              
+ components/ecommerce                             |       0 |        0 |       0 |       0 |                   
+  CountryMap.tsx                                  |       0 |        0 |       0 |       0 | 1-122             
+  DemographicCard.tsx                             |       0 |        0 |       0 |       0 | 1-131             
+  EcommerceMetrics.tsx                            |       0 |        0 |       0 |       0 | 1-118             
+  MonthlySalesChart.tsx                           |       0 |        0 |       0 |       0 | 1-69              
+  MonthlyTarget.tsx                               |       0 |        0 |       0 |       0 | 1-208             
+  RecentOrders.tsx                                |       0 |        0 |       0 |       0 | 1-227             
+  StatisticsChart.tsx                             |       0 |        0 |       0 |       0 | 1-41              
+ components/form                                  |       0 |        0 |       0 |       0 |                   
+  Form.tsx                                        |       0 |        0 |       0 |       0 | 1-23              
+  Label.tsx                                       |       0 |        0 |       0 |       0 | 1-27              
+  MultiSelect.tsx                                 |       0 |        0 |       0 |       0 | 1-171             
+  Select.tsx                                      |       0 |        0 |       0 |       0 | 1-75              
+  date-picker.tsx                                 |       0 |        0 |       0 |       0 | 1-60              
+ components/form/form-elements                    |       0 |        0 |       0 |       0 |                   
+  CheckboxComponents.tsx                          |       0 |        0 |       0 |       0 | 1-37              
+  DefaultInputs.tsx                               |       0 |        0 |       0 |       0 | 1-120             
+  DropZone.tsx                                    |       0 |        0 |       0 |       0 | 1-77              
+  FileInputExample.tsx                            |       0 |        0 |       0 |       0 | 1-23              
+  InputGroup.tsx                                  |       0 |        0 |       0 |       0 | 1-56              
+  InputStates.tsx                                 |       0 |        0 |       0 |       0 | 1-70              
+  RadioButtons.tsx                                |       0 |        0 |       0 |       0 | 1-43              
+  SelectInputs.tsx                                |       0 |        0 |       0 |       0 | 1-61              
+  TextAreaInput.tsx                               |       0 |        0 |       0 |       0 | 1-43              
+  ToggleSwitch.tsx                                |       0 |        0 |       0 |       0 | 1-42              
+ components/form/group-input                      |       0 |        0 |       0 |       0 |                   
+  PhoneInput.tsx                                  |       0 |        0 |       0 |       0 | 1-141             
+ components/form/input                            |       0 |        0 |       0 |       0 |                   
+  Checkbox.tsx                                    |       0 |        0 |       0 |       0 | 1-82              
+  FileInput.tsx                                   |       0 |        0 |       0 |       0 | 1-18              
+  InputField.tsx                                  |       0 |        0 |       0 |       0 | 1-89              
+  Radio.tsx                                       |       0 |        0 |       0 |       0 | 1-65              
+  RadioSm.tsx                                     |       0 |        0 |       0 |       0 | 1-59              
+  TextArea.tsx                                    |       0 |        0 |       0 |       0 | 1-65              
+ components/form/switch                           |       0 |        0 |       0 |       0 |                   
+  Switch.tsx                                      |       0 |        0 |       0 |       0 | 1-74              
+ components/header                                |       0 |        0 |       0 |       0 |                   
+  NotificationDropdown.tsx                        |       0 |        0 |       0 |       0 | 1-106             
+  UserDropdown.tsx                                |       0 |        0 |       0 |       0 | 1-103             
+ components/tables                                |       0 |        0 |       0 |       0 |                   
+  BasicTableOne.tsx                               |       0 |        0 |       0 |       0 | 1-241             
+  Pagination.tsx                                  |       0 |        0 |       0 |       0 | 1-54              
+ components/ui/alert                              |     100 |      100 |     100 |     100 |                   
+  Alert.tsx                                       |     100 |      100 |     100 |     100 |                   
+ components/ui/avatar                             |   58.03 |    33.33 |      50 |   58.03 |                   
+  Avatar.tsx                                      |     100 |       50 |     100 |     100 | 58                
+  AvatarText.tsx                                  |       0 |        0 |       0 |       0 | 1-47              
+ components/ui/badge                              |     100 |      100 |     100 |     100 |                   
+  Badge.tsx                                       |     100 |      100 |     100 |     100 |                   
+ components/ui/button                             |     100 |      100 |     100 |     100 |                   
+  Button.tsx                                      |     100 |      100 |     100 |     100 |                   
+ components/ui/dropdown                           |       0 |        0 |       0 |       0 |                   
+  Dropdown.tsx                                    |       0 |        0 |       0 |       0 | 1-48              
+  DropdownItem.tsx                                |       0 |        0 |       0 |       0 | 1-46              
+ components/ui/images                             |       0 |        0 |       0 |       0 |                   
+  ResponsiveImage.tsx                             |       0 |        0 |       0 |       0 | 1-18              
+  ThreeColumnImageGrid.tsx                        |       0 |        0 |       0 |       0 | 1-38              
+  TwoColumnImageGrid.tsx                          |       0 |        0 |       0 |       0 | 1-28              
+ components/ui/loader                             |       0 |        0 |       0 |       0 |                   
+  Loader.tsx                                      |       0 |        0 |       0 |       0 | 1-24              
+ components/ui/modal                              |       0 |        0 |       0 |       0 |                   
+  index.tsx                                       |       0 |        0 |       0 |       0 | 1-97              
+ components/ui/table                              |       0 |        0 |       0 |       0 |                   
+  index.tsx                                       |       0 |        0 |       0 |       0 | 1-64              
+ components/ui/video                              |       0 |        0 |       0 |       0 |                   
+  VideosExample.tsx                               |       0 |        0 |       0 |       0 | 1-28              
+  YouTubeEmbed.tsx                                |       0 |        0 |       0 |       0 | 1-41              
+ context                                          |      60 |    93.75 |      75 |      60 |                   
+  SidebarContext.tsx                              |   98.96 |      100 |     100 |   98.96 | 63                
+  ThemeContext.tsx                                |       0 |        0 |       0 |       0 | 1-63              
+ hooks                                            |       0 |        0 |       0 |       0 |                   
+  useGoBack.ts                                    |       0 |        0 |       0 |       0 | 1-17              
+  useModal.ts                                     |       0 |        0 |       0 |       0 | 1-12              
+ icons                                            |       0 |        0 |       0 |       0 |                   
+  index.tsx                                       |       0 |        0 |       0 |       0 | 1-119             
+ layout                                           |       0 |        0 |       0 |       0 |                   
+  AppHeader.tsx                                   |       0 |        0 |       0 |       0 | 1-128             
+  AppSidebar.tsx                                  |       0 |        0 |       0 |       0 | 1-295             
+  Backdrop.tsx                                    |       0 |        0 |       0 |       0 | 1-18              
+--------------------------------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 5 passed, 5 total
+Tests:       21 passed, 21 total
+Snapshots:   0 total
+Time:        4.329 s
+Ran all test suites.

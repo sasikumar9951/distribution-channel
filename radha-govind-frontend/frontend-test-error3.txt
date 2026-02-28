@@ -1,0 +1,52 @@
+﻿node.exe : ΓùÅ Validation Warning:
+At C:\Program 
+Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpe 
+   cified: (ΓùÅ Validation Warning:  
+  :String) [], RemoteException
+    + FullyQualifiedErrorId : Native 
+   CommandError
+ 
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value ["<rootDir>/jest.setup.js"] 
+was found.
+  This is probably a typing mistake. 
+Fixing it will remove this message.
+
+  Configuration Documentation:
+  
+https://jestjs.io/docs/configuration
+
+ΓùÅ Validation Warning:
+
+  Unknown option 
+"setupFilesAfterFramework" with 
+value ["<rootDir>/jest.setup.js"] 
+was found.
+  This is probably a typing mistake. 
+Fixing it will remove this message.
+
+  Configuration Documentation:
+  
+https://jestjs.io/docs/configuration
+
+PASS src/components/ui/alert/__tests_
+_/Alert.test.tsx
+  Alert component
+    ΓêÜ renders success alert with 
+title and message (39 ms)
+    ΓêÜ renders error alert (5 ms)
+    ΓêÜ renders warning alert (3 ms)
+    ΓêÜ renders info alert (5 ms)
+    ΓêÜ renders link when showLink 
+is true (41 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        2.188 s
+Ran all test suites matching Alert.
