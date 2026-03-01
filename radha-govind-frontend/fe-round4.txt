@@ -1,0 +1,68 @@
+﻿node.exe : PASS src/app/(admin)/(others-pages)/bl
+ank/__tests__/BlankPage.test.tsx
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PAS 
+   S src/app/(a...nkPage.test.tsx:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS src/components/form/__tests__/Form.test.tsx
+PASS src/components/common/__tests__/ThemeToggleB
+utton.test.tsx
+PASS src/components/common/__tests__/ListSearch.t
+est.tsx
+PASS src/components/form/input/__tests__/Radio.te
+st.tsx
+PASS src/components/form/switch/__tests__/Switch.
+test.tsx
+PASS src/components/form/input/__tests__/TextArea
+.test.tsx
+PASS src/components/form/input/__tests__/Checkbox
+.test.tsx
+PASS src/components/common/__tests__/PageBreadCru
+mb.test.tsx
+PASS src/components/ui/dropdown/__tests__/Dropdow
+nItem.test.tsx
+PASS 
+src/components/ui/alert/__tests__/Alert.test.tsx
+PASS src/components/form/input/__tests__/RadioSm.
+test.tsx
+PASS src/components/ui/dropdown/__tests__/Dropdow
+n.test.tsx
+PASS src/components/ui/avatar/__tests__/Avatar.te
+st.tsx
+PASS src/components/tables/__tests__/Pagination.t
+est.tsx
+PASS src/components/ui/button/__tests__/Button.te
+st.tsx
+PASS 
+src/components/form/__tests__/Select.test.tsx
+PASS 
+src/context/__tests__/SidebarContext.test.tsx
+PASS src/context/__tests__/ThemeContext.test.tsx
+PASS src/components/form/__tests__/Label.test.tsx
+PASS src/hooks/__tests__/useGoBack.test.ts
+PASS 
+src/components/ui/badge/__tests__/Badge.test.tsx
+PASS src/components/form/input/__tests__/FileInpu
+t.test.tsx
+PASS src/components/form/input/__tests__/InputFie
+ld.test.tsx
+PASS src/components/common/__tests__/ComponentCar
+d.test.tsx
+PASS src/hooks/__tests__/useModal.test.ts
+PASS src/components/ui/loader/__tests__/Loader.te
+st.tsx
+PASS src/components/ui/avatar/__tests__/AvatarTex
+t.test.tsx
+
+Test Suites: 28 passed, 28 total
+Tests:       124 passed, 124 total
+Snapshots:   0 total
+Time:        11.098 s
+Ran all test suites.
+Force exiting Jest: Have you considered using 
+`--detectOpenHandles` to detect async operations 
+that kept running after all tests finished?

@@ -11,7 +11,6 @@ const customJestConfig = {
         '^@/(.*)$': '<rootDir>/src/$1',
     },
     // Only collect coverage from files that have tests.
-    // Explicitly listing prevents SonarQube from counting all untested files as 0%.
     collectCoverageFrom: [
         // --- UI components ---
         'src/components/ui/alert/Alert.tsx',
@@ -21,6 +20,7 @@ const customJestConfig = {
         'src/components/ui/avatar/AvatarText.tsx',
         'src/components/ui/loader/Loader.tsx',
         'src/components/ui/dropdown/Dropdown.tsx',
+        'src/components/ui/dropdown/DropdownItem.tsx',
         // --- Common components ---
         'src/components/common/ComponentCard.tsx',
         'src/components/common/PageBreadCrumb.tsx',
@@ -29,6 +29,7 @@ const customJestConfig = {
         // --- Form components ---
         'src/components/form/Label.tsx',
         'src/components/form/Select.tsx',
+        'src/components/form/Form.tsx',
         'src/components/form/input/InputField.tsx',
         'src/components/form/input/TextArea.tsx',
         'src/components/form/input/Checkbox.tsx',
@@ -44,6 +45,8 @@ const customJestConfig = {
         // --- Hooks ---
         'src/hooks/useModal.ts',
         'src/hooks/useGoBack.ts',
+        // --- Pages ---
+        'src/app/(admin)/(others-pages)/blank/page.tsx',
     ],
 }
 
