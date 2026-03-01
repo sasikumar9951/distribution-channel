@@ -10,7 +10,6 @@ const customJestConfig = {
     moduleNameMapper: {
         '^@/(.*)$': '<rootDir>/src/$1',
     },
-    // Only collect coverage from files that have tests.
     collectCoverageFrom: [
         // --- UI components ---
         'src/components/ui/alert/Alert.tsx',
@@ -51,15 +50,27 @@ const customJestConfig = {
         // --- Hooks ---
         'src/hooks/useModal.ts',
         'src/hooks/useGoBack.ts',
-        // --- Pages ---
+        // --- Admin pages ---
         'src/app/(admin)/(others-pages)/blank/page.tsx',
-        'src/app/(admin)/transport-management/page.tsx',
-        'src/app/(admin)/party-section/page.tsx',
         'src/app/(admin)/page.tsx',
+        'src/app/(admin)/transport-management/page.tsx',
+        'src/app/(admin)/transport-management/view-transport/page.tsx',
+        'src/app/(admin)/party-section/page.tsx',
+        'src/app/(admin)/party-section/view-party/page.tsx',
         'src/app/(admin)/quotation/page.tsx',
         'src/app/(admin)/mail-monitoring/page.tsx',
         'src/app/(admin)/saved-routes/page.tsx',
+        'src/app/(admin)/saved-routes/[id]/page.tsx',
+        'src/app/(admin)/route-planning/page.tsx',
+        'src/app/(admin)/master-database/page.tsx',
+        'src/app/(admin)/master-database/products/page.tsx',
+        'src/app/(admin)/location-management/page.tsx',
+        'src/app/(admin)/freight-management/view-freight/page.tsx',
+        // --- Auth / full-width pages ---
         'src/app/(full-width-pages)/(auth)/signin/page.tsx',
+        'src/app/(full-width-pages)/quotation-feedback/page.tsx',
+        // --- Share page ---
+        'src/app/share/[token]/page.tsx',
     ],
 }
 

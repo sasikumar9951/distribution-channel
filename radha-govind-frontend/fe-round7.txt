@@ -1,0 +1,4977 @@
+﻿node.exe : ΓÜá Attempted to load 
+@next/swc-win32-x64-msvc, but an error 
+occurred: The paging file is too small for 
+this operation to complete.
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: 
+    (ΓÜá Attempted t...on to complete.:Str  
+  ing) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommand 
+   Error
+ 
+\\?\C:\Users\SASIKUMAR\Downloads\distributio
+n-channel-main (2)\distribution-channel-main
+\Radha-Govind-Distribution\radha-govind-fron
+tend\node_modules\@next\swc-win32-x64-msvc\n
+ext-swc.win32-x64-msvc.node
+ΓÜá Attempted to load 
+@next/swc-win32-x64-msvc, but an error 
+occurred: The paging file is too small for 
+this operation to complete.
+\\?\C:\Users\SASIKUMAR\Downloads\distributio
+n-channel-main (2)\distribution-channel-main
+\Radha-Govind-Distribution\radha-govind-fron
+tend\node_modules\@next\swc-win32-x64-msvc\n
+ext-swc.win32-x64-msvc.node
+Γ¿» Failed to load SWC binary for 
+win32/x64, see more info here: https://nextj
+s.org/docs/messages/failed-loading-swc
+FAIL src/app/(admin)/master-database/product
+s/__tests__/ProductsPage.test.tsx
+  ΓùÅ Test suite failed to run
+
+    Failed to load bindings
+
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:394:9)
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:1590:20)
+      at Object.process (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/next/src/build/swc/jest-trans
+former.ts:105:25)
+      at ScriptTransformer.transformSource (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:422:31)
+      at 
+ScriptTransformer._transformAndBuildScript (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:519:40)
+      at ScriptTransformer.transform (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/@jest/transform/
+build/index.js:558:19)
+
+Γ¿» Failed to load SWC binary for 
+win32/x64, see more info here: https://nextj
+s.org/docs/messages/failed-loading-swc
+FAIL src/app/(admin)/quotation/__tests__/Quo
+tationPage.test.tsx
+  ΓùÅ Test suite failed to run
+
+    Failed to load bindings
+
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:394:9)
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:1590:20)
+      at Object.process (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/next/src/build/swc/jest-trans
+former.ts:105:25)
+      at ScriptTransformer.transformSource (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:422:31)
+      at 
+ScriptTransformer._transformAndBuildScript (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:519:40)
+      at ScriptTransformer.transform (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/@jest/transform/
+build/index.js:558:19)
+
+FAIL src/app/(admin)/master-database/__tests
+__/MasterDatabasePage.test.tsx (12.292 s)
+  ΓùÅ Master Database Page ΓÇ║ renders all 
+4 download buttons
+
+    TestingLibraryElementError: Found 
+multiple elements with the text: /Freight 
+List/
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<button>[39m
+      [0m≡ƒôÑ Freight List[0m
+    [36m</button>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<option[39m
+      [33mvalue[39m=[32m"freight"[39m
+    [36m>[39m
+      [0mFreight List (Rates History)[0m
+    [36m</option>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<div[39m
+      [33mclass[39m=[32m"mt-4 p-3 
+bg-blue-50 dark:bg-gray-900 text-blue-800 
+dark:text-blue-300 text-sm rounded border 
+border-blue-100 dark:border-gray-700"[39m
+    [36m>[39m
+      [36m<strong>[39m
+        [0mTip:[0m
+      [36m</strong>[39m
+      [0m Upload the correct CSV file 
+matching the selected type (e.g., Select 
+"Freight List" before uploading [0m
+      [36m<code>[39m
+        [0mfreight.csv[0m
+      [36m</code>[39m
+      [0m).[0m
+    [36m</div>[39m
+
+    (If this is intentional, then use the 
+`*AllBy*` variant of the query (like 
+`queryAllByText`, `getAllByText`, or 
+`findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          
+[33mclass[39m=[32m"space-y-6"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-2xl 
+font-bold text-gray-800 
+dark:text-white"[39m
+          [36m>[39m
+            [0mMaster Database 
+Management[0m
+          [36m</h2>[39m
+          [36m<div>[39m
+            [36m<h3>[39m
+              [0mExport Data (CSV)[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid 
+grid-cols-1 gap-3 sm:grid-cols-2 
+md:grid-cols-4"[39m
+            [36m>[39m
+              [36m<button>[39m
+                [0m≡ƒôÑ Freight List[0m
+              [36m</button>[39m
+              [36m<button>[39m
+                [0m≡ƒôÑ Party List[0m
+              [36m</button>[39m
+              [36m<button>[39m
+                [0m≡ƒôÑ Plant List[0m
+              [36m</button>[39m
+              [36m<button>[39m
+                [0m≡ƒôÑ Transport List[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 
+p-3 bg-green-50 dark:bg-gray-900 
+text-green-800 dark:text-green-300 text-sm 
+rounded border border-green-100 
+dark:border-gray-700"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mInfo:[0m
+              [36m</strong>[39m
+              [0m Download data from any 
+table as CSV file with today's date in 
+filename.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<h3>[39m
+              [0mBulk Data Import 
+(Excel/CSV)[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid 
+grid-cols-1 gap-6 sm:grid-cols-3 
+items-end"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<label[39m
+                  
+[33mclass[39m=[32m"block mb-2 text-sm 
+font-medium text-gray-700 
+dark:text-gray-400"[39m
+                  
+[33mfor[39m=[32m"tableType"[39m
+                [36m>[39m
+                  [0mSelect Data Type[0m
+                [36m</label>[39m
+                [36m<select[39m
+                  
+[33mclass[39m=[32m"w-full rounded border 
+border-gray-300 p-2 bg-white 
+dark:bg-gray-800 dark:border-gray-700"[39m
+                  
+[33mid[39m=[32m"tableType"[39m
+                [36m>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"freight"[39m
+                  [36m>[39m
+                    [0mFreight List (Rates 
+History)[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"party"[39m
+                  [36m>[39m
+                    [0mParty List 
+(Customers)[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"plant"[39m
+                  [36m>[39m
+                    [0mPlant List 
+(Manufacturers)[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"transport"[39m
+                  [36m>[39m
+                    [0mTransport List[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<label[39m
+                  
+[33mclass[39m=[32m"block mb-2 text-sm 
+font-medium text-gray-700 
+dark:text-gray-400"[39m
+                  
+[33mfor[39m=[32m"fileUpload"[39m
+                [36m>[39m
+                  [0mUpload File (.xlsx, 
+.csv)[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  
+[33maccept[39m=[32m".xlsx, .xls, 
+.csv"[39m
+                  
+[33mclass[39m=[32m"w-full text-sm 
+text-gray-500 file:mr-4 file:py-2 file:px-4 
+file:rounded file:border-0 file:bg-blue-50 
+file:text-blue-700 hover:file:bg-blue-100 
+dark:file:bg-gray-700 
+dark:file:text-white"[39m
+                  
+[33mid[39m=[32m"fileUpload"[39m
+                  
+[33mtype[39m=[32m"file"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"sm:mb-0.5"[39m
+              [36m>[39m
+                [36m<button>[39m
+                  [0mStart Upload[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 
+p-3 bg-blue-50 dark:bg-gray-900 
+text-blue-800 dark:text-blue-300 text-sm 
+rounded border border-blue-100 
+dark:border-gray-700"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mTip:[0m
+              [36m</strong>[39m
+              [0m Upload the correct CSV 
+file matching the selected type (e.g., 
+Select "Freight List" before uploading [0m
+              [36m<code>[39m
+                [0mfreight.csv[0m
+              [36m</code>[39m
+              [0m).[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<h3>[39m
+              [0mProduct Master 
+Database[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex 
+flex-col gap-4"[39m
+            [36m>[39m
+              [36m<p[39m
+                
+[33mclass[39m=[32m"text-sm text-gray-600 
+dark:text-gray-400"[39m
+              [36m>[39m
+                [0mManage your product 
+master data including product names, 
+grades, status, attachments, and more.[0m
+              [36m</p>[39m
+              [36m<a[39m
+                [33mhref[39m=[32m"/master
+-database/products"[39m
+              [36m>[39m
+                [36m<button>[39m
+                  [0m≡ƒôª Manage 
+Products[0m
+                [36m</button>[39m
+              [36m</a>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 
+p-3 bg-purple-50 dark:bg-gray-900 
+text-purple-800 dark:text-purple-300 
+text-sm rounded border border-purple-100 
+dark:border-gray-700"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mFeatures:[0m
+              [36m</strong>[39m
+              [0m Create, edit, delete 
+products ΓÇó Upload attachments ΓÇó Manage 
+product status with date ranges ΓÇó View 
+product parameters[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 38 |[39m     
+test([32m'renders all 4 download 
+buttons'[39m[33m,[39m () [33m=>[39m {
+     [90m 39 |[39m         render([33m<[
+39m[33mMasterDatabasePage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 40 |[39m     
+    expect(screen[33m.[39mgetByText([35m/
+Freight List/[39m))[33m.[39mtoBeInTheDocu
+ment()[33m;[39m
+     [90m    |[39m                       
+[31m[1m^[22m[39m
+     [90m 41 |[39m         expect(screen[
+33m.[39mgetByText([35m/Party List/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 42 |[39m         expect(screen[
+33m.[39mgetByText([35m/Plant List/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 43 |[39m         expect(screen[
+33m.[39mgetByText([35m/Transport List/[39
+m))[33m.[39mtoBeInTheDocument()[33m;[39m
+[0m
+
+      at Object.getElementError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/@testing-library/dom/
+dist/config.js:37:19)
+      at getElementError (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/@testing-library/dom/dist/qu
+ery-helpers.js:20:35)
+      at getMultipleElementsFoundError (C:\U
+sers\SASIKUMAR\Downloads\distribution-channe
+l-main (2)../../../../../../../distribution-
+channel-main/Radha-Govind-Distribution/radha
+-govind-frontend/node_modules/@testing-libra
+ry/dom/dist/query-helpers.js:23:10)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:55
+:13
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:95
+:19
+      at Object.getByText (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\di
+stribution-channel-main\Radha-Govind-Distrib
+ution\radha-govind-frontend\src\app\(admin).
+./../../../../../../master-database/__tests_
+_/MasterDatabasePage.test.tsx:40:23)
+
+PASS src/app/(admin)/saved-routes/[id]/__tes
+ts__/SavedRouteDetailPage.test.tsx (12.797 
+s)
+PASS src/app/(admin)/transport-management/vi
+ew-transport/__tests__/ViewTransportPage.tes
+t.tsx (13.152 s)
+PASS src/components/ui/dropdown/__tests__/Dr
+opdownItem.test.tsx (7.027 s)
+PASS src/app/(admin)/route-planning/__tests_
+_/RoutePlanningPage.test.tsx (14.344 s)
+PASS src/app/(admin)/freight-management/view
+-freight/__tests__/ViewFreightPage.test.tsx 
+(15.377 s)
+PASS src/app/(admin)/transport-management/__
+tests__/TransportManagementPage.test.tsx 
+(9.109 s)
+PASS src/app/(admin)/location-management/__t
+ests__/LocationManagementPage.test.tsx 
+(16.374 s)
+PASS src/app/(admin)/party-section/__tests__
+/PartySectionPage.test.tsx
+  ΓùÅ Console
+
+    console.error
+      An update to PartySectionPage inside 
+a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 36 |[39m       
+[33m.[39mthen((data) [33m=>[39m {
+     [90m 37 |[39m         [36mif[39m 
+(data[33m.[39mdata) {
+    [31m[1m>[22m[39m[90m 38 |[39m     
+      
+setPartyData(data[33m.[39mdata)[33m;[39m
+     [90m    |[39m           
+[31m[1m^[22m[39m
+     [90m 39 |[39m         } 
+[36melse[39m {
+     [90m 40 |[39m           
+console[33m.[39merror([32m"API 
+Error:"[39m[33m,[39m 
+data[33m.[39mmessage [33m||[39m 
+[32m"Unknown error"[39m)[33m;[39m
+     [90m 41 |[39m           
+setPartyData([])[33m;[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setPartyData (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)\distri
+bution-channel-main\Radha-Govind-Distributio
+n\radha-govind-frontend\src\app\(admin)../..
+/../../../../../party-section/page.tsx:38:11
+)
+
+    console.error
+      An update to PartySectionPage inside 
+a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 41 |[39m           
+setPartyData([])[33m;[39m
+     [90m 42 |[39m         }
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    setIsLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m         
+[31m[1m^[22m[39m
+     [90m 44 |[39m       })
+     [90m 45 |[39m       
+[33m.[39m[36mcatch[39m((error) 
+[33m=>[39m {
+     [90m 46 |[39m         
+console[33m.[39merror([32m"Fetch 
+Error:"[39m[33m,[39m 
+error)[33m;[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setIsLoading (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)\distri
+bution-channel-main\Radha-Govind-Distributio
+n\radha-govind-frontend\src\app\(admin)../..
+/../../../../../party-section/page.tsx:43:9)
+
+PASS src/components/form/input/__tests__/Che
+ckbox.test.tsx (5.397 s)
+FAIL src/app/(admin)/party-section/view-part
+y/__tests__/ViewPartyPage.test.tsx (19.763 
+s)
+  ΓùÅ Console
+
+    console.error
+      Error: Element type is invalid: 
+expected a string (for built-in components) 
+or a class/function (for composite 
+components) but got: object.
+      
+      Check the render method of 
+`ViewPartyPage`.
+          at createFiberFromTypeAndProps (C:
+\Users\SASIKUMAR\Downloads\distribution-chan
+nel-main (2)\distribution-channel-main\Radha
+-Govind-Distribution\radha-govind-frontend\n
+ode_modules\react-dom\cjs\react-dom-client.d
+evelopment.js:5021:28)
+          at createFiberFromElement (C:\User
+s\SASIKUMAR\Downloads\distribution-channel-m
+ain (2)\distribution-channel-main\Radha-Govi
+nd-Distribution\radha-govind-frontend\node_m
+odules\react-dom\cjs\react-dom-client.develo
+pment.js:5035:14)
+          at reconcileChildFibersImpl (C:\Us
+ers\SASIKUMAR\Downloads\distribution-channel
+-main (2)\distribution-channel-main\Radha-Go
+vind-Distribution\radha-govind-frontend\node
+_modules\react-dom\cjs\react-dom-client.deve
+lopment.js:6920:31)
+          at C:\Users\SASIKUMAR\Downloads\di
+stribution-channel-main (2)\distribution-cha
+nnel-main\Radha-Govind-Distribution\radha-go
+vind-frontend\node_modules\react-dom\cjs\rea
+ct-dom-client.development.js:7098:33
+          at reconcileChildren (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)\distribution-channel-main\Radha-Govind-Di
+stribution\radha-govind-frontend\node_module
+s\react-dom\cjs\react-dom-client.development
+.js:9701:13)
+          at beginWork (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distr
+ibution-channel-main\Radha-Govind-Distributi
+on\radha-govind-frontend\node_modules\react-
+dom\cjs\react-dom-client.development.js:1204
+9:13)
+          at runWithFiberInDEV (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)\distribution-channel-main\Radha-Govind-Di
+stribution\radha-govind-frontend\node_module
+s\react-dom\cjs\react-dom-client.development
+.js:874:13)
+          at performUnitOfWork (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)\distribution-channel-main\Radha-Govind-Di
+stribution\radha-govind-frontend\node_module
+s\react-dom\cjs\react-dom-client.development
+.js:17641:22)
+          at workLoopSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\di
+stribution-channel-main\Radha-Govind-Distrib
+ution\radha-govind-frontend\node_modules\rea
+ct-dom\cjs\react-dom-client.development.js:1
+7469:41)
+          at renderRootSync (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\node_modules\r
+eact-dom\cjs\react-dom-client.development.js
+:17450:11)
+          at performWorkOnRoot (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)\distribution-channel-main\Radha-Govind-Di
+stribution\radha-govind-frontend\node_module
+s\react-dom\cjs\react-dom-client.development
+.js:16583:35)
+          at 
+performWorkOnRootViaSchedulerTask (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)\distribution-channel-main\Radha-Govind
+-Distribution\radha-govind-frontend\node_mod
+ules\react-dom\cjs\react-dom-client.developm
+ent.js:18957:7)
+          at performWorkUntilDeadline (C:\Us
+ers\SASIKUMAR\Downloads\distribution-channel
+-main (2)\distribution-channel-main\Radha-Go
+vind-Distribution\radha-govind-frontend\node
+_modules\scheduler\cjs\scheduler.development
+.js:45:48)
+          at Timeout.task [as _onTimeout] (C
+:\Users\SASIKUMAR\Downloads\distribution-cha
+nnel-main (2)\distribution-channel-main\Radh
+a-Govind-Distribution\radha-govind-frontend\
+node_modules\jsdom\lib\jsdom\browser\Window.
+js:579:19)
+          at listOnTimeout 
+(node:internal/timers:594:17)
+          at processTimers 
+(node:internal/timers:529:7)
+
+      at 
+process.env.NODE_ENV.reportGlobalError (C:\U
+sers\SASIKUMAR\Downloads\distribution-channe
+l-main (2)../../../../../../../distribution-
+channel-main/Radha-Govind-Distribution/radha
+-govind-frontend/node_modules/react-dom/cjs/
+react-dom-client.development.js:25513:23)
+      at defaultOnUncaughtError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/react-dom/cjs/react-d
+om-client.development.js:9361:7)
+      at logUncaughtError (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9431:11)
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at lane.callback (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../
+../../../../../distribution-channel-main/Rad
+ha-Govind-Distribution/radha-govind-frontend
+/node_modules/react-dom/cjs/react-dom-client
+.development.js:9461:9)
+      at callCallback (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)../../.
+./../../../../distribution-channel-main/Radh
+a-Govind-Distribution/radha-govind-frontend/
+node_modules/react-dom/cjs/react-dom-client.
+development.js:7423:16)
+      at commitCallbacks (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/react-dom/cjs/react-dom-clie
+nt.development.js:7443:11)
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at commitLayoutEffectOnFiber (C:\Users
+\SASIKUMAR\Downloads\distribution-channel-ma
+in (2)../../../../../../../distribution-chan
+nel-main/Radha-Govind-Distribution/radha-gov
+ind-frontend/node_modules/react-dom/cjs/reac
+t-dom-client.development.js:14047:15)
+      at flushLayoutEffects (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2).
+./../../../../../../distribution-channel-mai
+n/Radha-Govind-Distribution/radha-govind-fro
+ntend/node_modules/react-dom/cjs/react-dom-c
+lient.development.js:18138:15)
+      at commitRoot (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)../../../
+../../../../distribution-channel-main/Radha-
+Govind-Distribution/radha-govind-frontend/no
+de_modules/react-dom/cjs/react-dom-client.de
+velopment.js:17954:9)
+      at commitRootWhenReady (C:\Users\SASIK
+UMAR\Downloads\distribution-channel-main (2)
+../../../../../../../distribution-channel-ma
+in/Radha-Govind-Distribution/radha-govind-fr
+ontend/node_modules/react-dom/cjs/react-dom-
+client.development.js:16824:7)
+      at performWorkOnRoot (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:16722:15)
+      at performWorkOnRootViaSchedulerTask (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18957:7)
+      at performWorkUntilDeadline (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/scheduler/cjs/sched
+uler.development.js:45:48)
+      at Timeout.task [as _onTimeout] (C:\Us
+ers\SASIKUMAR\Downloads\distribution-channel
+-main (2)../../../../../../../distribution-c
+hannel-main/Radha-Govind-Distribution/radha-
+govind-frontend/node_modules/jsdom/lib/jsdom
+/browser/Window.js:579:19)
+
+    console.warn
+      An error occurred in the <button> 
+component.
+      
+      Consider adding an error boundary to 
+your tree to customize error handling 
+behavior.
+      Visit 
+https://react.dev/link/error-boundaries to 
+learn more about error boundaries.
+
+      at defaultOnUncaughtError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/react-dom/cjs/react-d
+om-client.development.js:9362:15)
+      at logUncaughtError (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9431:11)
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at lane.callback (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)../../
+../../../../../distribution-channel-main/Rad
+ha-Govind-Distribution/radha-govind-frontend
+/node_modules/react-dom/cjs/react-dom-client
+.development.js:9461:9)
+      at callCallback (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)../../.
+./../../../../distribution-channel-main/Radh
+a-Govind-Distribution/radha-govind-frontend/
+node_modules/react-dom/cjs/react-dom-client.
+development.js:7423:16)
+      at commitCallbacks (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/react-dom/cjs/react-dom-clie
+nt.development.js:7443:11)
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at commitLayoutEffectOnFiber (C:\Users
+\SASIKUMAR\Downloads\distribution-channel-ma
+in (2)../../../../../../../distribution-chan
+nel-main/Radha-Govind-Distribution/radha-gov
+ind-frontend/node_modules/react-dom/cjs/reac
+t-dom-client.development.js:14047:15)
+      at flushLayoutEffects (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2).
+./../../../../../../distribution-channel-mai
+n/Radha-Govind-Distribution/radha-govind-fro
+ntend/node_modules/react-dom/cjs/react-dom-c
+lient.development.js:18138:15)
+      at commitRoot (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)../../../
+../../../../distribution-channel-main/Radha-
+Govind-Distribution/radha-govind-frontend/no
+de_modules/react-dom/cjs/react-dom-client.de
+velopment.js:17954:9)
+      at commitRootWhenReady (C:\Users\SASIK
+UMAR\Downloads\distribution-channel-main (2)
+../../../../../../../distribution-channel-ma
+in/Radha-Govind-Distribution/radha-govind-fr
+ontend/node_modules/react-dom/cjs/react-dom-
+client.development.js:16824:7)
+      at performWorkOnRoot (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:16722:15)
+      at performWorkOnRootViaSchedulerTask (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18957:7)
+      at performWorkUntilDeadline (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/scheduler/cjs/sched
+uler.development.js:45:48)
+      at Timeout.task [as _onTimeout] (C:\Us
+ers\SASIKUMAR\Downloads\distribution-channel
+-main (2)../../../../../../../distribution-c
+hannel-main/Radha-Govind-Distribution/radha-
+govind-frontend/node_modules/jsdom/lib/jsdom
+/browser/Window.js:579:19)
+
+  ΓùÅ View Party Page ΓÇ║ renders loading 
+state
+
+    TestingLibraryElementError: Unable to 
+find an element by: [data-testid="loader"]
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex 
+flex-wrap items-center justify-between 
+gap-3 mb-6"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-xl 
+font-semibold text-gray-800 
+dark:text-white/90"[39m
+            [36m>[39m
+              [0mView Party[0m
+            [36m</h2>[39m
+            [36m<nav>[39m
+              [36m<ol[39m
+                [33mclass[39m=[32m"flex 
+items-center gap-1.5"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    
+[33mclass[39m=[32m"inline-flex 
+items-center gap-1.5 text-sm text-gray-500 
+dark:text-gray-400"[39m
+                    
+[33mhref[39m=[32m"/"[39m
+                  [36m>[39m
+                    [0mHome[0m
+                    [36m<svg[39m
+                      
+[33mclass[39m=[32m"stroke-current"[39m
+                      
+[33mfill[39m=[32m"none"[39m
+                      
+[33mheight[39m=[32m"16"[39m
+                      
+[33mviewBox[39m=[32m"0 0 17 16"[39m
+                      
+[33mwidth[39m=[32m"17"[39m
+                      [33mxmlns[39m=[32m"
+http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        
+[33md[39m=[32m"M6.0765 12.667L10.2432 
+8.50033L6.0765 4.33366"[39m
+                        
+[33mstroke[39m=[32m""[39m
+                        
+[33mstroke-linecap[39m=[32m"round"[39m
+                        
+[33mstroke-linejoin[39m=[32m"round"[39m
+                        
+[33mstroke-width[39m=[32m"1.2"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li[39m
+                  
+[33mclass[39m=[32m"text-sm text-gray-800 
+dark:text-white/90"[39m
+                [36m>[39m
+                  [0mView Party[0m
+                [36m</li>[39m
+              [36m</ol>[39m
+            [36m</nav>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex 
+flex-col items-center justify-center py-20 
+text-gray-700 dark:text-gray-300"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex 
+items-center justify-center "[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-10 
+h-10 border-4 border-gray-200 
+border-t-blue-500 rounded-full animate-spin 
+dark:border-gray-700 
+dark:border-t-blue-400"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-4 
+text-sm"[39m
+            [36m>[39m
+              [0mLoading Party List...[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 29 |[39m         
+global[33m.[39mfetch [33m=[39m jest[33m
+.[39mfn()[33m.[39mmockReturnValue([36mne
+w[39m [33mPromise[39m(() [33m=>[39m { 
+})) [36mas[39m 
+jest[33m.[39m[33mMock[39m[33m;[39m
+     [90m 30 |[39m         
+render([33m<[39m[33mViewPartyPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 31 |[39m     
+    expect(screen[33m.[39mgetByTestId([32
+m'loader'[39m))[33m.[39mtoBeInTheDocument
+()[33m;[39m
+     [90m    |[39m                       
+[31m[1m^[22m[39m
+     [90m 32 |[39m     })[33m;[39m
+     [90m 33 |[39m
+     [90m 34 |[39m     test([32m'renders 
+View Party breadcrumb'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at Object.getElementError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/@testing-library/dom/
+dist/config.js:37:19)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:76
+:38
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:52
+:17
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:95
+:19
+      at Object.getByTestId (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../party-section/view-par
+ty/__tests__/ViewPartyPage.test.tsx:31:23)
+
+  ΓùÅ View Party Page ΓÇ║ renders party row 
+data
+
+    Element type is invalid: expected a 
+string (for built-in components) or a 
+class/function (for composite components) 
+but got: object.
+
+    Check the render method of 
+`ViewPartyPage`.
+
+      at createFiberFromTypeAndProps (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/react-dom/cjs/re
+act-dom-client.development.js:5021:28)
+      at createFiberFromElement (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/react-dom/cjs/react-d
+om-client.development.js:5035:14)
+      at reconcileChildFibersImpl (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:6920:31)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:7098:33
+      at reconcileChildren (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:9701:13)
+      at beginWork (C:\Users\SASIKUMAR\Downl
+oads\distribution-channel-main (2)../../../.
+./../../../distribution-channel-main/Radha-G
+ovind-Distribution/radha-govind-frontend/nod
+e_modules/react-dom/cjs/react-dom-client.dev
+elopment.js:12049:13)
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at performUnitOfWork (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:17641:22)
+      at workLoopSync (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)../../.
+./../../../../distribution-channel-main/Radh
+a-Govind-Distribution/radha-govind-frontend/
+node_modules/react-dom/cjs/react-dom-client.
+development.js:17469:41)
+      at renderRootSync (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/react-dom/cjs/react-dom-clien
+t.development.js:17450:11)
+      at performWorkOnRoot (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:16583:35)
+      at performWorkOnRootViaSchedulerTask (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18957:7)
+      at performWorkUntilDeadline (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/scheduler/cjs/sched
+uler.development.js:45:48)
+      at Timeout.task [as _onTimeout] (C:\Us
+ers\SASIKUMAR\Downloads\distribution-channel
+-main (2)../../../../../../../distribution-c
+hannel-main/Radha-Govind-Distribution/radha-
+govind-frontend/node_modules/jsdom/lib/jsdom
+/browser/Window.js:579:19)
+
+  ΓùÅ View Party Page ΓÇ║ renders party row 
+data
+
+    Unable to find an element with the 
+text: Test Party. This could be because the 
+text is broken up by multiple elements. In 
+this case, you can provide a function for 
+your text matcher to make your matcher more 
+flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div />[39m
+    [36m</body>[39m
+
+    [0m [90m 56 |[39m         
+})[33m;[39m
+     [90m 57 |[39m         
+render([33m<[39m[33mViewPartyPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 58 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Test
+ Party'[39m))[33m.[39mtoBeInTheDocument()
+)[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 59 |[39m     })[33m;[39m
+     [90m 60 |[39m
+     [90m 61 |[39m     test([32m'renders 
+table headers'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../party-section/view-par
+ty/__tests__/ViewPartyPage.test.tsx:58:22)
+
+PASS src/components/common/__tests__/PageBre
+adCrumb.test.tsx
+PASS src/app/(full-width-pages)/(auth)/signi
+n/__tests__/SignInPage.test.tsx
+PASS src/components/form/input/__tests__/Tex
+tArea.test.tsx
+PASS src/components/ui/modal/__tests__/Modal
+.test.tsx (5.436 s)
+FAIL src/app/share/[token]/__tests__/SharedR
+outePage.test.tsx (20.258 s)
+  ΓùÅ Shared Route Page ΓÇ║ renders Open in 
+Google Maps link
+
+    thrown: "Exceeded timeout of 5000 ms 
+for a test.
+    Add a timeout value to this test to 
+increase the timeout, if this is a 
+long-running test. See https://jestjs.io/doc
+s/api#testname-fn-timeout."
+
+    [0m [90m 38 |[39m     })[33m;[39m
+     [90m 39 |[39m
+    [31m[1m>[22m[39m[90m 40 |[39m     
+test([32m'renders Open in Google Maps 
+link'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m    |[39m     
+[31m[1m^[22m[39m
+     [90m 41 |[39m         
+render([33m<[39m[33mSharedRoutePage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+     [90m 42 |[39m         
+[36mawait[39m waitFor(() [33m=>[39m expe
+ct(screen[33m.[39mgetByText([32m'Open in 
+Google Maps'[39m))[33m.[39mtoBeInTheDocum
+ent())[33m;[39m
+     [90m 43 |[39m     })[33m;[39m[0m
+
+      at test (C:\Users\SASIKUMAR\Downloads\
+distribution-channel-main (2)../../../../../
+../../distribution-channel-main/Radha-Govind
+-Distribution/radha-govind-frontend/src/app/
+share/[token]/__tests__/SharedRoutePage.test
+.tsx:40:5)
+      at Object.describe (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/src/app/share/[token]/__tests__/SharedRou
+tePage.test.tsx:22:1)
+
+PASS src/app/(admin)/mail-monitoring/__tests
+__/MailMonitoringPage.test.tsx
+  ΓùÅ Console
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 49 |[39m       
+[36mconst[39m res [33m=[39m 
+[36mawait[39m fetch(url)[33m;[39m
+     [90m 50 |[39m       [36mconst[39m 
+data [33m=[39m [36mawait[39m 
+res[33m.[39mjson()[33m;[39m
+    [31m[1m>[22m[39m[90m 51 |[39m     
+  setMails(data[33m.[39mdata [33m||[39m 
+[])[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 52 |[39m     } [36mcatch[39m 
+(error) {
+     [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setMails (C:\Users\SASIKUMAR\Downlo
+ads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\ra
+dha-govind-frontend\src\app\(admin)../../../
+../../../../mail-monitoring/page.tsx:51:7)
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {
+    [31m[1m>[22m[39m[90m 55 |[39m     
+  setLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 56 |[39m     }
+     [90m 57 |[39m   }[33m;[39m
+     [90m 58 |[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setLoading (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)\distribu
+tion-channel-main\Radha-Govind-Distribution\
+radha-govind-frontend\src\app\(admin)../../.
+./../../../../mail-monitoring/page.tsx:55:7)
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 49 |[39m       
+[36mconst[39m res [33m=[39m 
+[36mawait[39m fetch(url)[33m;[39m
+     [90m 50 |[39m       [36mconst[39m 
+data [33m=[39m [36mawait[39m 
+res[33m.[39mjson()[33m;[39m
+    [31m[1m>[22m[39m[90m 51 |[39m     
+  setMails(data[33m.[39mdata [33m||[39m 
+[])[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 52 |[39m     } [36mcatch[39m 
+(error) {
+     [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setMails (C:\Users\SASIKUMAR\Downlo
+ads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\ra
+dha-govind-frontend\src\app\(admin)../../../
+../../../../mail-monitoring/page.tsx:51:7)
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {
+    [31m[1m>[22m[39m[90m 55 |[39m     
+  setLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 56 |[39m     }
+     [90m 57 |[39m   }[33m;[39m
+     [90m 58 |[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setLoading (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)\distribu
+tion-channel-main\Radha-Govind-Distribution\
+radha-govind-frontend\src\app\(admin)../../.
+./../../../../mail-monitoring/page.tsx:55:7)
+
+PASS src/app/(admin)/__tests__/AdminDashboar
+d.test.tsx (7.776 s)
+PASS src/components/ui/alert/__tests__/Alert
+.test.tsx (8.264 s)
+PASS src/components/form/input/__tests__/Rad
+io.test.tsx
+PASS src/components/header/__tests__/UserDro
+pdown.test.tsx
+PASS src/components/common/__tests__/ListSea
+rch.test.tsx
+PASS src/components/ui/button/__tests__/Butt
+on.test.tsx
+PASS src/components/common/__tests__/ThemeTo
+gglerTwo.test.tsx
+PASS src/components/form/switch/__tests__/Sw
+itch.test.tsx
+PASS src/components/ui/table/__tests__/Table
+.test.tsx
+PASS src/components/common/__tests__/ChartTa
+b.test.tsx
+PASS src/app/(admin)/saved-routes/__tests__/
+SavedRoutesPage.test.tsx
+PASS 
+src/context/__tests__/ThemeContext.test.tsx
+FAIL src/app/(full-width-pages)/quotation-fe
+edback/__tests__/QuotationFeedbackPage.test.
+tsx (23.767 s)
+  ΓùÅ Quotation Feedback Page ΓÇ║ renders 
+quotation details after load
+
+    Unable to find an element with the 
+text: Quotation Details. This could be 
+because the text is broken up by multiple 
+elements. In this case, you can provide a 
+function for your text matcher to make your 
+matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-8"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m≡ƒôï Quotation 
+Details[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"space-y-4 p-4 
+bg-gray-50 dark:bg-gray-800 rounded"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSubject[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-lg font-bold 
+text-gray-900 dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0mTest Subject[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mDetails[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"mt-2 text-gray-700 
+dark:text-gray-300 prose prose-sm 
+dark:prose-invert max-w-none"[39m
+                    [36m>[39m
+                      [36m<p>[39m
+                        [0mTest body[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mFrom[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0madmin@test.com[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSent On[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0m1 March 2026 at 
+10:25 am[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-4"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m≡ƒÆ¼ Your Feedback[0m
+                [36m</h3>[39m
+                [36m<form[39m
+                  
+[33mclass[39m=[32m"space-y-5 p-4"[39m
+                [36m>[39m
+                  [36m<fieldset>[39m
+                    [36m<legend[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mYour Decision[0m
+                    [36m</legend>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"space-y-3 mt-2"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Approve"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-approve"[39m
+                        
+[33mstyle[39m=[32m"border-color: rgb(40, 
+167, 69);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mchecked[39m=[32m""[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-approve"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+                          [36m>[39m
+                            [0mΓ£à 
+Approve[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI approve 
+this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Reject"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-reject"[39m
+                        
+[33mstyle[39m=[32m"border-color: 
+rgb(204, 204, 204);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-reject"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-red-600"[39m
+                          [36m>[39m
+                            [0mΓ¥î 
+Reject[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI cannot 
+accept this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                  [36m</fieldset>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mRating (out of 
+5)[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-2 mt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-2"[39m
+                    [36m>[39m
+                      [0mYou selected: [0m
+                      [0m5[0m
+                      [0m/5 Γ¡É[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [36m<label>[39m
+                      [0mAdditional 
+Comments (Optional)[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      
+[33mplaceholder[39m=[32m"Share any 
+thoughts, questions, or reasons for your 
+decision..."[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex gap-2 pt-4"[39m
+                  [36m>[39m
+                    [36m<button>[39m
+                      [0mClear[0m
+                    [36m</button>[39m
+                    [36m<button>[39m
+                      [0mSubmit Approve 
+Feedback[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"text-xs text-gray-500 
+border-t pt-3 mt-3"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [0mΓ£à Your feedback 
+is secure and confidential[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mΓÅ░ This link 
+expires in 48 hours[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 59 |[39m     
+test([32m'renders quotation details after 
+load'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m 60 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 61 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Quot
+ation Details'[39m))[33m.[39mtoBeInTheDoc
+ument())[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 62 |[39m     })[33m;[39m
+     [90m 63 |[39m
+     [90m 64 |[39m     test([32m'renders 
+Your Feedback form'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:61:22)
+
+  ΓùÅ Quotation Feedback Page ΓÇ║ renders 
+Your Feedback form
+
+    Unable to find an element with the 
+text: Your Feedback. This could be because 
+the text is broken up by multiple elements. 
+In this case, you can provide a function 
+for your text matcher to make your matcher 
+more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-8"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m≡ƒôï Quotation 
+Details[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"space-y-4 p-4 
+bg-gray-50 dark:bg-gray-800 rounded"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSubject[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-lg font-bold 
+text-gray-900 dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0mTest Subject[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mDetails[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"mt-2 text-gray-700 
+dark:text-gray-300 prose prose-sm 
+dark:prose-invert max-w-none"[39m
+                    [36m>[39m
+                      [36m<p>[39m
+                        [0mTest body[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mFrom[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0madmin@test.com[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSent On[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0m1 March 2026 at 
+10:25 am[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-4"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m≡ƒÆ¼ Your Feedback[0m
+                [36m</h3>[39m
+                [36m<form[39m
+                  
+[33mclass[39m=[32m"space-y-5 p-4"[39m
+                [36m>[39m
+                  [36m<fieldset>[39m
+                    [36m<legend[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mYour Decision[0m
+                    [36m</legend>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"space-y-3 mt-2"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Approve"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-approve"[39m
+                        
+[33mstyle[39m=[32m"border-color: rgb(40, 
+167, 69);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mchecked[39m=[32m""[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-approve"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+                          [36m>[39m
+                            [0mΓ£à 
+Approve[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI approve 
+this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Reject"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-reject"[39m
+                        
+[33mstyle[39m=[32m"border-color: 
+rgb(204, 204, 204);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-reject"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-red-600"[39m
+                          [36m>[39m
+                            [0mΓ¥î 
+Reject[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI cannot 
+accept this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                  [36m</fieldset>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mRating (out of 
+5)[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-2 mt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-2"[39m
+                    [36m>[39m
+                      [0mYou selected: [0m
+                      [0m5[0m
+                      [0m/5 Γ¡É[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [36m<label>[39m
+                      [0mAdditional 
+Comments (Optional)[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      
+[33mplaceholder[39m=[32m"Share any 
+thoughts, questions, or reasons for your 
+decision..."[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex gap-2 pt-4"[39m
+                  [36m>[39m
+                    [36m<button>[39m
+                      [0mClear[0m
+                    [36m</button>[39m
+                    [36m<button>[39m
+                      [0mSubmit Approve 
+Feedback[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"text-xs text-gray-500 
+border-t pt-3 mt-3"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [0mΓ£à Your feedback 
+is secure and confidential[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mΓÅ░ This link 
+expires in 48 hours[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 64 |[39m     
+test([32m'renders Your Feedback 
+form'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m 65 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 66 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Your
+ Feedback'[39m))[33m.[39mtoBeInTheDocumen
+t())[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 67 |[39m     })[33m;[39m
+     [90m 68 |[39m
+     [90m 69 |[39m     test([32m'renders 
+Approve and Reject radio 
+buttons'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:66:22)
+
+  ΓùÅ Quotation Feedback Page ΓÇ║ renders 
+Approve and Reject radio buttons
+
+    Found multiple elements with the text: 
+/Approve/
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<span[39m
+      [33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+    [36m>[39m
+      [0mΓ£à Approve[0m
+    [36m</span>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<button>[39m
+      [0mSubmit Approve Feedback[0m
+    [36m</button>[39m
+
+    (If this is intentional, then use the 
+`*AllBy*` variant of the query (like 
+`queryAllByText`, `getAllByText`, or 
+`findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-8"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m≡ƒôï Quotation 
+Details[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"space-y-4 p-4 
+bg-gray-50 dark:bg-gray-800 rounded"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSubject[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-lg font-bold 
+text-gray-900 dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0mTest Subject[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mDetails[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"mt-2 text-gray-700 
+dark:text-gray-300 prose prose-sm 
+dark:prose-invert max-w-none"[39m
+                    [36m>[39m
+                      [36m<p>[39m
+                        [0mTest body[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mFrom[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0madmin@test.com[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSent On[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0m1 March 2026 at 
+10:25 am[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-4"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m≡ƒÆ¼ Your Feedback[0m
+                [36m</h3>[39m
+                [36m<form[39m
+                  
+[33mclass[39m=[32m"space-y-5 p-4"[39m
+                [36m>[39m
+                  [36m<fieldset>[39m
+                    [36m<legend[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mYour Decision[0m
+                    [36m</legend>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"space-y-3 mt-2"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Approve"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-approve"[39m
+                        
+[33mstyle[39m=[32m"border-color: rgb(40, 
+167, 69);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mchecked[39m=[32m""[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-approve"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+                          [36m>[39m
+                            [0mΓ£à 
+Approve[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI approve 
+this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Reject"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-reject"[39m
+                        
+[33mstyle[39m=[32m"border-color: 
+rgb(204, 204, 204);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-reject"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-red-600"[39m
+                          [36m>[39m
+                            [0mΓ¥î 
+Reject[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI cannot 
+accept this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                  [36m</fieldset>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mRating (out of 
+5)[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-2 mt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-2"[39m
+                    [36m>[39m
+                      [0mYou selected: [0m
+                      [0m5[0m
+                      [0m/5 Γ¡É[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [36m<label>[39m
+                      [0mAdditional 
+Comments (Optional)[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      
+[33mplaceholder[39m=[32m"Share any 
+thoughts, questions, or reasons for your 
+decision..."[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex gap-2 pt-4"[39m
+                  [36m>[39m
+                    [36m<button>[39m
+                      [0mClear[0m
+                    [36m</button>[39m
+                    [36m<button>[39m
+                      [0mSubmit Approve 
+Feedback[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"text-xs text-gray-500 
+border-t pt-3 mt-3"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [0mΓ£à Your feedback 
+is secure and confidential[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mΓÅ░ This link 
+expires in 48 hours[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 69 |[39m     
+test([32m'renders Approve and Reject radio 
+buttons'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m 70 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 71 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+{
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 72 |[39m             expect(scre
+en[33m.[39mgetByText([35m/Approve/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 73 |[39m             expect(scre
+en[33m.[39mgetByText([35m/Reject/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 74 |[39m         
+})[33m;[39m[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:71:22)
+
+  ΓùÅ Quotation Feedback Page ΓÇ║ shows 
+error state when fetch fails
+
+    Unable to find an element with the 
+text: Quotation not found. This could be 
+because the text is broken up by multiple 
+elements. In this case, you can provide a 
+function for your text matcher to make your 
+matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0mLoading 
+Quotation...[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"p-8 
+flex flex-col items-center justify-center 
+min-h-[300px]"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    
+[33mdata-testid[39m=[32m"loader"[39m
+                  [36m>[39m
+                    [0mLoading...[0m
+                  [36m</div>[39m
+                  [36m<p[39m
+                    
+[33mclass[39m=[32m"mt-4 
+text-gray-600"[39m
+                  [36m>[39m
+                    [0mPlease wait while 
+we load your quotation...[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 85 |[39m         
+(global[33m.[39mfetch [36mas[39m jest[3
+3m.[39m[33mMock[39m)[33m.[39mmockResolv
+edValueOnce({ ok[33m:[39m 
+[36mfalse[39m[33m,[39m json[33m:[39m 
+[36masync[39m () [33m=>[39m ({}) 
+})[33m;[39m
+     [90m 86 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 87 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Quot
+ation not found'[39m))[33m.[39mtoBeInTheD
+ocument())[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 88 |[39m     })[33m;[39m
+     [90m 89 |[39m })[33m;[39m
+     [90m 90 |[39m[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:87:22)
+
+PASS src/components/common/__tests__/ThemeTo
+ggleButton.test.tsx
+PASS src/context/__tests__/SidebarContext.te
+st.tsx
+PASS src/components/tables/__tests__/Paginat
+ion.test.tsx
+PASS src/components/form/__tests__/Select.te
+st.tsx
+PASS 
+src/components/form/__tests__/Form.test.tsx
+PASS src/components/form/input/__tests__/Rad
+ioSm.test.tsx
+PASS 
+src/components/form/__tests__/Label.test.tsx
+PASS src/components/ui/avatar/__tests__/Avat
+ar.test.tsx
+PASS src/components/form/input/__tests__/Inp
+utField.test.tsx
+PASS src/components/ui/badge/__tests__/Badge
+.test.tsx
+PASS src/components/form/input/__tests__/Fil
+eInput.test.tsx
+PASS src/components/ui/dropdown/__tests__/Dr
+opdown.test.tsx
+PASS src/app/(admin)/(others-pages)/blank/__
+tests__/BlankPage.test.tsx
+PASS src/hooks/__tests__/useGoBack.test.ts
+PASS src/hooks/__tests__/useModal.test.ts
+PASS src/components/ui/avatar/__tests__/Avat
+arText.test.tsx
+PASS src/components/ui/loader/__tests__/Load
+er.test.tsx
+PASS src/components/common/__tests__/Compone
+ntCard.test.tsx
+
+Summary of all failing tests
+FAIL src/app/(admin)/master-database/product
+s/__tests__/ProductsPage.test.tsx
+  ΓùÅ Test suite failed to run
+
+    Failed to load bindings
+
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:394:9)
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:1590:20)
+      at Object.process (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/next/src/build/swc/jest-trans
+former.ts:105:25)
+      at ScriptTransformer.transformSource (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:422:31)
+      at 
+ScriptTransformer._transformAndBuildScript (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:519:40)
+      at ScriptTransformer.transform (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/@jest/transform/
+build/index.js:558:19)
+
+FAIL src/app/(admin)/quotation/__tests__/Quo
+tationPage.test.tsx
+  ΓùÅ Test suite failed to run
+
+    Failed to load bindings
+
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:394:9)
+      at loadBindingsSync (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/next/src/build/swc/index.ts
+:1590:20)
+      at Object.process (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/next/src/build/swc/jest-trans
+former.ts:105:25)
+      at ScriptTransformer.transformSource (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:422:31)
+      at 
+ScriptTransformer._transformAndBuildScript (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/@jest/tran
+sform/build/index.js:519:40)
+      at ScriptTransformer.transform (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/@jest/transform/
+build/index.js:558:19)
+
+FAIL src/app/(admin)/master-database/__tests
+__/MasterDatabasePage.test.tsx (12.292 s)
+  ΓùÅ Master Database Page ΓÇ║ renders all 
+4 download buttons
+
+    TestingLibraryElementError: Found 
+multiple elements with the text: /Freight 
+List/
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<button>[39m
+      [0m∩┐╜∩┐╜ Freight List[0m
+    [36m</button>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<option[39m
+      [33mvalue[39m=[32m"freight"[39m
+    [36m>[39m
+      [0mFreight List (Rates History)[0m
+    [36m</option>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<div[39m
+      [33mclass[39m=[32m"mt-4 p-3 
+bg-blue-50 dark:bg-gray-900 text-blue-800 
+dark:text-blue-300 text-sm rounded border 
+border-blue-100 dark:border-gray-700"[39m
+    [36m>[39m
+      [36m<strong>[39m
+        [0mTip:[0m
+      [36m</strong>[39m
+      [0m Upload the correct CSV file 
+matching the selected type (e.g., Select 
+"Freight List" before uploading [0m
+      [36m<code>[39m
+        [0mfreight.csv[0m
+      [36m</code>[39m
+      [0m).[0m
+    [36m</div>[39m
+
+    (If this is intentional, then use the 
+`*AllBy*` variant of the query (like 
+`queryAllByText`, `getAllByText`, or 
+`findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          
+[33mclass[39m=[32m"space-y-6"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"text-2xl 
+font-bold text-gray-800 
+dark:text-white"[39m
+          [36m>[39m
+            [0mMaster Database 
+Management[0m
+          [36m</h2>[39m
+          [36m<div>[39m
+            [36m<h3>[39m
+              [0mExport Data (CSV)[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid 
+grid-cols-1 gap-3 sm:grid-cols-2 
+md:grid-cols-4"[39m
+            [36m>[39m
+              [36m<button>[39m
+                [0m∩┐╜∩┐╜ Freight List[0m
+              [36m</button>[39m
+              [36m<button>[39m
+                [0m∩┐╜∩┐╜ Party List[0m
+              [36m</button>[39m
+              [36m<button>[39m
+                [0m∩┐╜∩┐╜ Plant List[0m
+              [36m</button>[39m
+              [36m<button>[39m
+                [0m∩┐╜∩┐╜ Transport 
+List[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 
+p-3 bg-green-50 dark:bg-gray-900 
+text-green-800 dark:text-green-300 text-sm 
+rounded border border-green-100 
+dark:border-gray-700"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mInfo:[0m
+              [36m</strong>[39m
+              [0m Download data from any 
+table as CSV file with today's date in 
+filename.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<h3>[39m
+              [0mBulk Data Import 
+(Excel/CSV)[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid 
+grid-cols-1 gap-6 sm:grid-cols-3 
+items-end"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<label[39m
+                  
+[33mclass[39m=[32m"block mb-2 text-sm 
+font-medium text-gray-700 
+dark:text-gray-400"[39m
+                  
+[33mfor[39m=[32m"tableType"[39m
+                [36m>[39m
+                  [0mSelect Data Type[0m
+                [36m</label>[39m
+                [36m<select[39m
+                  
+[33mclass[39m=[32m"w-full rounded border 
+border-gray-300 p-2 bg-white 
+dark:bg-gray-800 dark:border-gray-700"[39m
+                  
+[33mid[39m=[32m"tableType"[39m
+                [36m>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"freight"[39m
+                  [36m>[39m
+                    [0mFreight List (Rates 
+History)[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"party"[39m
+                  [36m>[39m
+                    [0mParty List 
+(Customers)[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"plant"[39m
+                  [36m>[39m
+                    [0mPlant List 
+(Manufacturers)[0m
+                  [36m</option>[39m
+                  [36m<option[39m
+                    
+[33mvalue[39m=[32m"transport"[39m
+                  [36m>[39m
+                    [0mTransport List[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<label[39m
+                  
+[33mclass[39m=[32m"block mb-2 text-sm 
+font-medium text-gray-700 
+dark:text-gray-400"[39m
+                  
+[33mfor[39m=[32m"fileUpload"[39m
+                [36m>[39m
+                  [0mUpload File (.xlsx, 
+.csv)[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  
+[33maccept[39m=[32m".xlsx, .xls, 
+.csv"[39m
+                  
+[33mclass[39m=[32m"w-full text-sm 
+text-gray-500 file:mr-4 file:py-2 file:px-4 
+file:rounded file:border-0 file:bg-blue-50 
+file:text-blue-700 hover:file:bg-blue-100 
+dark:file:bg-gray-700 
+dark:file:text-white"[39m
+                  
+[33mid[39m=[32m"fileUpload"[39m
+                  
+[33mtype[39m=[32m"file"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"sm:mb-0.5"[39m
+              [36m>[39m
+                [36m<button>[39m
+                  [0mStart Upload[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 
+p-3 bg-blue-50 dark:bg-gray-900 
+text-blue-800 dark:text-blue-300 text-sm 
+rounded border border-blue-100 
+dark:border-gray-700"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mTip:[0m
+              [36m</strong>[39m
+              [0m Upload the correct CSV 
+file matching the selected type (e.g., 
+Select "Freight List" before uploading [0m
+              [36m<code>[39m
+                [0mfreight.csv[0m
+              [36m</code>[39m
+              [0m).[0m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<h3>[39m
+              [0mProduct Master 
+Database[0m
+            [36m</h3>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex 
+flex-col gap-4"[39m
+            [36m>[39m
+              [36m<p[39m
+                
+[33mclass[39m=[32m"text-sm text-gray-600 
+dark:text-gray-400"[39m
+              [36m>[39m
+                [0mManage your product 
+master data including product names, 
+grades, status, attachments, and more.[0m
+              [36m</p>[39m
+              [36m<a[39m
+                [33mhref[39m=[32m"/master
+-database/products"[39m
+              [36m>[39m
+                [36m<button>[39m
+                  [0m∩┐╜∩┐╜ Manage 
+Products[0m
+                [36m</button>[39m
+              [36m</a>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mt-4 
+p-3 bg-purple-50 dark:bg-gray-900 
+text-purple-800 dark:text-purple-300 
+text-sm rounded border border-purple-100 
+dark:border-gray-700"[39m
+            [36m>[39m
+              [36m<strong>[39m
+                [0mFeatures:[0m
+              [36m</strong>[39m
+              [0m Create, edit, delete 
+products ΓÇó Upload attachments ΓÇó Manage 
+product status with date ranges ΓÇó View 
+product parameters[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 38 |[39m     
+test([32m'renders all 4 download 
+buttons'[39m[33m,[39m () [33m=>[39m {
+     [90m 39 |[39m         render([33m<[
+39m[33mMasterDatabasePage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 40 |[39m     
+    expect(screen[33m.[39mgetByText([35m/
+Freight List/[39m))[33m.[39mtoBeInTheDocu
+ment()[33m;[39m
+     [90m    |[39m                       
+[31m[1m^[22m[39m
+     [90m 41 |[39m         expect(screen[
+33m.[39mgetByText([35m/Party List/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 42 |[39m         expect(screen[
+33m.[39mgetByText([35m/Plant List/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 43 |[39m         expect(screen[
+33m.[39mgetByText([35m/Transport List/[39
+m))[33m.[39mtoBeInTheDocument()[33m;[39m
+[0m
+
+      at Object.getElementError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/@testing-library/dom/
+dist/config.js:37:19)
+      at getElementError (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/@testing-library/dom/dist/qu
+ery-helpers.js:20:35)
+      at getMultipleElementsFoundError (C:\U
+sers\SASIKUMAR\Downloads\distribution-channe
+l-main (2)../../../../../../../distribution-
+channel-main/Radha-Govind-Distribution/radha
+-govind-frontend/node_modules/@testing-libra
+ry/dom/dist/query-helpers.js:23:10)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:55
+:13
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:95
+:19
+      at Object.getByText (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\di
+stribution-channel-main\Radha-Govind-Distrib
+ution\radha-govind-frontend\src\app\(admin).
+./../../../../../../master-database/__tests_
+_/MasterDatabasePage.test.tsx:40:23)
+
+FAIL src/app/(admin)/party-section/view-part
+y/__tests__/ViewPartyPage.test.tsx (19.763 
+s)
+  ΓùÅ View Party Page ΓÇ║ renders loading 
+state
+
+    TestingLibraryElementError: Unable to 
+find an element by: [data-testid="loader"]
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex 
+flex-wrap items-center justify-between 
+gap-3 mb-6"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33mclass[39m=[32m"text-xl 
+font-semibold text-gray-800 
+dark:text-white/90"[39m
+            [36m>[39m
+              [0mView Party[0m
+            [36m</h2>[39m
+            [36m<nav>[39m
+              [36m<ol[39m
+                [33mclass[39m=[32m"flex 
+items-center gap-1.5"[39m
+              [36m>[39m
+                [36m<li>[39m
+                  [36m<a[39m
+                    
+[33mclass[39m=[32m"inline-flex 
+items-center gap-1.5 text-sm text-gray-500 
+dark:text-gray-400"[39m
+                    
+[33mhref[39m=[32m"/"[39m
+                  [36m>[39m
+                    [0mHome[0m
+                    [36m<svg[39m
+                      
+[33mclass[39m=[32m"stroke-current"[39m
+                      
+[33mfill[39m=[32m"none"[39m
+                      
+[33mheight[39m=[32m"16"[39m
+                      
+[33mviewBox[39m=[32m"0 0 17 16"[39m
+                      
+[33mwidth[39m=[32m"17"[39m
+                      [33mxmlns[39m=[32m"
+http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        
+[33md[39m=[32m"M6.0765 12.667L10.2432 
+8.50033L6.0765 4.33366"[39m
+                        
+[33mstroke[39m=[32m""[39m
+                        
+[33mstroke-linecap[39m=[32m"round"[39m
+                        
+[33mstroke-linejoin[39m=[32m"round"[39m
+                        
+[33mstroke-width[39m=[32m"1.2"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</a>[39m
+                [36m</li>[39m
+                [36m<li[39m
+                  
+[33mclass[39m=[32m"text-sm text-gray-800 
+dark:text-white/90"[39m
+                [36m>[39m
+                  [0mView Party[0m
+                [36m</li>[39m
+              [36m</ol>[39m
+            [36m</nav>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"flex 
+flex-col items-center justify-center py-20 
+text-gray-700 dark:text-gray-300"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex 
+items-center justify-center "[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"w-10 
+h-10 border-4 border-gray-200 
+border-t-blue-500 rounded-full animate-spin 
+dark:border-gray-700 
+dark:border-t-blue-400"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"mt-4 
+text-sm"[39m
+            [36m>[39m
+              [0mLoading Party List...[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 29 |[39m         
+global[33m.[39mfetch [33m=[39m jest[33m
+.[39mfn()[33m.[39mmockReturnValue([36mne
+w[39m [33mPromise[39m(() [33m=>[39m { 
+})) [36mas[39m 
+jest[33m.[39m[33mMock[39m[33m;[39m
+     [90m 30 |[39m         
+render([33m<[39m[33mViewPartyPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 31 |[39m     
+    expect(screen[33m.[39mgetByTestId([32
+m'loader'[39m))[33m.[39mtoBeInTheDocument
+()[33m;[39m
+     [90m    |[39m                       
+[31m[1m^[22m[39m
+     [90m 32 |[39m     })[33m;[39m
+     [90m 33 |[39m
+     [90m 34 |[39m     test([32m'renders 
+View Party breadcrumb'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at Object.getElementError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/@testing-library/dom/
+dist/config.js:37:19)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:76
+:38
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:52
+:17
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:95
+:19
+      at Object.getByTestId (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../party-section/view-par
+ty/__tests__/ViewPartyPage.test.tsx:31:23)
+
+  ΓùÅ View Party Page ΓÇ║ renders party row 
+data
+
+    Element type is invalid: expected a 
+string (for built-in components) or a 
+class/function (for composite components) 
+but got: object.
+
+    Check the render method of 
+`ViewPartyPage`.
+
+      at createFiberFromTypeAndProps (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/react-dom/cjs/re
+act-dom-client.development.js:5021:28)
+      at createFiberFromElement (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/react-dom/cjs/react-d
+om-client.development.js:5035:14)
+      at reconcileChildFibersImpl (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:6920:31)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:7098:33
+      at reconcileChildren (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:9701:13)
+      at beginWork (C:\Users\SASIKUMAR\Downl
+oads\distribution-channel-main (2)../../../.
+./../../../distribution-channel-main/Radha-G
+ovind-Distribution/radha-govind-frontend/nod
+e_modules/react-dom/cjs/react-dom-client.dev
+elopment.js:12049:13)
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at performUnitOfWork (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:17641:22)
+      at workLoopSync (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)../../.
+./../../../../distribution-channel-main/Radh
+a-Govind-Distribution/radha-govind-frontend/
+node_modules/react-dom/cjs/react-dom-client.
+development.js:17469:41)
+      at renderRootSync (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/react-dom/cjs/react-dom-clien
+t.development.js:17450:11)
+      at performWorkOnRoot (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:16583:35)
+      at performWorkOnRootViaSchedulerTask (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18957:7)
+      at performWorkUntilDeadline (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/scheduler/cjs/sched
+uler.development.js:45:48)
+      at Timeout.task [as _onTimeout] (C:\Us
+ers\SASIKUMAR\Downloads\distribution-channel
+-main (2)../../../../../../../distribution-c
+hannel-main/Radha-Govind-Distribution/radha-
+govind-frontend/node_modules/jsdom/lib/jsdom
+/browser/Window.js:579:19)
+
+  ΓùÅ View Party Page ΓÇ║ renders party row 
+data
+
+    Unable to find an element with the 
+text: Test Party. This could be because the 
+text is broken up by multiple elements. In 
+this case, you can provide a function for 
+your text matcher to make your matcher more 
+flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div />[39m
+    [36m</body>[39m
+
+    [0m [90m 56 |[39m         
+})[33m;[39m
+     [90m 57 |[39m         
+render([33m<[39m[33mViewPartyPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 58 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Test
+ Party'[39m))[33m.[39mtoBeInTheDocument()
+)[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 59 |[39m     })[33m;[39m
+     [90m 60 |[39m
+     [90m 61 |[39m     test([32m'renders 
+table headers'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../party-section/view-par
+ty/__tests__/ViewPartyPage.test.tsx:58:22)
+
+FAIL src/app/share/[token]/__tests__/SharedR
+outePage.test.tsx (20.258 s)
+  ΓùÅ Shared Route Page ΓÇ║ renders Open in 
+Google Maps link
+
+    thrown: "Exceeded timeout of 5000 ms 
+for a test.
+    Add a timeout value to this test to 
+increase the timeout, if this is a 
+long-running test. See https://jestjs.io/doc
+s/api#testname-fn-timeout."
+
+    [0m [90m 38 |[39m     })[33m;[39m
+     [90m 39 |[39m
+    [31m[1m>[22m[39m[90m 40 |[39m     
+test([32m'renders Open in Google Maps 
+link'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m    |[39m     
+[31m[1m^[22m[39m
+     [90m 41 |[39m         
+render([33m<[39m[33mSharedRoutePage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+     [90m 42 |[39m         
+[36mawait[39m waitFor(() [33m=>[39m expe
+ct(screen[33m.[39mgetByText([32m'Open in 
+Google Maps'[39m))[33m.[39mtoBeInTheDocum
+ent())[33m;[39m
+     [90m 43 |[39m     })[33m;[39m[0m
+
+      at test (C:\Users\SASIKUMAR\Downloads\
+distribution-channel-main (2)../../../../../
+../../distribution-channel-main/Radha-Govind
+-Distribution/radha-govind-frontend/src/app/
+share/[token]/__tests__/SharedRoutePage.test
+.tsx:40:5)
+      at Object.describe (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/src/app/share/[token]/__tests__/SharedRou
+tePage.test.tsx:22:1)
+
+FAIL src/app/(full-width-pages)/quotation-fe
+edback/__tests__/QuotationFeedbackPage.test.
+tsx (23.767 s)
+  ΓùÅ Quotation Feedback Page ΓÇ║ renders 
+quotation details after load
+
+    Unable to find an element with the 
+text: Quotation Details. This could be 
+because the text is broken up by multiple 
+elements. In this case, you can provide a 
+function for your text matcher to make your 
+matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-8"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m∩┐╜∩┐╜ Quotation 
+Details[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"space-y-4 p-4 
+bg-gray-50 dark:bg-gray-800 rounded"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSubject[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-lg font-bold 
+text-gray-900 dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0mTest Subject[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mDetails[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"mt-2 text-gray-700 
+dark:text-gray-300 prose prose-sm 
+dark:prose-invert max-w-none"[39m
+                    [36m>[39m
+                      [36m<p>[39m
+                        [0mTest body[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mFrom[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0madmin@test.com[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSent On[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0m1 March 2026 at 
+10:25 am[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-4"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m∩┐╜∩┐╜ Your 
+Feedback[0m
+                [36m</h3>[39m
+                [36m<form[39m
+                  
+[33mclass[39m=[32m"space-y-5 p-4"[39m
+                [36m>[39m
+                  [36m<fieldset>[39m
+                    [36m<legend[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mYour Decision[0m
+                    [36m</legend>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"space-y-3 mt-2"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Approve"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-approve"[39m
+                        
+[33mstyle[39m=[32m"border-color: rgb(40, 
+167, 69);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mchecked[39m=[32m""[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-approve"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+                          [36m>[39m
+                            [0mΓ£à 
+Approve[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI approve 
+this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Reject"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-reject"[39m
+                        
+[33mstyle[39m=[32m"border-color: 
+rgb(204, 204, 204);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-reject"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-red-600"[39m
+                          [36m>[39m
+                            [0mΓ¥î 
+Reject[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI cannot 
+accept this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                  [36m</fieldset>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mRating (out of 
+5)[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-2 mt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-2"[39m
+                    [36m>[39m
+                      [0mYou selected: [0m
+                      [0m5[0m
+                      [0m/5 Γ¡É[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [36m<label>[39m
+                      [0mAdditional 
+Comments (Optional)[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      
+[33mplaceholder[39m=[32m"Share any 
+thoughts, questions, or reasons for your 
+decision..."[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex gap-2 pt-4"[39m
+                  [36m>[39m
+                    [36m<button>[39m
+                      [0mClear[0m
+                    [36m</button>[39m
+                    [36m<button>[39m
+                      [0mSubmit Approve 
+Feedback[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"text-xs text-gray-500 
+border-t pt-3 mt-3"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [0mΓ£à Your feedback 
+is secure and confidential[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mΓÅ░ This link 
+expires in 48 hours[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 59 |[39m     
+test([32m'renders quotation details after 
+load'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m 60 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 61 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Quot
+ation Details'[39m))[33m.[39mtoBeInTheDoc
+ument())[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 62 |[39m     })[33m;[39m
+     [90m 63 |[39m
+     [90m 64 |[39m     test([32m'renders 
+Your Feedback form'[39m[33m,[39m 
+[36masync[39m () [33m=>[39m {[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:61:22)
+
+  ΓùÅ Quotation Feedback Page ΓÇ║ renders 
+Your Feedback form
+
+    Unable to find an element with the 
+text: Your Feedback. This could be because 
+the text is broken up by multiple elements. 
+In this case, you can provide a function 
+for your text matcher to make your matcher 
+more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-8"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m∩┐╜∩┐╜ Quotation 
+Details[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"space-y-4 p-4 
+bg-gray-50 dark:bg-gray-800 rounded"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSubject[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-lg font-bold 
+text-gray-900 dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0mTest Subject[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mDetails[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"mt-2 text-gray-700 
+dark:text-gray-300 prose prose-sm 
+dark:prose-invert max-w-none"[39m
+                    [36m>[39m
+                      [36m<p>[39m
+                        [0mTest body[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mFrom[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0madmin@test.com[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSent On[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0m1 March 2026 at 
+10:25 am[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-4"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m∩┐╜∩┐╜ Your 
+Feedback[0m
+                [36m</h3>[39m
+                [36m<form[39m
+                  
+[33mclass[39m=[32m"space-y-5 p-4"[39m
+                [36m>[39m
+                  [36m<fieldset>[39m
+                    [36m<legend[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mYour Decision[0m
+                    [36m</legend>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"space-y-3 mt-2"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Approve"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-approve"[39m
+                        
+[33mstyle[39m=[32m"border-color: rgb(40, 
+167, 69);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mchecked[39m=[32m""[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-approve"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+                          [36m>[39m
+                            [0mΓ£à 
+Approve[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI approve 
+this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Reject"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-reject"[39m
+                        
+[33mstyle[39m=[32m"border-color: 
+rgb(204, 204, 204);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-reject"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-red-600"[39m
+                          [36m>[39m
+                            [0mΓ¥î 
+Reject[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI cannot 
+accept this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                  [36m</fieldset>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mRating (out of 
+5)[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-2 mt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-2"[39m
+                    [36m>[39m
+                      [0mYou selected: [0m
+                      [0m5[0m
+                      [0m/5 Γ¡É[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [36m<label>[39m
+                      [0mAdditional 
+Comments (Optional)[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      
+[33mplaceholder[39m=[32m"Share any 
+thoughts, questions, or reasons for your 
+decision..."[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex gap-2 pt-4"[39m
+                  [36m>[39m
+                    [36m<button>[39m
+                      [0mClear[0m
+                    [36m</button>[39m
+                    [36m<button>[39m
+                      [0mSubmit Approve 
+Feedback[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"text-xs text-gray-500 
+border-t pt-3 mt-3"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [0mΓ£à Your feedback 
+is secure and confidential[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mΓÅ░ This link 
+expires in 48 hours[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 64 |[39m     
+test([32m'renders Your Feedback 
+form'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m 65 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 66 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Your
+ Feedback'[39m))[33m.[39mtoBeInTheDocumen
+t())[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 67 |[39m     })[33m;[39m
+     [90m 68 |[39m
+     [90m 69 |[39m     test([32m'renders 
+Approve and Reject radio 
+buttons'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:66:22)
+
+  ΓùÅ Quotation Feedback Page ΓÇ║ renders 
+Approve and Reject radio buttons
+
+    Found multiple elements with the text: 
+/Approve/
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<span[39m
+      [33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+    [36m>[39m
+      [0mΓ£à Approve[0m
+    [36m</span>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<button>[39m
+      [0mSubmit Approve Feedback[0m
+    [36m</button>[39m
+
+    (If this is intentional, then use the 
+`*AllBy*` variant of the query (like 
+`queryAllByText`, `getAllByText`, or 
+`findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-8"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m∩┐╜∩┐╜ Quotation 
+Details[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"space-y-4 p-4 
+bg-gray-50 dark:bg-gray-800 rounded"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSubject[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-lg font-bold 
+text-gray-900 dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0mTest Subject[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mDetails[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"mt-2 text-gray-700 
+dark:text-gray-300 prose prose-sm 
+dark:prose-invert max-w-none"[39m
+                    [36m>[39m
+                      [36m<p>[39m
+                        [0mTest body[0m
+                      [36m</p>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mFrom[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0madmin@test.com[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"border-t pt-4"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"text-sm font-semibold 
+text-gray-600 dark:text-gray-400 block"[39m
+                    [36m>[39m
+                      [0mSent On[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-gray-900 
+dark:text-white mt-1"[39m
+                    [36m>[39m
+                      [0m1 March 2026 at 
+10:25 am[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12 
+lg:col-span-4"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0m∩┐╜∩┐╜ Your 
+Feedback[0m
+                [36m</h3>[39m
+                [36m<form[39m
+                  
+[33mclass[39m=[32m"space-y-5 p-4"[39m
+                [36m>[39m
+                  [36m<fieldset>[39m
+                    [36m<legend[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mYour Decision[0m
+                    [36m</legend>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"space-y-3 mt-2"[39m
+                    [36m>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Approve"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-approve"[39m
+                        
+[33mstyle[39m=[32m"border-color: rgb(40, 
+167, 69);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mchecked[39m=[32m""[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-approve"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-green-600"[39m
+                          [36m>[39m
+                            [0mΓ£à 
+Approve[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI approve 
+this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                      [36m<label[39m
+                        
+[33maria-label[39m=[32m"Reject"[39m
+                        
+[33mclass[39m=[32m"flex items-center p-3 
+border-2 rounded cursor-pointer"[39m
+                        
+[33mfor[39m=[32m"decision-reject"[39m
+                        
+[33mstyle[39m=[32m"border-color: 
+rgb(204, 204, 204);"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          
+[33mclass[39m=[32m"mr-3"[39m
+                          
+[33mid[39m=[32m"decision-reject"[39m
+                          
+[33mname[39m=[32m"decision"[39m
+                          
+[33mtype[39m=[32m"radio"[39m
+                        [36m/>[39m
+                        [36m<span[39m
+                          
+[33mclass[39m=[32m"flex-1"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            
+[33mclass[39m=[32m"font-semibold 
+text-red-600"[39m
+                          [36m>[39m
+                            [0mΓ¥î 
+Reject[0m
+                          [36m</span>[39m
+                          [36m<p[39m
+                            
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-1"[39m
+                          [36m>[39m
+                            [0mI cannot 
+accept this quotation[0m
+                          [36m</p>[39m
+                        [36m</span>[39m
+                      [36m</label>[39m
+                    [36m</div>[39m
+                  [36m</fieldset>[39m
+                  [36m<div>[39m
+                    [36m<span[39m
+                      
+[33mclass[39m=[32m"block text-sm 
+font-medium text-gray-700 
+dark:text-gray-300 mb-1"[39m
+                    [36m>[39m
+                      [0mRating (out of 
+5)[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-2 mt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"text-2xl 
+transition-transform transform 
+hover:scale-110 text-yellow-400"[39m
+                        
+[33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0mΓÿà[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                    [36m<p[39m
+                      
+[33mclass[39m=[32m"text-xs text-gray-600 
+mt-2"[39m
+                    [36m>[39m
+                      [0mYou selected: [0m
+                      [0m5[0m
+                      [0m/5 Γ¡É[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [36m<label>[39m
+                      [0mAdditional 
+Comments (Optional)[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      
+[33mplaceholder[39m=[32m"Share any 
+thoughts, questions, or reasons for your 
+decision..."[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex gap-2 pt-4"[39m
+                  [36m>[39m
+                    [36m<button>[39m
+                      [0mClear[0m
+                    [36m</button>[39m
+                    [36m<button>[39m
+                      [0mSubmit Approve 
+Feedback[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"text-xs text-gray-500 
+border-t pt-3 mt-3"[39m
+                  [36m>[39m
+                    [36m<p>[39m
+                      [0mΓ£à Your feedback 
+is secure and confidential[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mΓÅ░ This link 
+expires in 48 hours[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 69 |[39m     
+test([32m'renders Approve and Reject radio 
+buttons'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {
+     [90m 70 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 71 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+{
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 72 |[39m             expect(scre
+en[33m.[39mgetByText([35m/Approve/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 73 |[39m             expect(scre
+en[33m.[39mgetByText([35m/Reject/[39m))
+[33m.[39mtoBeInTheDocument()[33m;[39m
+     [90m 74 |[39m         
+})[33m;[39m[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:71:22)
+
+  ΓùÅ Quotation Feedback Page ΓÇ║ shows 
+error state when fetch fails
+
+    Unable to find an element with the 
+text: Quotation not found. This could be 
+because the text is broken up by multiple 
+elements. In this case, you can provide a 
+function for your text matcher to make your 
+matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mQuotation Feedback[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"grid 
+grid-cols-12 gap-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"col-span-12"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h3>[39m
+                  [0mLoading 
+Quotation...[0m
+                [36m</h3>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"p-8 
+flex flex-col items-center justify-center 
+min-h-[300px]"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    
+[33mdata-testid[39m=[32m"loader"[39m
+                  [36m>[39m
+                    [0mLoading...[0m
+                  [36m</div>[39m
+                  [36m<p[39m
+                    
+[33mclass[39m=[32m"mt-4 
+text-gray-600"[39m
+                  [36m>[39m
+                    [0mPlease wait while 
+we load your quotation...[0m
+                  [36m</p>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 85 |[39m         
+(global[33m.[39mfetch [36mas[39m jest[3
+3m.[39m[33mMock[39m)[33m.[39mmockResolv
+edValueOnce({ ok[33m:[39m 
+[36mfalse[39m[33m,[39m json[33m:[39m 
+[36masync[39m () [33m=>[39m ({}) 
+})[33m;[39m
+     [90m 86 |[39m         render([33m<[
+39m[33mQuotationFeedbackPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 87 |[39m     
+    [36mawait[39m waitFor(() [33m=>[39m 
+expect(screen[33m.[39mgetByText([32m'Quot
+ation not found'[39m))[33m.[39mtoBeInTheD
+ocument())[33m;[39m
+     [90m    |[39m                      
+[31m[1m^[22m[39m
+     [90m 88 |[39m     })[33m;[39m
+     [90m 89 |[39m })[33m;[39m
+     [90m 90 |[39m[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(full-
+width-pages)../../../../../../../quotation-f
+eedback/__tests__/QuotationFeedbackPage.test
+.tsx:87:22)
+
+
+Test Suites: 6 failed, 44 passed, 50 total
+Tests:       8 failed, 228 passed, 236 total
+Snapshots:   0 total
+Time:        38.869 s
+Ran all test suites.
+Force exiting Jest: Have you considered 
+using `--detectOpenHandles` to detect async 
+operations that kept running after all 
+tests finished?
