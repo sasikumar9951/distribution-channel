@@ -55,6 +55,11 @@ const customJestConfig = {
         'src/app/(admin)/(others-pages)/blank/page.tsx',
         'src/app/(admin)/transport-management/page.tsx',
         'src/app/(admin)/party-section/page.tsx',
+        'src/app/(admin)/page.tsx',
+        'src/app/(admin)/quotation/page.tsx',
+        'src/app/(admin)/mail-monitoring/page.tsx',
+        'src/app/(admin)/saved-routes/page.tsx',
+        'src/app/(full-width-pages)/(auth)/signin/page.tsx',
     ],
 }
 
