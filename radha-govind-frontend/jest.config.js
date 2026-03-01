@@ -69,8 +69,25 @@ const customJestConfig = {
         // --- Auth / full-width pages ---
         'src/app/(full-width-pages)/(auth)/signin/page.tsx',
         'src/app/(full-width-pages)/quotation-feedback/page.tsx',
+        'src/app/(full-width-pages)/(error-pages)/error-404/page.tsx',
         // --- Share page ---
         'src/app/share/[token]/page.tsx',
+        // --- New page tests (batch 2) ---
+        'src/app/(admin)/quotation/[id]/page.tsx',
+        'src/app/(admin)/location-management/view-location/page.tsx',
+        'src/app/(admin)/location-management/add-location/page.tsx',
+        'src/app/(admin)/party-section/add-party/page.tsx',
+        'src/app/(admin)/transport-management/add-transport/page.tsx',
+        'src/app/(admin)/freight-management/page.tsx',
+        'src/app/(admin)/freight-management/add-freight/page.tsx',
+        'src/app/(admin)/(others-pages)/(forms)/form-elements/page.tsx',
+        'src/app/(admin)/(others-pages)/(tables)/basic-tables/page.tsx',
+        // --- Auth components ---
+        'src/components/auth/SignInForm.tsx',
+        // --- Header components ---
+        'src/components/header/NotificationDropdown.tsx',
+        // --- Common components ---
+        'src/components/common/NotFoundContent.tsx',
     ],
 }
 
