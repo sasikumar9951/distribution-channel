@@ -21,11 +21,15 @@ const customJestConfig = {
         'src/components/ui/loader/Loader.tsx',
         'src/components/ui/dropdown/Dropdown.tsx',
         'src/components/ui/dropdown/DropdownItem.tsx',
+        'src/components/ui/table/index.tsx',
+        'src/components/ui/modal/index.tsx',
         // --- Common components ---
         'src/components/common/ComponentCard.tsx',
         'src/components/common/PageBreadCrumb.tsx',
         'src/components/common/ThemeToggleButton.tsx',
+        'src/components/common/ThemeTogglerTwo.tsx',
         'src/components/common/ListSearch.tsx',
+        'src/components/common/ChartTab.tsx',
         // --- Form components ---
         'src/components/form/Label.tsx',
         'src/components/form/Select.tsx',
@@ -39,6 +43,8 @@ const customJestConfig = {
         'src/components/form/switch/Switch.tsx',
         // --- Table components ---
         'src/components/tables/Pagination.tsx',
+        // --- Header components ---
+        'src/components/header/UserDropdown.tsx',
         // --- Context ---
         'src/context/SidebarContext.tsx',
         'src/context/ThemeContext.tsx',
@@ -47,6 +53,8 @@ const customJestConfig = {
         'src/hooks/useGoBack.ts',
         // --- Pages ---
         'src/app/(admin)/(others-pages)/blank/page.tsx',
+        'src/app/(admin)/transport-management/page.tsx',
+        'src/app/(admin)/party-section/page.tsx',
     ],
 }
 
