@@ -180,5 +180,15 @@ describe("tokens utility", () => {
             expect(result.hasToken).toBe(true);
             expect(result.status).toBe("sent");
         });
+
+        test("getTokenStatus should handle missing expiration", async () => {
+            const mockRecipient = {
+                id: 1,
+                feedback_token_expires: null,
+            };
+            mockPool.query.mockResolvedValueOnce({ rows: [mockRecipient] });
+            const result = await getTokenStatus(1, mockPool);
+            expect(result.tokenExpired).toBeNull();
+        });
     });
 });

@@ -106,7 +106,7 @@ async function processSingleMessage(item, pool) {
   if (parsed) {
     subject = parsed.subject;
   } else if (header) {
-    subject = header.body.subject;
+    subject = Array.isArray(header.body.subject) ? header.body.subject[0] : header.body.subject;
   }
 
   const messageId = parsed ? parsed.messageId : null;

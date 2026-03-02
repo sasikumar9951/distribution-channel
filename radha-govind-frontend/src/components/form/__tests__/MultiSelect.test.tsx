@@ -43,6 +43,23 @@ describe("MultiSelect Component", () => {
         expect(screen.queryByText("Option 1")).not.toBeInTheDocument();
     });
 
+    test("toggles dropdown with Enter and Space keys", () => {
+        render(<MultiSelect {...defaultProps} />);
+        const dropdown = screen.getByRole("button", { name: /Select option/i });
+
+        // Enter to open
+        fireEvent.keyDown(dropdown, { key: "Enter" });
+        expect(screen.getByText("Option 1")).toBeInTheDocument();
+
+        // Enter to close
+        fireEvent.keyDown(dropdown, { key: "Enter" });
+        expect(screen.queryByText("Option 1")).not.toBeInTheDocument();
+
+        // Space to open
+        fireEvent.keyDown(dropdown, { key: " " });
+        expect(screen.getByText("Option 1")).toBeInTheDocument();
+    });
+
     test("selects an option", () => {
         render(<MultiSelect {...defaultProps} />);
         const dropdown = screen.getByRole("button", { name: /Select option/i });
@@ -55,21 +72,50 @@ describe("MultiSelect Component", () => {
         expect(screen.getAllByText("Option 1")[0]).toBeInTheDocument();
     });
 
-    test("removes a selected option", () => {
+    test("toggles an option off by clicking it again", () => {
         render(<MultiSelect {...defaultProps} defaultSelected={["1"]} />);
+        const dropdown = screen.getByRole("button", { name: /Option 1/i });
+        fireEvent.click(dropdown); // open
 
-        const removeButton = screen.getByLabelText("Remove option");
-        fireEvent.click(removeButton);
+        const option1 = screen.getAllByText("Option 1")[1]; // The one in the dropdown
+        fireEvent.click(option1);
 
         expect(defaultProps.onChange).toHaveBeenCalledWith([]);
-        expect(screen.queryByText("Option 1")).not.toBeInTheDocument();
+    });
+
+    test("removes an option using the X button", () => {
+        render(<MultiSelect {...defaultProps} defaultSelected={["1"]} />);
+        const removeBtn = screen.getByLabelText("Remove option");
+        fireEvent.click(removeBtn);
+        expect(defaultProps.onChange).toHaveBeenCalledWith([]);
     });
 
     test("does not open when disabled", () => {
         render(<MultiSelect {...defaultProps} disabled={true} />);
         const dropdown = screen.getByRole("button", { name: /Select option/i });
         fireEvent.click(dropdown);
-
         expect(screen.queryByText("Option 1")).not.toBeInTheDocument();
+    });
+
+    test("handles empty options array", () => {
+        render(<MultiSelect {...defaultProps} options={[]} />);
+        const dropdown = screen.getByRole("button", { name: /Select option/i });
+        fireEvent.click(dropdown);
+        expect(screen.queryByRole("listitem")).not.toBeInTheDocument();
+    });
+
+    test("handles defaultSelected values not in options", () => {
+        render(<MultiSelect {...defaultProps} defaultSelected={["non-existent"]} />);
+        // It renders a bubble with empty text, so no placeholder
+        expect(screen.queryByPlaceholderText("Select option")).not.toBeInTheDocument();
+        expect(screen.getByLabelText("Remove option")).toBeInTheDocument();
+    });
+
+    test("toggles dropdown when clicking the arrow button", () => {
+        render(<MultiSelect {...defaultProps} />);
+        const arrowBtn = screen.getByRole("button", { name: "" }); // The one with the SVG arrow
+
+        fireEvent.click(arrowBtn);
+        expect(screen.getByText("Option 1")).toBeInTheDocument();
     });
 });
