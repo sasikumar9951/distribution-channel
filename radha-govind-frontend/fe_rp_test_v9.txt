@@ -1,0 +1,870 @@
+﻿
+> free-nextjs-admin-dashboard@2.0.2 test
+> jest --coverage --passWithNoTests RoutePlanningPage.test.tsx
+
+node.exe : FAIL src/app/(admin)/route-planni
+ng/__tests__/RoutePlanningPage.test.tsx
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: 
+(    FAIL 
+src/app/(a...ngPage.test.tsx:String)     
+[], RemoteException
+    + FullyQualifiedErrorId : 
+NativeCommandEr    ror
+ 
+  Route Planning Page
+    ΓêÜ renders basics and loads products 
+(66 ms)
+    ΓêÜ calculates route successfully with 
+all summary data (61 ms)
+    ΓêÜ handles geocoding retry on 
+ZERO_RESULTS (32 ms)
+    ΓêÜ handles manufacturer search from 
+History (46 ms)
+    ΓêÜ handles manufacturer search from DB 
+(28 ms)
+    ├ù handles Google Places fallback for 
+manufacturers (3061 ms)
+    ΓêÜ saves route via modal and creates 
+quote (323 ms)
+    ΓêÜ handles API failures for products 
+and cost (71 ms)
+    ΓêÜ handles various route errors (138 
+ms)
+    ΓêÜ handles geocode failure in 
+handleZeroResultsError (63 ms)
+    ├ù handles empty waypoint and removal 
+(57 ms)
+    ΓêÜ clears all data (46 ms)
+
+  ΓùÅ Route Planning Page ΓÇ║ handles 
+Google Places fallback for manufacturers
+
+    Unable to find an element with the 
+text: /Supply Points \(Google Maps\)/. This 
+could be because the text is broken up by 
+multiple elements. In this case, you can 
+provide a function for your text matcher to 
+make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mRoute Planning & Cost[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"fixed 
+top-4 right-4 z-50 space-y-2 max-w-md"[39m
+          [36m>[39m
+            [36m<div[39m
+              
+[33mclass[39m=[32m"bg-green-50 
+dark:bg-green-900/30 border-green-200 
+dark:border-green-800 border rounded-lg p-4 
+flex items-start gap-3 animate-in fade-in 
+slide-in-from-top-2"[39m
+            [36m>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"mt-0.5"[39m
+              [36m>[39m
+                [36m<span>[39m
+                  [0mcheck[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"flex-1"[39m
+              [36m>[39m
+                [36m<p[39m
+                  
+[33mclass[39m=[32m"text-green-800 
+dark:text-green-300 text-sm 
+font-medium"[39m
+                [36m>[39m
+                  [0mRoute calculated 
+successfully![0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                
+[33mclass[39m=[32m"text-gray-400 
+hover:text-gray-600 
+dark:hover:text-gray-300"[39m
+              [36m>[39m
+                [36m<span[39m
+                  
+[33mdata-testid[39m=[32m"icon-x"[39m
+                [36m>[39m
+                  [0mx[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            
+[33mclass[39m=[32m"space-y-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex 
+items-center justify-between"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h1[39m
+                  
+[33mclass[39m=[32m"text-3xl font-bold 
+text-gray-900 dark:text-white"[39m
+                [36m>[39m
+                  [0mRoute Planning[0m
+                [36m</h1>[39m
+                [36m<p[39m
+                  
+[33mclass[39m=[32m"text-gray-600 
+dark:text-gray-400 mt-1"[39m
+                [36m>[39m
+                  [0mCalculate optimal 
+routes and predict costs[0m
+                [36m</p>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid 
+grid-cols-1 gap-6 lg:grid-cols-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"space-y-6"[39m
+              [36m>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"bg-white 
+dark:bg-gray-800 rounded-2xl shadow-sm 
+border border-gray-100 dark:border-gray-700 
+p-6 hover:shadow-md transition-shadow"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex items-center 
+gap-3 mb-6 pb-4 border-b border-gray-100 
+dark:border-gray-700"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"text-blue-600 
+dark:text-blue-400"[39m
+                    [36m>[39m
+                      [36m<span>[39m
+                        [0mpin[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                    [36m<h3[39m
+                      
+[33mclass[39m=[32m"text-lg font-semibold 
+text-gray-900 dark:text-white"[39m
+                    [36m>[39m
+                      [0mPlan Your 
+Route[0m
+                    [36m</h3>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"space-y-5"[39m
+                  [36m>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mOrigin (Your 
+Warehouse)[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mpin[0m
+                        [36m</span>[39m
+                        [36m<div>[39m
+                          [36m<input[39m
+                            
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                            
+[33mplaceholder[39m=[32m"Enter starting 
+location"[39m
+                            
+[33mtype[39m=[32m"text"[39m
+                          [36m/>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mDestination 
+(Customer)[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mpin[0m
+                        [36m</span>[39m
+                        [36m<div>[39m
+                          [36m<input[39m
+                            
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                            
+[33mplaceholder[39m=[32m"Enter 
+destination location"[39m
+                            
+[33mtype[39m=[32m"text"[39m
+                          [36m/>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mVehicle Type[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mtruck[0m
+                        [36m</span>[39m
+                        [36m<select[39m
+                          
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                        [36m>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"Standard Truck"[39m
+                          [36m>[39m
+                            [0mStandard 
+Truck[0m
+                          
+[36m</option>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"Container"[39m
+                          [36m>[39m
+                            
+[0mContainer[0m
+                          
+[36m</option>[39m
+                          [36m<option[39m
+              ...
+
+    [0m [90m 288 |[39m         
+})[33m;[39m
+     [90m 289 |[39m
+    [31m[1m>[22m[39m[90m 290 |[39m    
+     [36mawait[39m waitFor(() 
+[33m=>[39m {
+     [90m     |[39m                      
+[31m[1m^[22m[39m
+     [90m 291 |[39m             expect(scr
+een[33m.[39mgetByText([35m/Supply Points 
+\(Google Maps\)/[39m))[33m.[39mtoBeInTheD
+ocument()[33m;[39m
+     [90m 292 |[39m             expect(scr
+een[33m.[39mgetByText([32m'Google Plant'
+[39m))[33m.[39mtoBeInTheDocument()[33m;[
+39m
+     [90m 293 |[39m         }[33m,[39m 
+{ timeout[33m:[39m [35m3000[39m 
+})[33m;[39m[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\
+Downloads\distribution-channel-main (2)../..
+/../../../../../distribution-channel-main/Ra
+dha-Govind-Distribution/radha-govind-fronten
+d/node_modules/@testing-library/dom/dist/wai
+t-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../route-planning/__tests
+__/RoutePlanningPage.test.tsx:290:22)
+
+  ΓùÅ Route Planning Page ΓÇ║ handles empty 
+waypoint and removal
+
+    TestingLibraryElementError: Unable to 
+find an element with the placeholder text 
+of: Waypoint address
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mRoute Planning & Cost[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"fixed 
+top-4 right-4 z-50 space-y-2 max-w-md"[39m
+          [36m/>[39m
+          [36m<div[39m
+            
+[33mclass[39m=[32m"space-y-6"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex 
+items-center justify-between"[39m
+            [36m>[39m
+              [36m<div>[39m
+                [36m<h1[39m
+                  
+[33mclass[39m=[32m"text-3xl font-bold 
+text-gray-900 dark:text-white"[39m
+                [36m>[39m
+                  [0mRoute Planning[0m
+                [36m</h1>[39m
+                [36m<p[39m
+                  
+[33mclass[39m=[32m"text-gray-600 
+dark:text-gray-400 mt-1"[39m
+                [36m>[39m
+                  [0mCalculate optimal 
+routes and predict costs[0m
+                [36m</p>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"grid 
+grid-cols-1 gap-6 lg:grid-cols-3"[39m
+            [36m>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"space-y-6"[39m
+              [36m>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"bg-white 
+dark:bg-gray-800 rounded-2xl shadow-sm 
+border border-gray-100 dark:border-gray-700 
+p-6 hover:shadow-md transition-shadow"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex items-center 
+gap-3 mb-6 pb-4 border-b border-gray-100 
+dark:border-gray-700"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"text-blue-600 
+dark:text-blue-400"[39m
+                    [36m>[39m
+                      [36m<span>[39m
+                        [0mpin[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                    [36m<h3[39m
+                      
+[33mclass[39m=[32m"text-lg font-semibold 
+text-gray-900 dark:text-white"[39m
+                    [36m>[39m
+                      [0mPlan Your 
+Route[0m
+                    [36m</h3>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"space-y-5"[39m
+                  [36m>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mOrigin (Your 
+Warehouse)[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mpin[0m
+                        [36m</span>[39m
+                        [36m<div>[39m
+                          [36m<input[39m
+                            
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                            
+[33mplaceholder[39m=[32m"Enter starting 
+location"[39m
+                            
+[33mtype[39m=[32m"text"[39m
+                          [36m/>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mDestination 
+(Customer)[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mpin[0m
+                        [36m</span>[39m
+                        [36m<div>[39m
+                          [36m<input[39m
+                            
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                            
+[33mplaceholder[39m=[32m"Enter 
+destination location"[39m
+                            
+[33mtype[39m=[32m"text"[39m
+                          [36m/>[39m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mVehicle Type[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mtruck[0m
+                        [36m</span>[39m
+                        [36m<select[39m
+                          
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                        [36m>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"Standard Truck"[39m
+                          [36m>[39m
+                            [0mStandard 
+Truck[0m
+                          
+[36m</option>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"Container"[39m
+                          [36m>[39m
+                            
+[0mContainer[0m
+                          
+[36m</option>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"Trailer"[39m
+                          [36m>[39m
+                            [0mTrailer[0m
+                          
+[36m</option>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"Mini Truck"[39m
+                          [36m>[39m
+                            [0mMini 
+Truck[0m
+                          
+[36m</option>[39m
+                        [36m</select>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mProduct to 
+Transport[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"relative"[39m
+                      [36m>[39m
+                        [36m<span>[39m
+                          [0mpkg[0m
+                        [36m</span>[39m
+                        [36m<select[39m
+                          
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                        [36m>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m""[39m
+                          [36m>[39m
+                            [0m-- Select a 
+Product --[0m
+                          
+[36m</option>[39m
+                          [36m<option[39m
+                            
+[33mvalue[39m=[32m"1"[39m
+                          [36m>[39m
+                            [0mProduct 
+1[0m
+                            [0m [0m
+                          
+[36m</option>[39m
+                        [36m</select>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div>[39m
+                      [36m<label>[39m
+                        [0mWaypoints 
+(Optional)[0m
+                      [36m</label>[39m
+                      [36m<div[39m
+                        
+[33mclass[39m=[32m"space-y-2"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          
+[33mclass[39m=[32m"flex gap-2"[39m
+                        [36m>[39m
+                          [36m<div[39m
+                            
+[33mclass[39m=[32m"relative flex-1"[39m
+                          [36m>[39m
+                            [36m<span>[39m
+                              [0mpin[0m
+                            
+[36m</span>[39m
+                            [36m<div>[39m
+                              
+[36m<input[39m
+                                
+[33mclass[39m=[32m"w-full rounded-xl 
+border border-gray-200 bg-white py-3 px-5 
+pl-12 text-gray-900 outline-none transition 
+focus:border-blue-500 focus:ring-2 
+focus:ring-blue-500/20 
+active:border-blue-500 
+disabled:cursor-default 
+disabled:bg-gray-100 dark:border-gray-600 
+dark:bg-gray-700 dark:text-white 
+dark:focus:border-blue-400 
+dark:focus:ring-blue-400/20"[39m
+                                
+[33mplaceholder[39m=[32m"Waypoint 1"[39m
+                                
+[33mtype[39m=[32m"text"[39m
+                                
+[33mvalue[39m=[32m""[39m
+                              [36m/>[39m
+                            [36m</div>[39m
+                          [36m</div>[39m
+                          [36m<button[39m
+                            
+[33mclass[39m=[32m"px-3 py-3 rounded-xl 
+bg-red-50 dark:bg-red-900/20 text-red-600 
+dark:text-red-400 hover:bg-red-100 
+dark:hover:bg-red-900/30 
+transition-colors"[39m
+                            
+[33mtype[39m=[32m"button"[39m
+                          [36m>[39m
+                            [36m<span[39m
+                              
+[33mdata-testid[39m=[32m"icon-x"[39m
+                            [36m>[39m
+                              [0mx[0m
+                            
+[36m</span>[39m
+                          
+[36m</button>[39m
+                        [36m</div>[39m
+                        [36m<button[39m
+                          
+[33mclass[39m=[32m"w-full px-4 py-3 
+rounded-xl bg-blue-50 dark:bg-blue-900/20 
+text-blue-600 dark:text-blue-400 
+hover:bg-blue-100 dark:hover:bg-blue-900/30 
+transition-colors font-medium text-sm"[39m
+                          
+[33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [0m+ Add 
+Waypoint[0m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"flex gap-3 pt-2"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"flex-1 bg-blue-600 
+text-white hover:bg-blue-700 rounded-xl 
+py-3 font-semibold transition-all"[39m
+                      [36m>[39m
+                        [0mCalculate 
+Route[0m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        
+[33mclass[39m=[32m"flex-1 bg-gray-200 
+dark:bg-gray-700 text-gray-900 
+dark:text-white hover:bg-gray-300 
+dark:hover:bg-gray-600 rounded-xl py-3 
+font-semibold transition-all"[39m
+                      [36m>[39m
+                        [0mClear[0m
+                      [36m</button>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"lg:col-span-2"[39m
+              [36m>[39m
+                [36m<div[39m
+                  
+[33mclass[39m=[32m"bg-white 
+dark:bg-gray-800 rounded-2xl shadow-sm 
+border border-gray-100 dark:border-gray-700 
+p-6 hover:shadow-md transition-shadow"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"flex items-center 
+gap-3 mb-6 pb-4 border-b border-gray-100 
+dark:border-gray-700"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      
+[33mclass[39m=[32m"text-blue-600 
+dark:text-blue-400"[39m
+                    [36m>[39m
+                      [36m<span>[39m
+                        [0mpin[0m
+                      [36m</span>[39m
+                    [36m</div>[39m
+                    [36m<h3[39m
+                      
+[33mclass[39m=[32m"text-lg font-semibold 
+text-gray-900 dark:text-white"[39m
+                    [36m>[39m
+                      [0mMap View[0m
+                    [36m</h3>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    
+[33mclass[39m=[32m"h-[600px] w-full 
+rounded-2xl overflow-hidden shadow-lg"[39m
+                  [36m>[39m
+                    [36m<div[39m
+                      
+[33mdata-testid[39m=[32m"google-map"[39m
+                    [36m/>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+    [0m [90m 402 |[39m
+     [90m 403 |[39m         fireEvent[33m
+.[39mclick(screen[33m.[39mgetByText([32m
+'+ Add Waypoint'[39m))[33m;[39m
+    [31m[1m>[22m[39m[90m 404 |[39m    
+     [36mconst[39m wpInputs [33m=[39m sc
+reen[33m.[39mgetAllByPlaceholderText([32m
+'Waypoint address'[39m)[33m;[39m
+     [90m     |[39m                       
+          [31m[1m^[22m[39m
+     [90m 405 |[39m         fireEvent[33m
+.[39mchange(wpInputs[[35m0[39m][33m,[39
+m { target[33m:[39m { value[33m:[39m 
+[32m'Test Waypoint'[39m } })[33m;[39m
+     [90m 406 |[39m
+     [90m 407 |[39m         
+[36mconst[39m removeBtns [33m=[39m scree
+n[33m.[39mgetAllByTestId([32m'icon-x'[39
+m)[33m;[39m[0m
+
+      at Object.getElementError (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main 
+(2)../../../../../../../distribution-channel
+-main/Radha-Govind-Distribution/radha-govind
+-frontend/node_modules/@testing-library/dom/
+dist/config.js:37:19)
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:76
+:38
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/@
+testing-library/dom/dist/query-helpers.js:10
+9:15
+      at Object.getAllByPlaceholderText (C:\
+Users\SASIKUMAR\Downloads\distribution-chann
+el-main (2)\distribution-channel-main\Radha-
+Govind-Distribution\radha-govind-frontend\sr
+c\app\(admin)../../../../../../../route-plan
+ning/__tests__/RoutePlanningPage.test.tsx:40
+4:33)
+
+---------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------
+File                                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                   
+---------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------
+All files                                    |   21.37 |    18.25 |   14.94 |   21.79 |                                                                                                                                                     
+ app/(admin)/freight-management/view-freight |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-328                                                                                                                                               
+ app/(admin)/location-management             |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-184                                                                                                                                               
+ app/(admin)/master-database                 |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-124                                                                                                                                               
+ app/(admin)/master-database/products        |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-623                                                                                                                                               
+ app/(admin)/route-planning                  |   79.04 |    70.62 |   57.53 |   81.62 |                                                                                                                                                     
+  page.tsx                                   |   79.04 |    70.62 |   57.53 |   81.62 | 178-179,199,205-209,226-227,288,314,375,412-414,421-423,438-440,453-457,542-543,573-574,593-594,604,617-621,628-629,658-736,761-768,870-872,918-993 
+ app/share/[token]                           |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-44                                                                                                                                                
+ components/auth                             |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  SignInForm.tsx                             |       0 |        0 |       0 |       0 | 2-86                                                                                                                                                
+ components/common                           |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  ChartTab.tsx                               |       0 |        0 |       0 |       0 | 1-45                                                                                                                                                
+  ComponentCard.tsx                          |       0 |        0 |       0 |       0 | 1-40                                                                                                                                                
+  ListSearch.tsx                             |       0 |        0 |       0 |       0 | 1-22                                                                                                                                                
+  NotFoundContent.tsx                        |       0 |        0 |       0 |       0 | 1-10                                                                                                                                                
+  PageBreadCrumb.tsx                         |       0 |      100 |       0 |       0 | 1-51                                                                                                                                                
+  ThemeToggleButton.tsx                      |       0 |      100 |       0 |       0 | 1-5                                                                                                                                                 
+  ThemeTogglerTwo.tsx                        |       0 |      100 |       0 |       0 | 2-6                                                                                                                                                 
+ components/form                             |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Form.tsx                                   |       0 |      100 |       0 |       0 | 1-23                                                                                                                                                
+  Label.tsx                                  |       0 |      100 |       0 |       0 | 1-27                                                                                                                                                
+  MultiSelect.tsx                            |       0 |        0 |       0 |       0 | 1-184                                                                                                                                               
+  Select.tsx                                 |       0 |        0 |       0 |       0 | 1-75                                                                                                                                                
+  date-picker.tsx                            |       0 |        0 |       0 |       0 | 1-38                                                                                                                                                
+ components/form/group-input                 |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  PhoneInput.tsx                             |       0 |        0 |       0 |       0 | 2-141                                                                                                                                               
+ components/form/input                       |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Checkbox.tsx                               |       0 |        0 |       0 |       0 | 12-82                                                                                                                                               
+  FileInput.tsx                              |       0 |      100 |       0 |       0 | 1-18                                                                                                                                                
+  InputField.tsx                             |       0 |        0 |       0 |       0 | 1-89                                                                                                                                                
+  Radio.tsx                                  |       0 |        0 |       0 |       0 | 1-65                                                                                                                                                
+  RadioSm.tsx                                |       0 |        0 |       0 |       0 | 1-59                                                                                                                                                
+  TextArea.tsx                               |       0 |        0 |       0 |       0 | 1-65                                                                                                                                                
+ components/form/switch                      |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Switch.tsx                                 |       0 |        0 |       0 |       0 | 2-74                                                                                                                                                
+ components/header                           |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  NotificationDropdown.tsx                   |       0 |        0 |       0 |       0 | 2-21                                                                                                                                                
+  UserDropdown.tsx                           |       0 |        0 |       0 |       0 | 2-32                                                                                                                                                
+ components/tables                           |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  BasicTableOne.tsx                          |       0 |        0 |       0 |       0 | 3-226                                                                                                                                               
+  Pagination.tsx                             |       0 |        0 |       0 |       0 | 7-54                                                                                                                                                
+ components/ui/alert                         |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Alert.tsx                                  |       0 |        0 |       0 |       0 | 1-145                                                                                                                                               
+ components/ui/avatar                        |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Avatar.tsx                                 |       0 |        0 |       0 |       0 | 1-65                                                                                                                                                
+  AvatarText.tsx                             |       0 |        0 |       0 |       0 | 1-47                                                                                                                                                
+ components/ui/badge                         |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Badge.tsx                                  |       0 |        0 |       0 |       0 | 1-79                                                                                                                                                
+ components/ui/button                        |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Button.tsx                                 |       0 |        0 |       0 |       0 | 1-54                                                                                                                                                
+ components/ui/dropdown                      |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Dropdown.tsx                               |       0 |        0 |       0 |       0 | 3-38                                                                                                                                                
+  DropdownItem.tsx                           |       0 |        0 |       0 |       0 | 2-33                                                                                                                                                
+ components/ui/loader                        |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  Loader.tsx                                 |       0 |        0 |       0 |       0 | 1-24                                                                                                                                                
+ components/ui/modal                         |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  index.tsx                                  |       0 |        0 |       0 |       0 | 2-53                                                                                                                                                
+ components/ui/table                         |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  index.tsx                                  |       0 |        0 |       0 |       0 | 1-64                                                                                                                                                
+ context                                     |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  SidebarContext.tsx                         |       0 |        0 |       0 |       0 | 2-67                                                                                                                                                
+  ThemeContext.tsx                           |       0 |        0 |       0 |       0 | 4-62                                                                                                                                                
+ hooks                                       |       0 |        0 |       0 |       0 |                                                                                                                                                     
+  useGoBack.ts                               |       0 |        0 |       0 |       0 | 1-17                                                                                                                                                
+  useModal.ts                                |       0 |        0 |       0 |       0 | 2-11                                                                                                                                                
+---------------------------------------------|---------|----------|---------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 10 passed, 12 total
+Snapshots:   0 total
+Time:        8.442 s
+Ran all test suites matching 
+RoutePlanningPage.test.tsx.
