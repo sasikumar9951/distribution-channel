@@ -196,4 +196,54 @@ describe('Mail Monitor Routes', () => {
             }));
         });
     });
+
+    describe('IMAP Connection Edge Cases', () => {
+        it('should handle self-signed certificate if allowed', async () => {
+            process.env.IMAP_ALLOW_SELF_SIGNED = 'true';
+            const selfSignedError = new Error('self-signed certificate');
+            selfSignedError.code = 'DEPTH_ZERO_SELF_SIGNED_CERT';
+
+            mockImap.connect
+                .mockRejectedValueOnce(selfSignedError)
+                .mockResolvedValueOnce(mockConnection);
+
+            await pollImap(mockPool);
+
+            expect(mockImap.connect).toHaveBeenCalledTimes(2);
+            expect(mockImap.connect).toHaveBeenLastCalledWith(expect.objectContaining({
+                imap: expect.objectContaining({
+                    tlsOptions: expect.objectContaining({ rejectUnauthorized: false })
+                })
+            }));
+        });
+
+        it('should skip polling if IMAP is not configured', async () => {
+            process.env.IMAP_HOST = '';
+            process.env.IMAP_USER = '';
+            process.env.IMAP_PASS = '';
+            process.env.GMAIL_CLIENT_ID = '';
+
+            await pollImap(mockPool);
+
+            expect(mockImap.connect).not.toHaveBeenCalled();
+        });
+    });
+
+    describe('Message Processing Edge Cases', () => {
+        it('should handle message parsing failure gracefully', async () => {
+            mockSimpleParser.mockRejectedValueOnce(new Error('Parse fail'));
+
+            mockConnection.search.mockResolvedValueOnce([{
+                parts: [{ which: 'TEXT', body: 'raw' }],
+                attributes: {}
+            }]);
+
+            const response = await request(app).post('/api/mail-monitor/poll');
+            expect(response.status).toBe(200);
+            expect(mockPool.query).toHaveBeenCalledWith(
+                expect.stringContaining('INSERT INTO mail_replies'),
+                expect.arrayContaining(['raw'])
+            );
+        });
+    });
 });

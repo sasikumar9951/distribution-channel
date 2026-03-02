@@ -14,6 +14,11 @@ const customJestConfig = {
         // --- UI components ---
         'src/components/ui/alert/Alert.tsx',
         'src/components/ui/button/Button.tsx',
+        'src/components/tables/BasicTableOne.tsx',
+        'src/components/form/date-picker.tsx',
+        'src/components/form/MultiSelect.tsx',
+        'src/components/form/group-input/PhoneInput.tsx',
+        'src/components/ui/badge/Badge.tsx',
         'src/components/ui/badge/Badge.tsx',
         'src/components/ui/avatar/Avatar.tsx',
         'src/components/ui/avatar/AvatarText.tsx',

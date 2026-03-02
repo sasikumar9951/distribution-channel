@@ -57,8 +57,21 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
 
       <div className="relative z-20 inline-block w-full">
         <div className="relative flex flex-col items-center">
-          <button type="button" onClick={toggleDropdown} aria-expanded={isOpen} aria-controls="dropdown-options" className="w-full text-left appearance-none bg-transparent outline-none border-0 p-0 m-0">
-            <div className="mb-2 flex h-11 rounded-lg border border-gray-300 py-1.5 pl-3 pr-3 shadow-theme-xs outline-hidden transition focus:border-brand-300 focus:shadow-focus-ring dark:border-gray-700 dark:bg-gray-900 dark:focus:border-brand-300">
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={toggleDropdown}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                toggleDropdown();
+              }
+            }}
+            aria-expanded={isOpen}
+            aria-controls="dropdown-options"
+            className="w-full text-left appearance-none bg-transparent outline-none border-0 p-0 m-0 cursor-pointer"
+          >
+            <div className="mb-2 flex h-11 rounded-lg border border-gray-300 py-1.5 pl-3 pr-3 shadow-theme-xs outline-hidden transition focus-within:border-brand-300 focus-within:shadow-focus-ring dark:border-gray-700 dark:bg-gray-900 dark:focus-within:border-brand-300">
               <div className="flex flex-wrap flex-auto gap-2">
                 {selectedValuesText.length > 0 ? (
                   selectedValuesText.map((text, index) => (
@@ -128,7 +141,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                 </button>
               </div>
             </div>
-          </button>
+          </div>
 
           {isOpen && (
             <div
