@@ -59,7 +59,7 @@ const customJestConfig = {
         'src/app/(admin)/(others-pages)/blank/page.tsx',
         'src/app/(admin)/page.tsx',
         'src/app/(admin)/transport-management/page.tsx',
-        'src/app/(admin)/transport-management/view-transport/page.tsx',
+        'src/app/**/transport-management/view-transport/page.tsx',
         'src/app/(admin)/party-section/page.tsx',
         'src/app/(admin)/party-section/view-party/page.tsx',
         'src/app/(admin)/quotation/page.tsx',
@@ -79,7 +79,7 @@ const customJestConfig = {
         'src/app/share/[token]/page.tsx',
         // --- New page tests (batch 2) ---
         'src/app/(admin)/quotation/[id]/page.tsx',
-        'src/app/(admin)/location-management/view-location/page.tsx',
+        'src/app/**/location-management/view-location/page.tsx',
         'src/app/(admin)/location-management/add-location/page.tsx',
         'src/app/(admin)/party-section/add-party/page.tsx',
         'src/app/(admin)/transport-management/add-transport/page.tsx',
