@@ -118,6 +118,59 @@ describe('Master-Data routes', () => {
             expect(response.status).toBe(200);
         });
 
+        it('should upload plant data successfully', async () => {
+            mockLoad.mockResolvedValue({});
+            mockEachRow.mockImplementation((cb) => {
+                cb({
+                    eachCell: (cellCb) => {
+                        cellCb({ value: 'Plant A' }, 1);
+                        cellCb({ value: 'Party X' }, 2);
+                    }
+                }, 2);
+            });
+            mockGetRow.mockReturnValue({
+                getCell: jest.fn((col) => ({ value: col === 1 ? 'name' : 'party' }))
+            });
+
+            const response = await request(app)
+                .post('/api/master-data/upload')
+                .field('tableType', 'plant')
+                .attach('file', Buffer.from('excel'), 'test.xlsx');
+
+            expect(response.status).toBe(200);
+        });
+
+        it('should upload transport data successfully', async () => {
+            mockLoad.mockResolvedValue({});
+            mockEachRow.mockImplementation((cb) => {
+                cb({
+                    eachCell: (cellCb) => {
+                        cellCb({ value: 'Transport A' }, 1);
+                    }
+                }, 2);
+            });
+            mockGetRow.mockReturnValue({
+                getCell: jest.fn((col) => ({ value: 'tname' }))
+            });
+
+            const response = await request(app)
+                .post('/api/master-data/upload')
+                .field('tableType', 'transport')
+                .attach('file', Buffer.from('excel'), 'test.xlsx');
+
+            expect(response.status).toBe(200);
+        });
+
+        it('should handle general processing error during upload', async () => {
+            mockLoad.mockRejectedValueOnce(new Error('Process Error'));
+            const response = await request(app)
+                .post('/api/master-data/upload')
+                .field('tableType', 'party')
+                .attach('file', Buffer.from('excel'), 'test.xlsx');
+            expect(response.status).toBe(500);
+            expect(response.body.error).toBe('Server Processing Error');
+        });
+
         it('should rollback on DB error during upload', async () => {
             mockLoad.mockResolvedValue({});
             mockEachRow.mockImplementation((cb) => {
@@ -162,9 +215,21 @@ describe('Master-Data routes', () => {
             expect(response.text).toContain('Example');
         });
 
+        it('should return 400 if table is missing in download', async () => {
+            const response = await request(app).get('/api/master-data/download');
+            expect(response.status).toBe(400);
+        });
+
         it('should fail download CSV on invalid table', async () => {
             const response = await request(app).get('/api/master-data/download?table=invalid');
             expect(response.status).toBe(400);
+        });
+
+        it('should return empty data if no rows found in download', async () => {
+            mockClient.query.mockResolvedValueOnce({ rows: [] });
+            const response = await request(app).get('/api/master-data/download?table=party');
+            expect(response.status).toBe(200);
+            expect(response.body.data).toEqual([]);
         });
 
         it('should handle CSV download error', async () => {
@@ -175,16 +240,25 @@ describe('Master-Data routes', () => {
     });
 
     describe('GET /api/master-data/download-excel/:table', () => {
-        it('should download an Excel XLSX buffer successfully', async () => {
-            mockClient.query.mockResolvedValueOnce({
-                rows: [{ id: 1, pname: 'Example' }]
+        const tables = ['freight', 'party', 'plant', 'transport', 'products'];
+
+        tables.forEach(table => {
+            it(`should download an Excel XLSX buffer for ${table} successfully`, async () => {
+                mockClient.query.mockResolvedValueOnce({
+                    rows: [{ id: 1, name: 'Example' }]
+                });
+                mockWriteBuffer.mockResolvedValue(Buffer.from('excel data'));
+
+                const response = await request(app).get(`/api/master-data/download-excel/${table}`);
+
+                expect(response.status).toBe(200);
+                expect(response.headers['content-type']).toContain('spreadsheetml');
             });
-            mockWriteBuffer.mockResolvedValue(Buffer.from('excel data'));
+        });
 
-            const response = await request(app).get('/api/master-data/download-excel/party');
-
-            expect(response.status).toBe(200);
-            expect(response.headers['content-type']).toContain('spreadsheetml');
+        it('should return 400 for invalid table in Excel download', async () => {
+            const response = await request(app).get('/api/master-data/download-excel/invalid');
+            expect(response.status).toBe(400);
         });
 
         it('should handle Excel download error', async () => {

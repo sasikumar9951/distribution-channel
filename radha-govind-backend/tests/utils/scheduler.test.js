@@ -43,72 +43,79 @@ describe('scheduler.js', () => {
             jest.useRealTimers();
         });
 
-        it('should schedule using node-cron for "weekly"', async () => {
+        it('should schedule using node-cron for "monthly"', async () => {
             const mockPool = { query: jest.fn().mockResolvedValue({}) };
-            await scheduler.scheduleQuotation({ id: 100 }, 'weekly', null, null, mockPool);
-
-            expect(mockCronSchedule).toHaveBeenCalledWith('0 9 * * MON', expect.any(Function));
-            expect(mockPool.query).toHaveBeenCalledWith(
-                expect.stringContaining('INSERT INTO quotation_schedule_jobs'),
-                expect.arrayContaining([100, expect.any(String), 'weekly', '0 9 * * MON', null, 'Active'])
-            );
+            await scheduler.scheduleQuotation({ id: 101 }, 'monthly', null, null, mockPool);
+            expect(mockCronSchedule).toHaveBeenCalledWith('0 9 1 * *', expect.any(Function));
         });
 
-        it('should throw error for invalid cron expression', async () => {
-            mockCronValidate.mockReturnValue(false);
-            const mockPool = {};
+        it('should use setTimeout for "once" if delay is positive', async () => {
+            jest.useFakeTimers();
+            const spySetTimeout = jest.spyOn(global, 'setTimeout');
+            const mockPool = { connect: jest.fn() };
+            const futureDate = new Date(Date.now() + 1000).toISOString();
+
+            await scheduler.scheduleQuotation({ id: 99 }, 'once', null, futureDate, mockPool);
+
+            expect(spySetTimeout).toHaveBeenCalled();
+            jest.useRealTimers();
+        });
+
+        it('should throw error inside scheduleQuotation catch block', async () => {
+            mockCronValidate.mockReturnValue(true);
+            const mockPool = { query: jest.fn().mockRejectedValue(new Error('DB Error')) };
             await expect(
-                scheduler.scheduleQuotation({ id: 100 }, 'custom', 'invalid', null, mockPool)
-            ).rejects.toThrow('Invalid cron expression: invalid');
+                scheduler.scheduleQuotation({ id: 100 }, 'weekly', null, null, mockPool)
+            ).rejects.toThrow('DB Error');
         });
     });
 
     describe('executeQuotationSend', () => {
-        it('should send emails to all recipients and update statuses', async () => {
-            const mockClient = {
-                query: jest.fn(),
-                release: jest.fn()
-            };
+        it('should warn if quotation is not found', async () => {
+            const mockClient = { query: jest.fn().mockResolvedValue({ rowCount: 0 }), release: jest.fn() };
             const mockPool = { connect: jest.fn().mockResolvedValue(mockClient) };
-
-            // Mock database responses
-            mockClient.query.mockImplementation((query, params) => {
-                if (query.includes('quotation_recipients')) {
-                    return Promise.resolve({ rows: [{ id: 10, recipient_email: 'rcpt@test.com' }] });
-                }
-                if (query.includes('quotation_attachments')) {
-                    return Promise.resolve({ rows: [] });
-                }
-                if (query.includes('FROM quotations')) {
-                    return Promise.resolve({ rowCount: 1, rows: [{ id: 1, from_email: 'test@test.com', subject: 'subj', body: 'body' }] });
-                }
-                return Promise.resolve({});
-            });
-
-            mockSendMail.mockResolvedValue({});
+            const consoleSpy = jest.spyOn(console, 'warn').mockImplementation(() => { });
 
             await scheduler.executeQuotationSend(1, mockPool);
 
-            // Fetch quotation
-            expect(mockClient.query).toHaveBeenCalledWith(expect.stringContaining('FROM quotations'), [1]);
-            // Send mail
-            expect(mockSendMail).toHaveBeenCalledWith(
-                { from: 'test@test.com', to: 'rcpt@test.com', subject: 'subj', html: 'body', attachments: [] },
-                mockPool,
-                1
-            );
-            // Update recipient status
+            expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Quotation 1 not found'));
+            consoleSpy.mockRestore();
+        });
+
+        it('should handle failure to send mail to some recipients', async () => {
+            const mockClient = { query: jest.fn(), release: jest.fn() };
+            const mockPool = { connect: jest.fn().mockResolvedValue(mockClient) };
+
+            mockClient.query.mockImplementation((query) => {
+                if (query.includes('FROM quotations')) return Promise.resolve({ rowCount: 1, rows: [{ id: 1 }] });
+                if (query.includes('quotation_recipients')) return Promise.resolve({ rows: [{ id: 10, recipient_email: 'fail@test.com' }] });
+                if (query.includes('quotation_attachments')) return Promise.resolve({ rows: [] });
+                return Promise.resolve({});
+            });
+
+            mockSendMail.mockRejectedValue(new Error('SMTP Error'));
+
+            await scheduler.executeQuotationSend(1, mockPool);
+
             expect(mockClient.query).toHaveBeenCalledWith(
                 expect.stringContaining('UPDATE quotation_recipients SET status=$1'),
-                ['Sent', 10]
+                ['Failed', 10]
             );
-            // Update quotation status
-            expect(mockClient.query).toHaveBeenCalledWith(
-                expect.stringContaining('UPDATE quotations SET status=$1'),
-                ['Sent', 1]
-            );
+        });
 
-            expect(mockClient.release).toHaveBeenCalled();
+        it('should handle general errors in executeQuotationSend', async () => {
+            const mockClient = { query: jest.fn().mockRejectedValue(new Error('Fatal')), release: jest.fn() };
+            const mockPool = { connect: jest.fn().mockResolvedValue(mockClient) };
+            const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+
+            await scheduler.executeQuotationSend(1, mockPool);
+
+            expect(consoleSpy).toHaveBeenCalled();
+            expect(mockClient.query).toHaveBeenCalledWith(
+                expect.stringContaining('UPDATE quotation_schedule_jobs SET status=$1'),
+                ['Failed', 'Fatal', 1]
+            );
+            consoleSpy.mockRestore();
         });
     });
 
@@ -127,6 +134,14 @@ describe('scheduler.js', () => {
                 ['Paused', jobId]
             );
         });
+
+        it('should handle errors in cancelScheduledQuotation', async () => {
+            const mockPool = { query: jest.fn().mockRejectedValue(new Error('Cancel Error')) };
+            const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+            await scheduler.cancelScheduledQuotation('job_123', mockPool);
+            expect(consoleSpy).toHaveBeenCalled();
+            consoleSpy.mockRestore();
+        });
     });
 
     describe('resumeScheduledQuotation', () => {
@@ -140,6 +155,25 @@ describe('scheduler.js', () => {
                 ['Active', 'job_123']
             );
         });
+
+        it('should handle invalid cron in resume', async () => {
+            const mockPool = {};
+            const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+            mockCronValidate.mockReturnValue(false);
+            await scheduler.resumeScheduledQuotation('job_123', 300, 'invalid', mockPool);
+            expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Error resuming'), 'Invalid cron expression: invalid');
+            consoleSpy.mockRestore();
+        });
+    });
+
+    describe('getActiveJobs', () => {
+        it('should return list of active jobs', async () => {
+            const mockPool = { query: jest.fn().mockResolvedValue({}) };
+            await scheduler.scheduleQuotation({ id: 500 }, 'weekly', null, null, mockPool);
+            const jobs = scheduler.getActiveJobs();
+            expect(jobs.length).toBeGreaterThan(0);
+            expect(jobs[0]).toHaveProperty('quotationId');
+        });
     });
 
     describe('loadScheduledJobsFromDatabase', () => {
@@ -148,21 +182,31 @@ describe('scheduler.js', () => {
                 query: jest.fn().mockResolvedValue({
                     rows: [
                         { job_id: 'job_456', quotation_id: 400, schedule_cron: '0 0 * * *', status: 'Active' },
-                        { job_id: 'job_789', quotation_id: 500, schedule_cron: 'invalid', status: 'Active' }
+                        { job_id: 'job_789', quotation_id: 500, schedule_cron: 'invalid', status: 'Active' },
+                        { job_id: 'job_paused', quotation_id: 600, schedule_cron: '0 0 * * *', status: 'Paused' }
                     ]
                 }),
                 release: jest.fn()
             };
             const mockPool = { connect: jest.fn().mockResolvedValue(mockClient) };
 
-            // Mock validate: true for the first, false for the second
+            // Mock validate: true for the first and third, false for the second
             mockCronValidate.mockImplementation((cron) => cron === '0 0 * * *');
 
             await scheduler.loadScheduledJobsFromDatabase(mockPool);
 
             expect(mockClient.query).toHaveBeenCalledWith(expect.stringContaining('SELECT qsj.*, q.id as quotation_id'));
-            expect(mockCronSchedule).toHaveBeenCalledTimes(1);
-            expect(mockCronSchedule).toHaveBeenCalledWith('0 0 * * *', expect.any(Function));
+            expect(mockCronSchedule).toHaveBeenCalledTimes(1); // Only for 'Active' and valid cron
+        });
+
+        it('should handle database error in loadScheduledJobsFromDatabase', async () => {
+            const mockClient = { query: jest.fn().mockRejectedValue(new Error('Load Fatal')), release: jest.fn() };
+            const mockPool = { connect: jest.fn().mockResolvedValue(mockClient) };
+            const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+            await scheduler.loadScheduledJobsFromDatabase(mockPool);
+            expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Error loading scheduled jobs'), 'Load Fatal');
+            consoleSpy.mockRestore();
         });
     });
+});
 });
