@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1772550295849" clover="3.2.0">
-  <project timestamp="1772550295850" name="All files">
+<coverage generated="1772555946874" clover="3.2.0">
+  <project timestamp="1772555946874" name="All files">
     <metrics statements="470" coveredstatements="371" conditionals="263" coveredconditionals="199" methods="44" coveredmethods="35" elements="777" coveredelements="605" complexity="0" loc="470" ncloc="470" packages="1" files="1" classes="1"/>
     <file name="quotation.js" path="C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js">
       <metrics statements="470" coveredstatements="371" conditionals="263" coveredconditionals="199" methods="44" coveredmethods="35"/>
