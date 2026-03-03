@@ -89,6 +89,71 @@ describe('Party routes', () => {
         expect(response.body.items[0].name).toBe('GoogleParty');
     });
 
+    it('should handle error when fetching paginated party list', async () => {
+        mockClient.query.mockRejectedValueOnce(new Error('DB Error'));
+        const response = await request(app).get('/api/party?page=1');
+        expect(response.status).toBe(500);
+        expect(response.body.message).toBe('Failed to get party data!');
+    });
+
+    it('should return 400 if destination is missing for suggest-manufacturer', async () => {
+        const response = await request(app).get('/api/party/suggest-manufacturer');
+        expect(response.status).toBe(400);
+        expect(response.body.error).toBe('destination is required');
+    });
+
+    it('should suggest from master_data if party DB misses', async () => {
+        mockClient.query
+            .mockResolvedValueOnce({ rows: [] }) // history
+            .mockResolvedValueOnce({ rows: [] }) // party DB
+            .mockResolvedValueOnce({ rows: [{ count: '0' }] }) // count party DB
+            .mockResolvedValueOnce({ rows: [{ name: 'MDParty', address: 'MDAddr' }] }) // master_data
+            .mockResolvedValueOnce({ rows: [{ count: '1' }] }); // count master_data
+
+        const response = await request(app).get('/api/party/suggest-manufacturer?destination=salem&state=TN');
+
+        expect(response.status).toBe(200);
+        expect(response.body.source).toBe('database');
+        expect(response.body.items[0].name).toBe('MDParty');
+    });
+
+    it('should return 404 if no suggestions found and no API key', async () => {
+        delete process.env.GOOGLE_MAPS_API_KEY;
+        mockClient.query
+            .mockResolvedValueOnce({ rows: [] }) // history
+            .mockResolvedValueOnce({ rows: [] }) // party DB
+            .mockResolvedValueOnce({ rows: [{ count: '0' }] }) // count party DB
+            .mockResolvedValueOnce({ rows: [] }) // master_data
+            .mockResolvedValueOnce({ rows: [{ count: '0' }] }); // count master_data
+
+        const response = await request(app).get('/api/party/suggest-manufacturer?destination=nowhere');
+
+        expect(response.status).toBe(404);
+        expect(response.body.error).toContain('GOOGLE_MAPS_API_KEY not configured');
+    });
+
+    it('should return empty items if Google Places finds nothing', async () => {
+        mockClient.query
+            // Mock empty results for all DB queries
+            .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ count: '0' }] })
+            .mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [{ count: '0' }] });
+
+        axios.get.mockResolvedValueOnce({ data: { results: [] } });
+
+        const response = await request(app).get('/api/party/suggest-manufacturer?destination=nowhere');
+
+        expect(response.status).toBe(200);
+        expect(response.body.source).toBe('none');
+        expect(response.body.items).toHaveLength(0);
+    });
+
+    it('should handle general error during suggest-manufacturer', async () => {
+        mockClient.query.mockRejectedValueOnce(new Error('Suggest DB Fatal'));
+        const response = await request(app).get('/api/party/suggest-manufacturer?destination=fail');
+        expect(response.status).toBe(500);
+        expect(response.body.error).toBe('Suggestion search failed');
+    });
+
     it('should update party successfully', async () => {
         mockClient.query.mockResolvedValueOnce({
             rows: [{ id: 1, pname: 'Updated Party' }]
@@ -101,6 +166,18 @@ describe('Party routes', () => {
         expect(response.body.data.pname).toBe('Updated Party');
     });
 
+    it('should return 404 when updating non-existent party', async () => {
+        mockClient.query.mockResolvedValueOnce({ rows: [] });
+        const response = await request(app).put('/api/party/999').send({ pname: 'Updated Party' });
+        expect(response.status).toBe(404);
+    });
+
+    it('should handle error when updating party', async () => {
+        mockClient.query.mockRejectedValueOnce(new Error('Update failed'));
+        const response = await request(app).put('/api/party/1').send({ pname: 'Updated Party' });
+        expect(response.status).toBe(500);
+    });
+
     it('should delete party successfully', async () => {
         mockClient.query.mockResolvedValueOnce({ rowCount: 1 });
 
@@ -108,5 +185,17 @@ describe('Party routes', () => {
 
         expect(response.status).toBe(200);
         expect(response.body.success).toBe(true);
+    });
+
+    it('should return 404 when deleting non-existent party', async () => {
+        mockClient.query.mockResolvedValueOnce({ rowCount: 0 });
+        const response = await request(app).delete('/api/party/999');
+        expect(response.status).toBe(404);
+    });
+
+    it('should handle error when deleting party', async () => {
+        mockClient.query.mockRejectedValueOnce(new Error('Delete failed'));
+        const response = await request(app).delete('/api/party/1');
+        expect(response.status).toBe(500);
     });
 });
