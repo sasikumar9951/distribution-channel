@@ -93,13 +93,13 @@ const additionalTests = `
 });
 `;
 
-let lines = content.trimEnd().split('\\n');
+let lines = content.trimEnd().split(String.raw`\n`);
 // Assuming the last line is "});", if not find it and replace from there
 const lastLineIdx = lines.reduce((acc, line, idx) => line.trim() === '});' ? idx : acc, -1);
-if (lastLineIdx !== -1) {
-    lines.splice(lastLineIdx, 1, additionalTests);
-    fs.writeFileSync(filePath, lines.join('\\n'), 'utf8');
-    console.log('Successfully injected tests.');
-} else {
+if (lastLineIdx === -1) {
     console.log('Failed to find }); at end of file');
+} else {
+    lines.splice(lastLineIdx, 1, additionalTests);
+    fs.writeFileSync(filePath, lines.join(String.raw`\n`), 'utf8');
+    console.log('Successfully injected tests.');
 }
