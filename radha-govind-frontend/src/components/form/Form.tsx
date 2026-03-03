@@ -1,7 +1,7 @@
-import React, { FC, ReactNode, FormEvent } from "react";
+import React, { FC, ReactNode } from "react";
 
 interface FormProps {
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+  onSubmit: (event: React.SyntheticEvent<HTMLFormElement>) => void;
   children: ReactNode;
   className?: string;
 }

@@ -57,9 +57,8 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
 
       <div className="relative z-20 inline-block w-full">
         <div className="relative flex flex-col items-center">
-          <div
-            role="button"
-            tabIndex={0}
+          <button
+            type="button"
             onClick={toggleDropdown}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -141,7 +140,7 @@ const MultiSelect: React.FC<MultiSelectProps> = ({
                 </button>
               </div>
             </div>
-          </div>
+          </button>
 
           {isOpen && (
             <div
