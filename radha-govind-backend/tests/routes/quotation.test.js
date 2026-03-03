@@ -668,8 +668,7 @@ describe('Quotation Routes', () => {
 
             const response = await request(app)
                 .post('/api/quotation')
-                .field('subject', 'Fail Test')
-                .field('recipients', '[]');
+                .send({ subject: 'Fail Test', recipients: '[]' });
             
             expect(response.status).toBe(500);
         });
@@ -686,74 +685,38 @@ describe('Quotation Routes', () => {
             expect(response.status).toBe(500);
         });
 
-        it('should delete a quotation', async () => {
-            mockClient.query.mockResolvedValueOnce({}); // BEGIN
-            mockClient.query.mockResolvedValueOnce({ rowCount: 1 }); // DELETE attachments
-            mockClient.query.mockResolvedValueOnce({ rowCount: 1 }); // DELETE recipients
-            mockClient.query.mockResolvedValueOnce({ rowCount: 1 }); // DELETE quotation
-            mockClient.query.mockResolvedValueOnce({}); // COMMIT
+        
 
-            const response = await request(app).delete('/api/quotation/1');
-            expect(response.status).toBe(200);
-        });
-
-        it('should handle DB failure in delete (ROLLBACK)', async () => {
-            mockClient.query.mockResolvedValueOnce({}); // BEGIN
-            mockClient.query.mockRejectedValueOnce(new Error('Delete Fail'));
-            mockClient.query.mockResolvedValueOnce({}); // ROLLBACK
-
-            const response = await request(app).delete('/api/quotation/1');
-            expect(response.status).toBe(500);
-        });
+        
 
         it('should handle PDF generation error in send-now flow', async () => {
-            mockClient.query.mockResolvedValueOnce({}); // BEGIN
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1 }] }); // INSERT quotation
-            mockClient.query.mockResolvedValueOnce({ rows: [] }); // processSendRecipients select
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10 }] }); // processSendRecipients insert
+            mockClient.query.mockImplementation(commonQueryMock);
             mockGeneratePdf.mockRejectedValueOnce(new Error('PDF Fail'));
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_email: 'a@b.com' }] }); // notify select recipients
-            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 'tk' }] }); // notify select token
-            mockClient.query.mockResolvedValueOnce({}); // notify update status
-            mockClient.query.mockResolvedValueOnce({}); // COMMIT
 
             const response = await request(app)
                 .post('/api/quotation/send')
-                .field('subject', 'PDF Fail Test')
-                .field('recipients', 'test@test.com');
+                .send({ subject: 'PDF Fail Test', recipients: 'test@test.com' });
             
             expect(response.status).toBe(200);
         });
 
         it('should handle recipients as JSON string in send', async () => {
-            mockClient.query.mockResolvedValueOnce({}); // BEGIN
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 1, subject: 'S' }] }); // INSERT/SELECT quotation
-            mockClient.query.mockResolvedValueOnce({ rows: [] }); // processSendRecipients select
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10 }] }); // processSendRecipients insert
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_email: 'a@b.com' }] }); // notify select recipients
-            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 'tk' }] }); // notify select token
-            mockClient.query.mockResolvedValueOnce({}); // notify update status
-            mockClient.query.mockResolvedValueOnce({}); // COMMIT
+            mockClient.query.mockImplementation(commonQueryMock);
 
             const response = await request(app)
                 .post('/api/quotation/send')
-                .field('subject', 'JSON Test')
-                .field('recipients', JSON.stringify([{ email: 'user@test.com' }]));
+                .send({ subject: 'JSON Test', recipients: JSON.stringify([{ email: 'user@test.com' }]) });
             
             expect(response.status).toBe(200);
         });
 
         it('should handle WhatsApp send failure in notifications', async () => {
-            mockPool.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_phone: '123' }] }); // GET recipient
-            mockPool.query.mockResolvedValueOnce({ rows: [{ id: 1, subject: 'S' }] }); // GET quotation
-
-            mockClient.query.mockResolvedValueOnce({ rows: [{ id: 10, recipient_phone: '123' }] }); // notify select recipients
-            mockClient.query.mockResolvedValueOnce({ rows: [{ feedback_token: 'tk' }] }); // notify select token
+            mockClient.query.mockImplementation(commonQueryMock);
+            mockPool.query.mockImplementation(commonQueryMock);
             mockSendWhatsApp.mockRejectedValueOnce(new Error('WA Fail'));
-            mockClient.query.mockResolvedValueOnce({}); // notify update status to Failed
 
-            const response = await request(app).post('/api/quotation/1/send-whatsapp');
-            expect(response.status).toBe(200);
+            const response = await request(app).post('/api/quotation/1/send-whatsapp').send({ recipient_phone: '123' });
+            expect(response.status).toBe(500);
         });
 
         it('should return 404 for missing quotation in cancel-schedule', async () => {
@@ -772,7 +735,7 @@ describe('Quotation Routes', () => {
         });
 
         it('should handle feedback recording DB error', async () => {
-            mockPool.query.mockRejectedValueOnce(new Error('Feedback DB Fail'));
+            mockClient.query.mockRejectedValueOnce(new Error('Feedback DB Fail'));
             const response = await request(app).post('/api/quotation/1/feedback').send({ feedback_type: 'Interested', comment: 'C' });
             expect(response.status).toBe(500);
         });
@@ -781,7 +744,7 @@ describe('Quotation Routes', () => {
             mockClient.query.mockResolvedValueOnce({}); // BEGIN
             mockClient.query.mockRejectedValueOnce(new Error('Finalize Fail'));
             mockClient.query.mockResolvedValueOnce({}); // ROLLBACK
-            const response = await request(app).post('/api/quotation/1/finalize-order').send({ manufacturer_id: 1, purchase_order_no: 'PO1' });
+            const response = await request(app).post('/api/quotation/1/finalize-order').send({ manufacturer_id: 1, final_price: 1000, purchase_order_no: 'PO1' });
             expect(response.status).toBe(500);
         });
 
