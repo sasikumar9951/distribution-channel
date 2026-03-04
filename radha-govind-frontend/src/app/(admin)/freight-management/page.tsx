@@ -66,7 +66,7 @@ export default function FreightManagementPage() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     try {
@@ -91,29 +91,26 @@ export default function FreightManagementPage() {
     }
   };
 
-  const renderTableBody = () => {
-    if (isLoading) {
-      return (
-        <tr>
-          <td colSpan={7} className="text-center py-16">
-            <div className="flex flex-col items-center justify-center">
-              <Loader size="md" />
-              <p className="mt-4 text-sm text-gray-500">Loading Freight...</p>
-            </div>
-          </td>
-        </tr>
-      );
-    }
-
-    if (freightData.length === 0) {
-      return (
-        <tr>
-          <td colSpan={8} className="text-center py-6 text-gray-500">No freight records yet</td>
-        </tr>
-      );
-    }
-
-    return freightData.map((f, idx) => (
+  let tableContent;
+  if (isLoading) {
+    tableContent = (
+      <tr>
+        <td colSpan={7} className="text-center py-16">
+          <div className="flex flex-col items-center justify-center">
+            <Loader size="md" />
+            <p className="mt-4 text-sm text-gray-500">Loading Freight...</p>
+          </div>
+        </td>
+      </tr>
+    );
+  } else if (freightData.length === 0) {
+    tableContent = (
+      <tr>
+        <td colSpan={8} className="text-center py-6 text-gray-500">No freight records yet</td>
+      </tr>
+    );
+  } else {
+    tableContent = freightData.map((f, idx) => (
       <tr key={f.id || idx} className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900">
         <td className="px-5 py-4 text-gray-700 dark:text-white">{formatDate(f.fDate)}</td>
         <td className="px-5 py-4 text-gray-700 dark:text-white">{f.fromParty}</td>
@@ -127,7 +124,7 @@ export default function FreightManagementPage() {
         </td>
       </tr>
     ));
-  };
+  }
 
   return (
     <div>
@@ -173,7 +170,7 @@ export default function FreightManagementPage() {
                 </tr>
               </thead>
               <tbody>
-                {renderTableBody()}
+                {tableContent}
               </tbody>
             </table>
           </div>
