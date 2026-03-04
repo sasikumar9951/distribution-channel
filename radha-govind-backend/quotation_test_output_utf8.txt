@@ -1,0 +1,231 @@
+﻿
+> radha-govind-backend@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --passWithNoTests tests/routes/quotation.test.js
+
+node.exe : (node:26284) ExperimentalWarning: VM 
+Modules is an experimental feature and might 
+change at any time
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((no 
+   de:26284) Ex...nge at any time:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where 
+the warning was created)
+  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    Γ£à Created new recipient: ID 10 for a@b.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.error
+    TypeError: Cannot read properties of undefined (reading '0')
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\quotation.js:364:33
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 387 |[39m       } [36mcatch[39m (err) {
+     [90m 388 |[39m         [36mawait[39m client[33m.[39mquery([32m"ROLLBACK"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 389 |[39m         console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 390 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 391 |[39m       } [36mfinally[39m {
+     [90m 392 |[39m         client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:389:17)
+
+  console.warn
+    Failed parsing recipients JSON, treating as CSV: Unexpected token 'u', "user@test."... is not valid JSON
+
+    [0m [90m 579 |[39m                 [36mreturn[39m [33mJSON[39m[33m.[39mparse(recipients)[33m;[39m
+     [90m 580 |[39m               } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 581 |[39m                 console[33m.[39mwarn([32m"Failed parsing recipients JSON, treating as CSV:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 582 |[39m                 [36mreturn[39m recipients
+     [90m 583 |[39m                   [33m.[39msplit([32m","[39m)
+     [90m 584 |[39m                   [33m.[39mmap((s) [33m=>[39m ({ email[33m:[39m s[33m.[39mtrim() }))[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:581:25)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:586:14
+
+  console.error
+    Γ¥î Failed to generate PDF quotation: PDF Fail
+
+    [0m [90m 310 |[39m       }
+     [90m 311 |[39m     } [36mcatch[39m (pdfErr) {
+    [31m[1m>[22m[39m[90m 312 |[39m       console[33m.[39merror([32m"Γ¥î Failed to generate PDF quotation:"[39m[33m,[39m pdfErr[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 313 |[39m     }
+     [90m 314 |[39m     [36mreturn[39m finalPdfS3Key[33m;[39m
+     [90m 315 |[39m   }[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:312:15)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:659:31
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+FAIL tests/routes/quotation.test.js
+  Quotation Routes
+    POST /api/quotation
+      ΓêÜ should create a draft quotation (229 
+ms)
+      ΓêÜ should return 400 if subject is 
+missing (23 ms)
+      ΓêÜ should handle recipients as array and 
+multiple files (35 ms)
+      ├ù should handle recipient update if phone 
+added later (128 ms)
+    GET /api/quotation
+      ΓêÜ should list all quotations (22 ms)
+    POST /api/quotation/send
+      ΓêÜ should send a quotation immediately 
+(154 ms)
+      ΓêÜ should handle CSV recipients and 
+auto-subject (42 ms)
+      ΓêÜ should return 400 if no recipients 
+found in send (17 ms)
+      ΓêÜ should handle PDF generation failure 
+gracefully (42 ms)
+    POST /api/quotation/:id/feedback
+      ΓêÜ should record feedback (15 ms)
+      ΓêÜ should normalize feedback types (12 ms)
+      ΓêÜ should fail on invalid feedback type 
+(11 ms)
+    POST /api/quotation/:id/schedule
+      ΓêÜ should schedule a quotation (14 ms)
+    GET /api/quotation/health/test
+      ΓêÜ should return system health (9 ms)
+    GET /api/quotation/:id/details
+      ΓêÜ should return full details (9 ms)
+    POST /api/quotation/:id/send-whatsapp
+      ΓêÜ should send whatsapp (12 ms)
+    POST /api/quotation/:id/finalize-order
+      ΓêÜ should finalize order (9 ms)
+    GET /api/quotation/health/jobs
+      ΓêÜ should return job health (14 ms)
+    POST /api/quotation/:id/cancel-schedule
+      ΓêÜ should cancel schedule (9 ms)
+    GET /api/quotation/download/:id
+      ΓêÜ should redirect to presigned url (9 ms)
+    GET 
+/api/quotation/:id/recipient/:rid/token-status
+      ΓêÜ should return token status (9 ms)
+      ΓêÜ should return token status (6 ms)
+    POST 
+/api/quotation/:id/feedback/validate-token
+      ΓêÜ should validate token and record 
+feedback (12 ms)
+      ΓêÜ should return 400 if token missing (7 
+ms)
+      ΓêÜ should return 403 if token invalid (11 
+ms)
+      ΓêÜ should return 403 if quotation id 
+mismatch (7 ms)
+    GET /api/quotation/:id/feedback/list
+      ΓêÜ should return formatted feedback list 
+(8 ms)
+      ΓêÜ should return feedback list (6 ms)
+    POST /api/quotation/:id/send-reminder
+      ΓêÜ should schedule a reminder (10 ms)
+      ΓêÜ should schedule/send a reminder (10 ms)
+    GET /api/quotation/:id/reminders
+      ΓêÜ should list reminders (7 ms)
+      ΓêÜ should return reminders list (6 ms)
+    GET /api/quotation/:id/whatsapp-history
+      ΓêÜ should list whatsapp send history (8 
+ms)
+      ΓêÜ should return whatsapp history (8 ms)
+    GET /api/quotation/manufacturer-learning/:id
+      ΓêÜ should return learning data (8 ms)
+    GET /api/quotation/health/recent
+      ΓêÜ should return recent activity (8 ms)
+    POST /api/quotation/health/test-send
+      ΓêÜ should send a test email (11 ms)
+      ΓêÜ should return 400 if recipient_email 
+missing in test-send (11 ms)
+    GET 
+/api/quotation/health/scheduled-jobs-status
+      ΓêÜ should return jobs status (6 ms)
+    GET /api/quotation with filters
+      ΓêÜ should return quotations with subject 
+filter (7 ms)
+      ΓêÜ should return quotations with status 
+filter (5 ms)
+      ΓêÜ should return quotations with email 
+filter (9 ms)
+    GET /api/quotation/:id/details 404
+      ΓêÜ should return 404 if quotation not 
+found (6 ms)
+    POST 
+/api/quotation/:id/feedback/validate-token errors
+      ΓêÜ should return 400 if token or 
+recipient_id missing (11 ms)
+    GET /api/quotation/download/:quotationId
+      ΓêÜ should redirect to presigned URL (6 ms)
+      ΓêÜ should return 404 if pdf_s3_key 
+missing (8 ms)
+    GET /api/quotation/manufacturer-learning/:man
+ufacturer_id
+      ΓêÜ should return learning data (7 ms)
+    POST /api/quotation/:id/finalize-order error
+      ΓêÜ should return 400 if missing fields (8 
+ms)
+
+  ΓùÅ Quotation Routes ΓÇ║ POST /api/quotation 
+ΓÇ║ should handle recipient update if phone 
+added later
+
+    expect(received).toBe(expected) // Object.is 
+equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 250 |[39m                     
+recipients[33m:[39m 
+[33mJSON[39m[33m.[39mstringify([{ 
+email[33m:[39m [32m'a@b.com'[39m[33m,[39m 
+phone[33m:[39m [32m'123'[39m }])
+     [90m 251 |[39m                 
+})[33m;[39m
+    [31m[1m>[22m[39m[90m 252 |[39m         
+    expect(response[33m.[39mstatus)[33m.[39mt
+oBe([35m200[39m)[33m;[39m
+     [90m     |[39m                            
+         [31m[1m^[22m[39m
+     [90m 253 |[39m         })[33m;[39m
+     [90m 254 |[39m     })[33m;[39m
+     [90m 255 |[39m[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Download
+s\distribution-channel-main (2)../../../../../../
+../distribution-channel-main/Radha-Govind-Distrib
+ution/radha-govind-backend/tests/routes/quotation
+.test.js:252:37)
+
+--------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+File          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                                                                                                                                                                                                                                                                                          
+--------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+All files     |   72.03 |       73 |      75 |   72.34 |                                                                                                                                                                                                                                                                                                                                                                                                                            
+ quotation.js |   72.03 |       73 |      75 |   72.34 | 33-40,52,70-71,85,107-108,129,147-148,185-186,192-202,216-231,242-252,308,345-346,371-372,406-407,413-427,446,453,460,469,500-505,520,544-545,643-648,671-677,686-697,717,749-750,769,785-786,840-841,852,855-856,917-918,982-983,1019-1020,1025-1026,1034-1045,1060,1117-1118,1149-1150,1166-1167,1186-1187,1225,1288-1289,1294-1295,1360-1361,1406-1407,1439-1440,1485-1486,1501,1533-1534,1563-1566,1575-1576,1611-1612 
+--------------|---------|----------|---------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 47 passed, 48 total
+Snapshots:   0 total
+Time:        2.829 s
+Ran all test suites matching 
+tests/routes/quotation.test.js.

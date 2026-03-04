@@ -1,0 +1,123 @@
+
+(node:23120) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/routes/quotation.test.js
+  Quotation Routes
+    POST /api/quotation
+      ○ skipped should create a draft quotation
+      ○ skipped should return 400 if subject is missing
+      ○ skipped should handle recipients as array and multiple files
+      ○ skipped should handle recipient update if phone added later
+    GET /api/quotation
+      ○ skipped should list all quotations
+    POST /api/quotation/send
+      ○ skipped should send a quotation immediately
+      ○ skipped should handle CSV recipients and auto-subject
+      ○ skipped should return 400 if no recipients found in send
+      ○ skipped should handle PDF generation failure gracefully
+    POST /api/quotation/:id/feedback
+      ○ skipped should record feedback
+      ○ skipped should normalize feedback types
+      ○ skipped should fail on invalid feedback type
+    POST /api/quotation/:id/schedule
+      ○ skipped should schedule a quotation
+    GET /api/quotation/health/test
+      ○ skipped should return system health
+    GET /api/quotation/:id/details
+      ○ skipped should return full details
+    POST /api/quotation/:id/send-whatsapp
+      ○ skipped should send whatsapp
+    POST /api/quotation/:id/finalize-order
+      ○ skipped should finalize order
+    GET /api/quotation/health/jobs
+      ○ skipped should return job health
+    POST /api/quotation/:id/cancel-schedule
+      ○ skipped should cancel schedule
+    GET /api/quotation/download/:id
+      ○ skipped should redirect to presigned url
+    GET /api/quotation/:id/recipient/:rid/token-status
+      ○ skipped should return token status
+      ○ skipped should return token status
+    POST /api/quotation/:id/feedback/validate-token
+      ○ skipped should validate token and record feedback
+      ○ skipped should return 400 if token missing
+      ○ skipped should return 403 if token invalid
+      ○ skipped should return 403 if quotation id mismatch
+    GET /api/quotation/:id/feedback/list
+      ○ skipped should return formatted feedback list
+      ○ skipped should return feedback list
+    POST /api/quotation/:id/send-reminder
+      ○ skipped should schedule a reminder
+      ○ skipped should schedule/send a reminder
+    GET /api/quotation/:id/reminders
+      ○ skipped should list reminders
+      ○ skipped should return reminders list
+    GET /api/quotation/:id/whatsapp-history
+      ○ skipped should list whatsapp send history
+      ○ skipped should return whatsapp history
+    GET /api/quotation/manufacturer-learning/:id
+      ○ skipped should return learning data
+    GET /api/quotation/health/recent
+      ○ skipped should return recent activity
+    POST /api/quotation/health/test-send
+      ○ skipped should send a test email
+      ○ skipped should return 400 if recipient_email missing in test-send
+    GET /api/quotation/health/scheduled-jobs-status
+      ○ skipped should return jobs status
+    GET /api/quotation with filters
+      ○ skipped should return quotations with subject filter
+      ○ skipped should return quotations with status filter
+      ○ skipped should return quotations with email filter
+    GET /api/quotation/:id/details 404
+      ○ skipped should return 404 if quotation not found
+    POST /api/quotation/:id/feedback/validate-token errors
+      ○ skipped should return 400 if token or recipient_id missing
+    GET /api/quotation/download/:quotationId
+      ○ skipped should redirect to presigned URL
+      ○ skipped should return 404 if pdf_s3_key missing
+    GET /api/quotation/manufacturer-learning/:manufacturer_id
+      ○ skipped should return learning data
+    POST /api/quotation/:id/finalize-order error
+      ○ skipped should return 400 if missing fields
+    Extra Coverage Tests
+      × should handle WhatsApp send failure in notifications (48 ms)
+      ○ skipped should handle DB error during quotation creation (ROLLBACK)
+      ○ skipped should update a quotation status
+      ○ skipped should handle error in PUT /:id
+      ○ skipped should handle PDF generation error in send-now flow
+      ○ skipped should handle recipients as JSON string in send
+      ○ skipped should return 404 for missing quotation in cancel-schedule
+      ○ skipped should handle DB failure in schedule cancellation
+      ○ skipped should handle feedback recording DB error
+      ○ skipped should handle DB failure in order finalization
+      ○ skipped should return recent health activity
+      ○ skipped should return scheduled jobs status
+      ○ skipped should handle job health error
+    GET /:id Errors
+      ○ skipped should return 404 for missing quotation in GET /:id
+      ○ skipped should handle DB error in GET /:id
+    GET /:id/details error
+      ○ skipped should handle 404 in details
+
+  ● Quotation Routes › Extra Coverage Tests › should handle WhatsApp send failure in notifications
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 717 |[39m
+     [90m 718 |[39m             [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39mpost([32m'/api/quotation/1/send-whatsapp'[39m)[33m.[39msend({ recipient_phone[33m:[39m [32m'123'[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 719 |[39m             expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                                     [31m[1m^[22m[39m
+     [90m 720 |[39m         })[33m;[39m
+     [90m 721 |[39m
+     [90m 722 |[39m         it([32m'should return 404 for missing quotation in cancel-schedule'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:719:37)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 63 skipped, 64 total
+Snapshots:   0 total
+Time:        0.604 s, estimated 2 s
+Ran all test suites matching tests/routes/quotation.test.js with tests matching "should handle WhatsApp send failure in notifications".

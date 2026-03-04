@@ -1,0 +1,473 @@
+﻿
+> free-nextjs-admin-dashboard@2.0.2 test
+> jest --coverage --passWithNoTests ViewFreightPage.test.tsx
+
+  console.log
+    Editing freight: {
+      id: 1,
+      fDate: '2023-10-01T00:00:00.000Z',
+      fromParty: 'Sender Corp',
+      toParty: 'Receiver Ltd',
+      transportName: 'Fast Truck',
+      items: 'Steel',
+      itemsQty: '10',
+      distance: '100',
+      pmt: '5000'
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:51:13)
+
+  console.log
+    Editing freight: {
+      id: 1,
+      fDate: '2023-10-01T00:00:00.000Z',
+      fromParty: 'Sender Corp',
+      toParty: 'Receiver Ltd',
+      transportName: 'Fast Truck',
+      items: 'Steel',
+      itemsQty: '10',
+      distance: '100',
+      pmt: '5000'
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:51:13)
+
+  console.log
+    Deleting freight with ID: 1 URL: undefined/api/freight/1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:100:15)
+
+  console.log
+    Delete response status: 200 undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:102:15)
+
+  console.log
+    Editing freight: {
+      id: 1,
+      fDate: '2023-10-01T00:00:00.000Z',
+      fromParty: 'Sender Corp',
+      toParty: 'Receiver Ltd',
+      transportName: 'Fast Truck',
+      items: 'Steel',
+      itemsQty: '10',
+      distance: '100',
+      pmt: '5000'
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:51:13)
+
+  console.log
+    Deleting freight with ID: 2 URL: undefined/api/freight/2
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:100:15)
+
+  console.log
+    Delete response status: 400 Bad Request
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:102:15)
+
+  console.log
+    Deleting freight with ID: 1 URL: undefined/api/freight/1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-frontend\src\app\(admin)../../../../../../../freight-management/view-freight/page.tsx:100:15)
+
+node.exe : FAIL src/app/(admin)/freight-managemen
+t/view-freight/__tests__/ViewFreightPage.test.tsx
+ (5.743 s)
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (    
+FAIL src/app/(a...t.tsx (5.743 s):String)     
+[], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr    
+ror
+ 
+  View Freight Page
+    ΓêÜ renders loading state initially (163 ms)
+    ΓêÜ renders freight data and handles search 
+filtering (409 ms)
+    ΓêÜ handles inline editing, input changes, 
+and saving (649 ms)
+    ΓêÜ handles editing cancel (91 ms)
+    ΓêÜ handles freight deletion with 
+confirmation (87 ms)
+    ├ù handles API errors for fetch, save, and 
+delete (1300 ms)
+    ΓêÜ handles delete exceptions (133 ms)
+
+  ΓùÅ View Freight Page ΓÇ║ handles API errors 
+for fetch, save, and delete
+
+    Found multiple elements with the text: 
+Sender Corp
+
+    Here are the matching elements:
+
+    Ignored nodes: comments, script, style
+    [36m<td[39m
+      [33mclass[39m=[32m"px-5 py-4 text-sm 
+font-medium text-gray-800 dark:text-white"[39m
+    [36m>[39m
+      [0mSender Corp[0m
+    [36m</td>[39m
+
+    Ignored nodes: comments, script, style
+    [36m<td[39m
+      [33mclass[39m=[32m"px-5 py-4 text-sm 
+font-medium text-gray-800 dark:text-white"[39m
+    [36m>[39m
+      [0mSender Corp[0m
+    [36m</td>[39m
+
+    (If this is intentional, then use the 
+`*AllBy*` variant of the query (like 
+`queryAllByText`, `getAllByText`, or 
+`findAllByText`)).
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mView Freight[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-6"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<input[39m
+                
+[33mdata-testid[39m=[32m"list-search"[39m
+                
+[33mplaceholder[39m=[32m"Search freight 
+(party, transport, items)"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<h3>[39m
+                [0mFreight List[0m
+              [36m</h3>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"overflow-x-auto rounded-lg 
+border border-gray-200 dark:border-gray-800"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"w-full 
+min-w-[1400px] table-auto"[39m
+                [36m>[39m
+                  [36m<thead[39m
+                    
+[33mclass[39m=[32m"bg-gray-50 
+dark:bg-gray-900 border-b border-gray-200 
+dark:border-gray-800"[39m
+                  [36m>[39m
+                    [36m<tr[39m
+                      
+[33mclass[39m=[32m"text-left text-sm 
+font-medium text-gray-700 dark:text-white"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mDate[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mFrom Party[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mTo Party[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mTransport[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mItems[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mQuantity[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mDistance (Km)[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mPayment[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mAction[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<td[39m
+                        
+[33mclass[39m=[32m"text-center py-10 
+text-gray-700 dark:text-gray-300"[39m
+                        
+[33mcolspan[39m=[32m"9"[39m
+                      [36m>[39m
+                        [0mNo freight records 
+found[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<div>[39m
+        [36m<div>[39m
+          [36m<h2>[39m
+            [0mView Freight[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"space-y-6"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<input[39m
+                
+[33mdata-testid[39m=[32m"list-search"[39m
+                
+[33mplaceholder[39m=[32m"Search freight 
+(party, transport, items)"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<h3>[39m
+                [0mFreight List[0m
+              [36m</h3>[39m
+              [36m<div[39m
+                
+[33mclass[39m=[32m"overflow-x-auto rounded-lg 
+border border-gray-200 dark:border-gray-800"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33mclass[39m=[32m"w-full 
+min-w-[1400px] table-auto"[39m
+                [36m>[39m
+                  [36m<thead[39m
+                    
+[33mclass[39m=[32m"bg-gray-50 
+dark:bg-gray-900 border-b border-gray-200 
+dark:border-gray-800"[39m
+                  [36m>[39m
+                    [36m<tr[39m
+                      
+[33mclass[39m=[32m"text-left text-sm 
+font-medium text-gray-700 dark:text-white"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mDate[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mFrom Party[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mTo Party[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mTransport[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mItems[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mQuantity[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mDistance (Km)[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mPayment[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [0mAction[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr[39m
+                      
+[33mclass[39m=[32m"border-b border-gray-200 
+dark:border-gray-800 hover:bg-gray-50 
+dark:hover:bg-gray-900"[39m
+                    [36m>[39m
+                      [36m<td[39m
+                        
+[33mclass[39m=[32m"px-5 py-4"[39m
+                      [36m>[39m
+                        [36m<input[39m
+                          [33mname[39m=[3...
+
+    [0m [90m 185 |[39m         })[33m;[39m
+     [90m 186 |[39m         [36mawait[39m 
+act([36masync[39m () [33m=>[39m { 
+render([33m<[39m[33mViewFreightPage[39m 
+[33m/[39m[33m>[39m)[33m;[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 187 |[39m         
+[36mawait[39m waitFor(() [33m=>[39m 
+screen[33m.[39mgetByText([32m'Sender 
+Corp'[39m))[33m;[39m
+     [90m     |[39m                      
+[31m[1m^[22m[39m
+     [90m 188 |[39m         fireEvent[33m.[39
+mclick(screen[33m.[39mgetAllByTitle([32m'Delet
+e'[39m)[[35m0[39m])[33m;[39m
+     [90m 189 |[39m         [36mawait[39m 
+waitFor(() [33m=>[39m expect(window[33m.[39ma
+lert)[33m.[39mtoHaveBeenCalledWith([32m'Failed
+ to delete freight: Server error: 500 Internal 
+Error'[39m))[33m;[39m
+     [90m 190 |[39m     })[33m;[39m[0m
+
+      at waitForWrapper (C:\Users\SASIKUMAR\Downl
+oads\distribution-channel-main (2)../../../../../
+../../distribution-channel-main/Radha-Govind-Dist
+ribution/radha-govind-frontend/node_modules/@test
+ing-library/dom/dist/wait-for.js:163:27)
+      at Object.<anonymous> (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./freight-management/view-freight/__tests__/ViewF
+reightPage.test.tsx:187:22)
+
+---------------------------------------------|---------|----------|---------|---------|-------------------
+File                                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------------------------|---------|----------|---------|---------|-------------------
+All files                                    |    6.69 |     6.78 |    4.62 |    7.35 |                   
+ app/(admin)/freight-management/view-freight |   93.97 |    63.63 |     100 |   95.12 |                   
+  page.tsx                                   |   93.97 |    63.63 |     100 |   95.12 | 89-90,113-114     
+ app/(admin)/location-management             |       0 |        0 |       0 |       0 |                   
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-184             
+ app/(admin)/master-database                 |       0 |        0 |       0 |       0 |                   
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-124             
+ app/(admin)/master-database/products        |       0 |        0 |       0 |       0 |                   
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-623             
+ app/(admin)/route-planning                  |       0 |        0 |       0 |       0 |                   
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-993             
+ app/share/[token]                           |       0 |        0 |       0 |       0 |                   
+  page.tsx                                   |       0 |        0 |       0 |       0 | 2-44              
+ components/auth                             |       0 |        0 |       0 |       0 |                   
+  SignInForm.tsx                             |       0 |        0 |       0 |       0 | 2-86              
+ components/common                           |       0 |        0 |       0 |       0 |                   
+  ChartTab.tsx                               |       0 |        0 |       0 |       0 | 1-45              
+  ComponentCard.tsx                          |       0 |        0 |       0 |       0 | 1-40              
+  ListSearch.tsx                             |       0 |        0 |       0 |       0 | 1-22              
+  NotFoundContent.tsx                        |       0 |        0 |       0 |       0 | 1-10              
+  PageBreadCrumb.tsx                         |       0 |      100 |       0 |       0 | 1-51              
+  ThemeToggleButton.tsx                      |       0 |      100 |       0 |       0 | 1-5               
+  ThemeTogglerTwo.tsx                        |       0 |      100 |       0 |       0 | 2-6               
+ components/form                             |       0 |        0 |       0 |       0 |                   
+  Form.tsx                                   |       0 |      100 |       0 |       0 | 1-23              
+  Label.tsx                                  |       0 |      100 |       0 |       0 | 1-27              
+  MultiSelect.tsx                            |       0 |        0 |       0 |       0 | 1-184             
+  Select.tsx                                 |       0 |        0 |       0 |       0 | 1-75              
+  date-picker.tsx                            |       0 |        0 |       0 |       0 | 1-38              
+ components/form/group-input                 |       0 |        0 |       0 |       0 |                   
+  PhoneInput.tsx                             |       0 |        0 |       0 |       0 | 2-141             
+ components/form/input                       |       0 |        0 |       0 |       0 |                   
+  Checkbox.tsx                               |       0 |        0 |       0 |       0 | 12-82             
+  FileInput.tsx                              |       0 |      100 |       0 |       0 | 1-18              
+  InputField.tsx                             |       0 |        0 |       0 |       0 | 1-89              
+  Radio.tsx                                  |       0 |        0 |       0 |       0 | 1-65              
+  RadioSm.tsx                                |       0 |        0 |       0 |       0 | 1-59              
+  TextArea.tsx                               |       0 |        0 |       0 |       0 | 1-65              
+ components/form/switch                      |       0 |        0 |       0 |       0 |                   
+  Switch.tsx                                 |       0 |        0 |       0 |       0 | 2-74              
+ components/header                           |       0 |        0 |       0 |       0 |                   
+  NotificationDropdown.tsx                   |       0 |        0 |       0 |       0 | 2-21              
+  UserDropdown.tsx                           |       0 |        0 |       0 |       0 | 2-32              
+ components/tables                           |       0 |        0 |       0 |       0 |                   
+  BasicTableOne.tsx                          |       0 |        0 |       0 |       0 | 3-226             
+  Pagination.tsx                             |       0 |        0 |       0 |       0 | 7-54              
+ components/ui/alert                         |       0 |        0 |       0 |       0 |                   
+  Alert.tsx                                  |       0 |        0 |       0 |       0 | 1-145             
+ components/ui/avatar                        |       0 |        0 |       0 |       0 |                   
+  Avatar.tsx                                 |       0 |        0 |       0 |       0 | 1-65              
+  AvatarText.tsx                             |       0 |        0 |       0 |       0 | 1-47              
+ components/ui/badge                         |       0 |        0 |       0 |       0 |                   
+  Badge.tsx                                  |       0 |        0 |       0 |       0 | 1-79              
+ components/ui/button                        |       0 |        0 |       0 |       0 |                   
+  Button.tsx                                 |       0 |        0 |       0 |       0 | 1-54              
+ components/ui/dropdown                      |       0 |        0 |       0 |       0 |                   
+  Dropdown.tsx                               |       0 |        0 |       0 |       0 | 3-38              
+  DropdownItem.tsx                           |       0 |        0 |       0 |       0 | 2-33              
+ components/ui/loader                        |       0 |        0 |       0 |       0 |                   
+  Loader.tsx                                 |       0 |        0 |       0 |       0 | 1-24              
+ components/ui/modal                         |       0 |        0 |       0 |       0 |                   
+  index.tsx                                  |       0 |        0 |       0 |       0 | 2-53              
+ components/ui/table                         |       0 |        0 |       0 |       0 |                   
+  index.tsx                                  |       0 |        0 |       0 |       0 | 1-64              
+ context                                     |       0 |        0 |       0 |       0 |                   
+  SidebarContext.tsx                         |       0 |        0 |       0 |       0 | 2-67              
+  ThemeContext.tsx                           |       0 |        0 |       0 |       0 | 4-62              
+ hooks                                       |       0 |        0 |       0 |       0 |                   
+  useGoBack.ts                               |       0 |        0 |       0 |       0 | 1-17              
+  useModal.ts                                |       0 |        0 |       0 |       0 | 2-11              
+---------------------------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        18.964 s
+Ran all test suites matching 
+ViewFreightPage.test.tsx.

@@ -1,0 +1,414 @@
+(node:20324) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  console.log
+    ✅ Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    ✅ Created new recipient: ID 10 for a@b.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    ✅ Reusing existing recipient: ID 10 for a@b.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:40:15)
+
+  console.warn
+    Failed parsing recipients JSON, treating as CSV: Unexpected token 'u', "user@test."... is not valid JSON
+
+    [0m [90m 579 |[39m                 [36mreturn[39m [33mJSON[39m[33m.[39mparse(recipients)[33m;[39m
+     [90m 580 |[39m               } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 581 |[39m                 console[33m.[39mwarn([32m"Failed parsing recipients JSON, treating as CSV:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 582 |[39m                 [36mreturn[39m recipients
+     [90m 583 |[39m                   [33m.[39msplit([32m","[39m)
+     [90m 584 |[39m                   [33m.[39mmap((s) [33m=>[39m ({ email[33m:[39m s[33m.[39mtrim() }))[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:581:25)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:586:14
+
+  console.error
+    ❌ Failed to generate PDF quotation: PDF Fail
+
+    [0m [90m 310 |[39m       }
+     [90m 311 |[39m     } [36mcatch[39m (pdfErr) {
+    [31m[1m>[22m[39m[90m 312 |[39m       console[33m.[39merror([32m"❌ Failed to generate PDF quotation:"[39m[33m,[39m pdfErr[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 313 |[39m     }
+     [90m 314 |[39m     [36mreturn[39m finalPdfS3Key[33m;[39m
+     [90m 315 |[39m   }[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:312:15)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:659:31
+
+  console.log
+    ✅ Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    📱 Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+  console.error
+    Error: Insert Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:666:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 387 |[39m       } [36mcatch[39m (err) {
+     [90m 388 |[39m         [36mawait[39m client[33m.[39mquery([32m"ROLLBACK"[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 389 |[39m         console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 390 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 391 |[39m       } [36mfinally[39m {
+     [90m 392 |[39m         client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:389:17)
+
+  console.error
+    Error: Update Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:683:50)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 694 |[39m       res[33m.[39mjson({ message[33m:[39m [32m"Updated"[39m })[33m;[39m
+     [90m 695 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 696 |[39m       console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 697 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 698 |[39m     }
+     [90m 699 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:696:15)
+
+  console.warn
+    Failed parsing recipients JSON, treating as CSV: Unexpected token 'e', "test@test.com" is not valid JSON
+
+    [0m [90m 579 |[39m                 [36mreturn[39m [33mJSON[39m[33m.[39mparse(recipients)[33m;[39m
+     [90m 580 |[39m               } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 581 |[39m                 console[33m.[39mwarn([32m"Failed parsing recipients JSON, treating as CSV:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m     |[39m                         [31m[1m^[22m[39m
+     [90m 582 |[39m                 [36mreturn[39m recipients
+     [90m 583 |[39m                   [33m.[39msplit([32m","[39m)
+     [90m 584 |[39m                   [33m.[39mmap((s) [33m=>[39m ({ email[33m:[39m s[33m.[39mtrim() }))[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:581:25)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:586:14
+
+  console.error
+    ❌ Failed to generate PDF quotation: PDF Fail
+
+    [0m [90m 310 |[39m       }
+     [90m 311 |[39m     } [36mcatch[39m (pdfErr) {
+    [31m[1m>[22m[39m[90m 312 |[39m       console[33m.[39merror([32m"❌ Failed to generate PDF quotation:"[39m[33m,[39m pdfErr[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 313 |[39m     }
+     [90m 314 |[39m     [36mreturn[39m finalPdfS3Key[33m;[39m
+     [90m 315 |[39m   }[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:312:15)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:659:31
+
+  console.log
+    ✅ Saved ad-hoc recipient: 123 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    📱 Sending Template WhatsApp to 123
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+  console.error
+    ❌ WhatsApp send error: WA Fail
+
+    [0m [90m 542 |[39m       })[33m;[39m
+     [90m 543 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 544 |[39m       console[33m.[39merror([32m"❌ WhatsApp send error:"[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 545 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 546 |[39m     } [36mfinally[39m {
+     [90m 547 |[39m       client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:544:15)
+
+  console.error
+    Error: Cancel Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:730:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 783 |[39m       res[33m.[39mjson({ message[33m:[39m [32m"Schedule cancelled successfully"[39m })[33m;[39m
+     [90m 784 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 785 |[39m       console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 786 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 787 |[39m     } [36mfinally[39m {
+     [90m 788 |[39m       client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:785:15)
+
+  console.error
+    Error: Feedback DB Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:738:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 915 |[39m       })[33m;[39m
+     [90m 916 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 917 |[39m       console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 918 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 919 |[39m     } [36mfinally[39m {
+     [90m 920 |[39m       client[33m.[39mrelease()[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:917:15)
+
+  console.error
+    Error finalizing order: Error: Finalize Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:745:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 1292 |[39m       }
+     [90m 1293 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 1294 |[39m       console[33m.[39merror([32m"Error finalizing order:"[39m[33m,[39m err)[33m;[39m
+     [90m      |[39m               [31m[1m^[22m[39m
+     [90m 1295 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 1296 |[39m     }
+     [90m 1297 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:1294:15)
+
+  console.error
+    Error checking scheduler health: Health Fail
+
+    [0m [90m 1404 |[39m       })[33m;[39m
+     [90m 1405 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 1406 |[39m       console[33m.[39merror([32m"Error checking scheduler health:"[39m[33m,[39m err[33m.[39mmessage)[33m;[39m
+     [90m      |[39m               [31m[1m^[22m[39m
+     [90m 1407 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({
+     [90m 1408 |[39m         status[33m:[39m [32m"unhealthy"[39m[33m,[39m
+     [90m 1409 |[39m         error[33m:[39m err[33m.[39mmessage[33m,[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:1406:15)
+
+  console.error
+    Error: DB Fail
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\quotation.test.js:776:50)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 424 |[39m       res[33m.[39mjson({ quotation[33m:[39m qRes[33m.[39mrows[[35m0[39m] })[33m;[39m
+     [90m 425 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 426 |[39m       console[33m.[39merror(err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 427 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 428 |[39m     }
+     [90m 429 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:426:15)
+
+FAIL tests/routes/quotation.test.js
+  Quotation Routes
+    POST /api/quotation
+      √ should create a draft quotation (136 ms)
+      √ should return 400 if subject is missing (11 ms)
+      √ should handle recipients as array and multiple files (27 ms)
+      √ should handle recipient update if phone added later (10 ms)
+    GET /api/quotation
+      √ should list all quotations (9 ms)
+    POST /api/quotation/send
+      √ should send a quotation immediately (113 ms)
+      √ should handle CSV recipients and auto-subject (35 ms)
+      √ should return 400 if no recipients found in send (9 ms)
+      √ should handle PDF generation failure gracefully (37 ms)
+    POST /api/quotation/:id/feedback
+      √ should record feedback (14 ms)
+      √ should normalize feedback types (14 ms)
+      √ should fail on invalid feedback type (9 ms)
+    POST /api/quotation/:id/schedule
+      √ should schedule a quotation (11 ms)
+    GET /api/quotation/health/test
+      √ should return system health (13 ms)
+    GET /api/quotation/:id/details
+      √ should return full details (10 ms)
+    POST /api/quotation/:id/send-whatsapp
+      √ should send whatsapp (12 ms)
+    POST /api/quotation/:id/finalize-order
+      √ should finalize order (11 ms)
+    GET /api/quotation/health/jobs
+      √ should return job health (15 ms)
+    POST /api/quotation/:id/cancel-schedule
+      √ should cancel schedule (10 ms)
+    GET /api/quotation/download/:id
+      √ should redirect to presigned url (13 ms)
+    GET /api/quotation/:id/recipient/:rid/token-status
+      √ should return token status (12 ms)
+      √ should return token status (6 ms)
+    POST /api/quotation/:id/feedback/validate-token
+      √ should validate token and record feedback (13 ms)
+      √ should return 400 if token missing (10 ms)
+      √ should return 403 if token invalid (10 ms)
+      √ should return 403 if quotation id mismatch (9 ms)
+    GET /api/quotation/:id/feedback/list
+      √ should return formatted feedback list (7 ms)
+      √ should return feedback list (7 ms)
+    POST /api/quotation/:id/send-reminder
+      √ should schedule a reminder (7 ms)
+      √ should schedule/send a reminder (7 ms)
+    GET /api/quotation/:id/reminders
+      √ should list reminders (7 ms)
+      √ should return reminders list (7 ms)
+    GET /api/quotation/:id/whatsapp-history
+      √ should list whatsapp send history (8 ms)
+      √ should return whatsapp history (7 ms)
+    GET /api/quotation/manufacturer-learning/:id
+      √ should return learning data (8 ms)
+    GET /api/quotation/health/recent
+      √ should return recent activity (8 ms)
+    POST /api/quotation/health/test-send
+      √ should send a test email (7 ms)
+      √ should return 400 if recipient_email missing in test-send (6 ms)
+    GET /api/quotation/health/scheduled-jobs-status
+      √ should return jobs status (7 ms)
+    GET /api/quotation with filters
+      √ should return quotations with subject filter (6 ms)
+      √ should return quotations with status filter (6 ms)
+      √ should return quotations with email filter (6 ms)
+    GET /api/quotation/:id/details 404
+      √ should return 404 if quotation not found (6 ms)
+    POST /api/quotation/:id/feedback/validate-token errors
+      √ should return 400 if token or recipient_id missing (8 ms)
+    GET /api/quotation/download/:quotationId
+      √ should redirect to presigned URL (6 ms)
+      √ should return 404 if pdf_s3_key missing (6 ms)
+    GET /api/quotation/manufacturer-learning/:manufacturer_id
+      √ should return learning data (6 ms)
+    POST /api/quotation/:id/finalize-order error
+      √ should return 400 if missing fields (7 ms)
+    Extra Coverage Tests
+      √ should handle DB error during quotation creation (ROLLBACK) (67 ms)
+      √ should update a quotation status (7 ms)
+      √ should handle error in PUT /:id (18 ms)
+      √ should handle PDF generation error in send-now flow (31 ms)
+      √ should handle recipients as JSON string in send (10 ms)
+      × should handle WhatsApp send failure in notifications (24 ms)
+      √ should return 404 for missing quotation in cancel-schedule (7 ms)
+      √ should handle DB failure in schedule cancellation (26 ms)
+      √ should handle feedback recording DB error (50 ms)
+      √ should handle DB failure in order finalization (38 ms)
+      √ should return recent health activity (10 ms)
+      √ should return scheduled jobs status (12 ms)
+      √ should handle job health error (25 ms)
+    GET /:id Errors
+      √ should return 404 for missing quotation in GET /:id (10 ms)
+      √ should handle DB error in GET /:id (22 ms)
+    GET /:id/details error
+      √ should handle 404 in details (10 ms)
+
+  ● Quotation Routes › Extra Coverage Tests › should handle WhatsApp send failure in notifications
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 717 |[39m
+     [90m 718 |[39m             [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39mpost([32m'/api/quotation/1/send-whatsapp'[39m)[33m.[39msend({ recipient_phone[33m:[39m [32m'123'[39m })[33m;[39m
+    [31m[1m>[22m[39m[90m 719 |[39m             expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m     |[39m                                     [31m[1m^[22m[39m
+     [90m 720 |[39m         })[33m;[39m
+     [90m 721 |[39m
+     [90m 722 |[39m         it([32m'should return 404 for missing quotation in cancel-schedule'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:719:37)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 63 passed, 64 total
+Snapshots:   0 total
+Time:        2.479 s
+Ran all test suites matching tests/routes/quotation.test.js.
+{"numFailedTestSuites":1,"numFailedTests":1,"numPassedTestSuites":0,"numPassedTests":63,"numPendingTestSuites":0,"numPendingTests":0,"numRuntimeErrorTestSuites":0,"numTodoTests":0,"numTotalTestSuites":1,"numTotalTests":64,"openHandles":[],"snapshot":{"added":0,"didUpdate":false,"failure":false,"filesAdded":0,"filesRemoved":0,"filesRemovedList":[],"filesUnmatched":0,"filesUpdated":0,"matched":0,"total":0,"unchecked":0,"uncheckedKeysByFile":[],"unmatched":0,"updated":0},"startTime":1772550057529,"success":false,"testResults":[{"assertionResults":[{"ancestorTitles":["Quotation Routes","POST /api/quotation"],"duration":136,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation should create a draft quotation","invocations":1,"location":null,"numPassingAsserts":4,"retryReasons":[],"startAt":1772550058730,"status":"passed","title":"should create a draft quotation"},{"ancestorTitles":["Quotation Routes","POST /api/quotation"],"duration":11,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation should return 400 if subject is missing","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550058867,"status":"passed","title":"should return 400 if subject is missing"},{"ancestorTitles":["Quotation Routes","POST /api/quotation"],"duration":27,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation should handle recipients as array and multiple files","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550058879,"status":"passed","title":"should handle recipients as array and multiple files"},{"ancestorTitles":["Quotation Routes","POST /api/quotation"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation should handle recipient update if phone added later","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550058907,"status":"passed","title":"should handle recipient update if phone added later"},{"ancestorTitles":["Quotation Routes","GET /api/quotation"],"duration":9,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation should list all quotations","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550058917,"status":"passed","title":"should list all quotations"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/send"],"duration":113,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/send should send a quotation immediately","invocations":1,"location":null,"numPassingAsserts":3,"retryReasons":[],"startAt":1772550058926,"status":"passed","title":"should send a quotation immediately"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/send"],"duration":35,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/send should handle CSV recipients and auto-subject","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059039,"status":"passed","title":"should handle CSV recipients and auto-subject"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/send"],"duration":9,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/send should return 400 if no recipients found in send","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059075,"status":"passed","title":"should return 400 if no recipients found in send"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/send"],"duration":37,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/send should handle PDF generation failure gracefully","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059085,"status":"passed","title":"should handle PDF generation failure gracefully"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback"],"duration":14,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback should record feedback","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059123,"status":"passed","title":"should record feedback"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback"],"duration":14,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback should normalize feedback types","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059137,"status":"passed","title":"should normalize feedback types"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback"],"duration":9,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback should fail on invalid feedback type","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059152,"status":"passed","title":"should fail on invalid feedback type"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/schedule"],"duration":11,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/schedule should schedule a quotation","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059162,"status":"passed","title":"should schedule a quotation"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/health/test"],"duration":13,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/health/test should return system health","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059174,"status":"passed","title":"should return system health"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/details"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/details should return full details","invocations":1,"location":null,"numPassingAsserts":3,"retryReasons":[],"startAt":1772550059187,"status":"passed","title":"should return full details"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/send-whatsapp"],"duration":12,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/send-whatsapp should send whatsapp","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059198,"status":"passed","title":"should send whatsapp"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/finalize-order"],"duration":11,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/finalize-order should finalize order","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059210,"status":"passed","title":"should finalize order"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/health/jobs"],"duration":15,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/health/jobs should return job health","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059221,"status":"passed","title":"should return job health"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/cancel-schedule"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/cancel-schedule should cancel schedule","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059236,"status":"passed","title":"should cancel schedule"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/download/:id"],"duration":13,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/download/:id should redirect to presigned url","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059247,"status":"passed","title":"should redirect to presigned url"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/recipient/:rid/token-status"],"duration":12,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/recipient/:rid/token-status should return token status","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059260,"status":"passed","title":"should return token status"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback/validate-token"],"duration":13,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback/validate-token should validate token and record feedback","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059273,"status":"passed","title":"should validate token and record feedback"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback/validate-token"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback/validate-token should return 400 if token missing","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059287,"status":"passed","title":"should return 400 if token missing"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback/validate-token"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback/validate-token should return 403 if token invalid","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059297,"status":"passed","title":"should return 403 if token invalid"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback/validate-token"],"duration":9,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback/validate-token should return 403 if quotation id mismatch","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059308,"status":"passed","title":"should return 403 if quotation id mismatch"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/feedback/list"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/feedback/list should return formatted feedback list","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059317,"status":"passed","title":"should return formatted feedback list"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/send-reminder"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/send-reminder should schedule a reminder","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059325,"status":"passed","title":"should schedule a reminder"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/reminders"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/reminders should list reminders","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059332,"status":"passed","title":"should list reminders"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/whatsapp-history"],"duration":8,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/whatsapp-history should list whatsapp send history","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059339,"status":"passed","title":"should list whatsapp send history"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/manufacturer-learning/:id"],"duration":8,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/manufacturer-learning/:id should return learning data","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059347,"status":"passed","title":"should return learning data"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/health/recent"],"duration":8,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/health/recent should return recent activity","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059355,"status":"passed","title":"should return recent activity"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/health/test-send"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/health/test-send should send a test email","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059363,"status":"passed","title":"should send a test email"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/health/test-send"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/health/test-send should return 400 if recipient_email missing in test-send","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059371,"status":"passed","title":"should return 400 if recipient_email missing in test-send"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/health/scheduled-jobs-status"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/health/scheduled-jobs-status should return jobs status","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059378,"status":"passed","title":"should return jobs status"},{"ancestorTitles":["Quotation Routes","GET /api/quotation with filters"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation with filters should return quotations with subject filter","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059386,"status":"passed","title":"should return quotations with subject filter"},{"ancestorTitles":["Quotation Routes","GET /api/quotation with filters"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation with filters should return quotations with status filter","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059392,"status":"passed","title":"should return quotations with status filter"},{"ancestorTitles":["Quotation Routes","GET /api/quotation with filters"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation with filters should return quotations with email filter","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059399,"status":"passed","title":"should return quotations with email filter"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/details 404"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/details 404 should return 404 if quotation not found","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059406,"status":"passed","title":"should return 404 if quotation not found"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/feedback/validate-token errors"],"duration":8,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/feedback/validate-token errors should return 400 if token or recipient_id missing","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059413,"status":"passed","title":"should return 400 if token or recipient_id missing"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/feedback/list"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/feedback/list should return feedback list","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059422,"status":"passed","title":"should return feedback list"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/send-reminder"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/send-reminder should schedule/send a reminder","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059429,"status":"passed","title":"should schedule/send a reminder"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/reminders"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/reminders should return reminders list","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059436,"status":"passed","title":"should return reminders list"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/whatsapp-history"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/whatsapp-history should return whatsapp history","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059443,"status":"passed","title":"should return whatsapp history"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/download/:quotationId"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/download/:quotationId should redirect to presigned URL","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059450,"status":"passed","title":"should redirect to presigned URL"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/download/:quotationId"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/download/:quotationId should return 404 if pdf_s3_key missing","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059457,"status":"passed","title":"should return 404 if pdf_s3_key missing"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/manufacturer-learning/:manufacturer_id"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/manufacturer-learning/:manufacturer_id should return learning data","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059463,"status":"passed","title":"should return learning data"},{"ancestorTitles":["Quotation Routes","GET /api/quotation/:id/recipient/:rid/token-status"],"duration":6,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /api/quotation/:id/recipient/:rid/token-status should return token status","invocations":1,"location":null,"numPassingAsserts":2,"retryReasons":[],"startAt":1772550059469,"status":"passed","title":"should return token status"},{"ancestorTitles":["Quotation Routes","POST /api/quotation/:id/finalize-order error"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes POST /api/quotation/:id/finalize-order error should return 400 if missing fields","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059476,"status":"passed","title":"should return 400 if missing fields"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":67,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle DB error during quotation creation (ROLLBACK)","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059483,"status":"passed","title":"should handle DB error during quotation creation (ROLLBACK)"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should update a quotation status","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059550,"status":"passed","title":"should update a quotation status"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":18,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle error in PUT /:id","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059558,"status":"passed","title":"should handle error in PUT /:id"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":31,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle PDF generation error in send-now flow","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059576,"status":"passed","title":"should handle PDF generation error in send-now flow"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle recipients as JSON string in send","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059607,"status":"passed","title":"should handle recipients as JSON string in send"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":24,"failing":false,"failureDetails":[{"matcherResult":{"actual":500,"expected":200,"message":"expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 500","name":"toBe","pass":false}}],"failureMessages":["Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 500\n    at Object.toBe (C:\\Users\\SASIKUMAR\\Downloads\\distribution-channel-main (2)\\distribution-channel-main\\Radha-Govind-Distribution\\radha-govind-backend\\tests\\routes\\quotation.test.js:719:37)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"],"fullName":"Quotation Routes Extra Coverage Tests should handle WhatsApp send failure in notifications","invocations":1,"location":null,"numPassingAsserts":0,"retryReasons":[],"startAt":1772550059617,"status":"failed","title":"should handle WhatsApp send failure in notifications"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":7,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should return 404 for missing quotation in cancel-schedule","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059642,"status":"passed","title":"should return 404 for missing quotation in cancel-schedule"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":26,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle DB failure in schedule cancellation","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059649,"status":"passed","title":"should handle DB failure in schedule cancellation"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":50,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle feedback recording DB error","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059677,"status":"passed","title":"should handle feedback recording DB error"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":38,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle DB failure in order finalization","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059728,"status":"passed","title":"should handle DB failure in order finalization"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should return recent health activity","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059766,"status":"passed","title":"should return recent health activity"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":12,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should return scheduled jobs status","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059777,"status":"passed","title":"should return scheduled jobs status"},{"ancestorTitles":["Quotation Routes","Extra Coverage Tests"],"duration":25,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes Extra Coverage Tests should handle job health error","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059789,"status":"passed","title":"should handle job health error"},{"ancestorTitles":["Quotation Routes","GET /:id Errors"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /:id Errors should return 404 for missing quotation in GET /:id","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059814,"status":"passed","title":"should return 404 for missing quotation in GET /:id"},{"ancestorTitles":["Quotation Routes","GET /:id Errors"],"duration":22,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /:id Errors should handle DB error in GET /:id","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059825,"status":"passed","title":"should handle DB error in GET /:id"},{"ancestorTitles":["Quotation Routes","GET /:id/details error"],"duration":10,"failing":false,"failureDetails":[],"failureMessages":[],"fullName":"Quotation Routes GET /:id/details error should handle 404 in details","invocations":1,"location":null,"numPassingAsserts":1,"retryReasons":[],"startAt":1772550059848,"status":"passed","title":"should handle 404 in details"}],"endTime":1772550059946,"message":"  ● Quotation Routes › Extra Coverage Tests › should handle WhatsApp send failure in notifications\n\n    expect(received).toBe(expected) // Object.is equality\n\n    Expected: 200\n    Received: 500\n\n    \u001b[0m \u001b[90m 717 |\u001b[39m\n     \u001b[90m 718 |\u001b[39m             \u001b[36mconst\u001b[39m response \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m request(app)\u001b[33m.\u001b[39mpost(\u001b[32m'/api/quotation/1/send-whatsapp'\u001b[39m)\u001b[33m.\u001b[39msend({ recipient_phone\u001b[33m:\u001b[39m \u001b[32m'123'\u001b[39m })\u001b[33m;\u001b[39m\n    \u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 719 |\u001b[39m             expect(response\u001b[33m.\u001b[39mstatus)\u001b[33m.\u001b[39mtoBe(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n     \u001b[90m     |\u001b[39m                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n     \u001b[90m 720 |\u001b[39m         })\u001b[33m;\u001b[39m\n     \u001b[90m 721 |\u001b[39m\n     \u001b[90m 722 |\u001b[39m         it(\u001b[32m'should return 404 for missing quotation in cancel-schedule'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m {\u001b[0m\n\n      at Object.toBe (C:\\Users\\SASIKUMAR\\Downloads\\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:719:37)\n","name":"C:\\Users\\SASIKUMAR\\Downloads\\distribution-channel-main (2)\\distribution-channel-main\\Radha-Govind-Distribution\\radha-govind-backend\\tests\\routes\\quotation.test.js","startTime":1772550057649,"status":"failed","summary":""}],"wasInterrupted":false}

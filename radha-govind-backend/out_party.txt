@@ -1,0 +1,23 @@
+FAIL tests/routes/party.test.js
+  ● Test suite failed to run
+
+    ReferenceError: require is not defined
+
+    [0m [90m  5 |[39m [36mimport[39m axios [36mfrom[39m [32m'axios'[39m[33m;[39m
+     [90m  6 |[39m
+    [31m[1m>[22m[39m[90m  7 |[39m jest[33m.[39mmock([32m'axios'[39m)[33m;[39m
+     [90m    |[39m                    [31m[1m^[22m[39m
+     [90m  8 |[39m
+     [90m  9 |[39m describe([32m'Party routes'[39m[33m,[39m () [33m=>[39m {
+     [90m 10 |[39m     [36mlet[39m app[33m;[39m[0m
+
+      at require (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/party.test.js:7:20)
+      at _getJestObj (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/party.test.js:7:1)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.536 s
+Ran all test suites matching tests/routes/party.test.js.
+(node:22812) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

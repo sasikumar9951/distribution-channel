@@ -1,0 +1,72 @@
+﻿  console.error
+    Error creating product: Error: DB Error
+        at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\products.test.js:141:52)
+        at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+        at new Promise (<anonymous>)
+        at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+        at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+        at processTicksAndRejections (node:internal/process/task_queues:105:5)
+        at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+        at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+        at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+        at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+        at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+        at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+        at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 306 |[39m         }
+     [90m 307 |[39m       } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 308 |[39m         console[33m.[39merror([32m"Error creating product:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 309 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 310 |[39m       }
+     [90m 311 |[39m     }[33m,[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:308:17)
+
+  console.log
+    ≡ƒôè Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+  console.log
+    ≡ƒôª Found 1 products for update
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:639:15)
+
+  console.log
+    ≡ƒôï Rates List Constructed:
+     A 10 / +tax
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:653:15)
+
+  console.log
+    ≡ƒæÑ Found 1 customers for broadcast
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:675:15)
+
+  console.log
+    ≡ƒô▒ Sending daily rates to +111
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:719:19)
+
+  console.log
+    Γ£à Message sent to +111 - SID: SM123
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:741:19)
+
+  console.log
+    ≡ƒôè Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+
+=============================== Coverage summary ===============================
+Statements   : 67.46% ( 226/335 )
+Branches     : 51.79% ( 72/139 )
+Functions    : 62.5% ( 25/40 )
+Lines        : 68.5% ( 224/327 )
+================================================================================

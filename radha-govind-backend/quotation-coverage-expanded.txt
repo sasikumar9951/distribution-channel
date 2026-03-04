@@ -1,0 +1,22 @@
+﻿  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+
+=============================== Coverage summary ===============================
+Statements   : 47.45% ( 224/472 )
+Branches     : 51.33% ( 135/263 )
+Functions    : 43.18% ( 19/44 )
+Lines        : 47.65% ( 224/470 )
+================================================================================

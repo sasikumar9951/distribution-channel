@@ -1,0 +1,835 @@
+﻿node.exe : PASS src/app/(admin)/location-man
+agement/__tests__/LocationManagementPage.tes
+t.tsx (10.865 s)
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: 
+    (PASS src/app/(a....tsx (10.865 s):Str  
+  ing) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommand 
+   Error
+ 
+PASS src/app/(admin)/transport-management/vi
+ew-transport/__tests__/ViewTransportPage.tes
+t.tsx (10.959 s)
+PASS src/app/(admin)/saved-routes/[id]/__tes
+ts__/SavedRouteDetailPage.test.tsx (11.134 
+s)
+PASS src/app/(admin)/party-section/view-part
+y/__tests__/ViewPartyPage.test.tsx (11.164 
+s)
+PASS src/app/share/[token]/__tests__/SharedR
+outePage.test.tsx (11.223 s)
+PASS src/app/(admin)/transport-management/__
+tests__/TransportManagementPage.test.tsx 
+(11.496 s)
+PASS src/app/(admin)/freight-management/view
+-freight/__tests__/ViewFreightPage.test.tsx 
+(11.493 s)
+PASS src/app/(admin)/master-database/product
+s/__tests__/ProductsPage.test.tsx (11.57 s)
+PASS src/components/ui/alert/__tests__/Alert
+.test.tsx (11.986 s)
+PASS src/app/(admin)/route-planning/__tests_
+_/RoutePlanningPage.test.tsx (12.116 s)
+PASS src/app/(full-width-pages)/quotation-fe
+edback/__tests__/QuotationFeedbackPage.test.
+tsx (12.595 s)
+  ΓùÅ Console
+
+    console.error
+      An update to FeedbackContent inside a 
+test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 52 |[39m
+     [90m 53 |[39m         
+[36mconst[39m qData [33m=[39m 
+[36mawait[39m 
+qRes[33m.[39mjson()[33m;[39m
+    [31m[1m>[22m[39m[90m 54 |[39m     
+    setQuotation(qData[33m.[39mquotation)
+[33m;[39m
+     [90m    |[39m         
+[31m[1m^[22m[39m
+     [90m 55 |[39m
+     [90m 56 |[39m         [90m// Token 
+validation will happen on submit, not 
+here[39m
+     [90m 57 |[39m         [90m// This 
+allows users to see the quotation even if 
+token is about to expire[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setQuotation (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)\distri
+bution-channel-main\Radha-Govind-Distributio
+n\radha-govind-frontend\src\app\(full-width-
+pages)../../../../../../../quotation-feedbac
+k/page.tsx:54:9)
+
+    console.error
+      An update to FeedbackContent inside a 
+test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 56 |[39m         [90m// 
+Token validation will happen on submit, not 
+here[39m
+     [90m 57 |[39m         [90m// This 
+allows users to see the quotation even if 
+token is about to expire[39m
+    [31m[1m>[22m[39m[90m 58 |[39m     
+    
+setValidating([36mfalse[39m)[33m;[39m
+     [90m    |[39m         
+[31m[1m^[22m[39m
+     [90m 59 |[39m         
+setLoading([36mfalse[39m)[33m;[39m
+     [90m 60 |[39m       } 
+[36mcatch[39m (err[33m:[39m any) {
+     [90m 61 |[39m         
+console[33m.[39merror([32m"Error 
+fetching quotation:"[39m[33m,[39m 
+err)[33m;[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setValidating (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distr
+ibution-channel-main\Radha-Govind-Distributi
+on\radha-govind-frontend\src\app\(full-width
+-pages)../../../../../../../quotation-feedba
+ck/page.tsx:58:9)
+
+    console.error
+      An update to FeedbackContent inside a 
+test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 57 |[39m         [90m// 
+This allows users to see the quotation even 
+if token is about to expire[39m
+     [90m 58 |[39m         
+setValidating([36mfalse[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 59 |[39m     
+    setLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m         
+[31m[1m^[22m[39m
+     [90m 60 |[39m       } 
+[36mcatch[39m (err[33m:[39m any) {
+     [90m 61 |[39m         
+console[33m.[39merror([32m"Error 
+fetching quotation:"[39m[33m,[39m 
+err)[33m;[39m
+     [90m 62 |[39m         
+setError(err[33m.[39mmessage [33m||[39m 
+[32m"Failed to load 
+quotation"[39m)[33m;[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setLoading (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)\distribu
+tion-channel-main\Radha-Govind-Distribution\
+radha-govind-frontend\src\app\(full-width-pa
+ges)../../../../../../../quotation-feedback/
+page.tsx:59:9)
+
+PASS 
+src/components/form/__tests__/Form.test.tsx
+PASS src/components/form/input/__tests__/Tex
+tArea.test.tsx
+PASS src/app/(admin)/mail-monitoring/__tests
+__/MailMonitoringPage.test.tsx
+  ΓùÅ Console
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 49 |[39m       
+[36mconst[39m res [33m=[39m 
+[36mawait[39m fetch(url)[33m;[39m
+     [90m 50 |[39m       [36mconst[39m 
+data [33m=[39m [36mawait[39m 
+res[33m.[39mjson()[33m;[39m
+    [31m[1m>[22m[39m[90m 51 |[39m     
+  setMails(data[33m.[39mdata [33m||[39m 
+[])[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 52 |[39m     } [36mcatch[39m 
+(error) {
+     [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setMails (C:\Users\SASIKUMAR\Downlo
+ads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\ra
+dha-govind-frontend\src\app\(admin)../../../
+../../../../mail-monitoring/page.tsx:51:7)
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {
+    [31m[1m>[22m[39m[90m 55 |[39m     
+  setLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 56 |[39m     }
+     [90m 57 |[39m   }[33m;[39m
+     [90m 58 |[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setLoading (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)\distribu
+tion-channel-main\Radha-Govind-Distribution\
+radha-govind-frontend\src\app\(admin)../../.
+./../../../../mail-monitoring/page.tsx:55:7)
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 49 |[39m       
+[36mconst[39m res [33m=[39m 
+[36mawait[39m fetch(url)[33m;[39m
+     [90m 50 |[39m       [36mconst[39m 
+data [33m=[39m [36mawait[39m 
+res[33m.[39mjson()[33m;[39m
+    [31m[1m>[22m[39m[90m 51 |[39m     
+  setMails(data[33m.[39mdata [33m||[39m 
+[])[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 52 |[39m     } [36mcatch[39m 
+(error) {
+     [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setMails (C:\Users\SASIKUMAR\Downlo
+ads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\ra
+dha-govind-frontend\src\app\(admin)../../../
+../../../../mail-monitoring/page.tsx:51:7)
+
+    console.error
+      An update to MailMonitoringContent 
+inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 53 |[39m       
+console[33m.[39merror([32m"Error 
+fetching mails:"[39m[33m,[39m 
+error)[33m;[39m
+     [90m 54 |[39m     } 
+[36mfinally[39m {
+    [31m[1m>[22m[39m[90m 55 |[39m     
+  setLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m       
+[31m[1m^[22m[39m
+     [90m 56 |[39m     }
+     [90m 57 |[39m   }[33m;[39m
+     [90m 58 |[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setLoading (C:\Users\SASIKUMAR\Down
+loads\distribution-channel-main (2)\distribu
+tion-channel-main\Radha-Govind-Distribution\
+radha-govind-frontend\src\app\(admin)../../.
+./../../../../mail-monitoring/page.tsx:55:7)
+
+PASS src/app/(full-width-pages)/(auth)/signi
+n/__tests__/SignInPage.test.tsx
+PASS src/app/(admin)/__tests__/AdminDashboar
+d.test.tsx
+PASS src/components/header/__tests__/UserDro
+pdown.test.tsx
+PASS src/components/form/input/__tests__/Che
+ckbox.test.tsx
+PASS src/components/ui/dropdown/__tests__/Dr
+opdownItem.test.tsx
+PASS src/app/(admin)/quotation/__tests__/Quo
+tationPage.test.tsx
+PASS src/components/form/input/__tests__/Rad
+io.test.tsx
+PASS src/components/common/__tests__/ThemeTo
+gglerTwo.test.tsx
+PASS src/app/(admin)/party-section/__tests__
+/PartySectionPage.test.tsx
+  ΓùÅ Console
+
+    console.error
+      An update to PartySectionPage inside 
+a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 36 |[39m       
+[33m.[39mthen((data) [33m=>[39m {
+     [90m 37 |[39m         [36mif[39m 
+(data[33m.[39mdata) {
+    [31m[1m>[22m[39m[90m 38 |[39m     
+      
+setPartyData(data[33m.[39mdata)[33m;[39m
+     [90m    |[39m           
+[31m[1m^[22m[39m
+     [90m 39 |[39m         } 
+[36melse[39m {
+     [90m 40 |[39m           
+console[33m.[39merror([32m"API 
+Error:"[39m[33m,[39m 
+data[33m.[39mmessage [33m||[39m 
+[32m"Unknown error"[39m)[33m;[39m
+     [90m 41 |[39m           
+setPartyData([])[33m;[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setPartyData (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)\distri
+bution-channel-main\Radha-Govind-Distributio
+n\radha-govind-frontend\src\app\(admin)../..
+/../../../../../party-section/page.tsx:38:11
+)
+
+    console.error
+      An update to PartySectionPage inside 
+a test was not wrapped in act(...).
+      
+      When testing, code that causes React 
+state updates should be wrapped into 
+act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the 
+behavior the user would see in the browser. 
+Learn more at 
+https://react.dev/link/wrap-tests-with-act
+
+    [0m [90m 41 |[39m           
+setPartyData([])[33m;[39m
+     [90m 42 |[39m         }
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    setIsLoading([36mfalse[39m)[33m;[39m
+     [90m    |[39m         
+[31m[1m^[22m[39m
+     [90m 44 |[39m       })
+     [90m 45 |[39m       
+[33m.[39m[36mcatch[39m((error) 
+[33m=>[39m {
+     [90m 46 |[39m         
+console[33m.[39merror([32m"Fetch 
+Error:"[39m[33m,[39m 
+error)[33m;[39m[0m
+
+      at C:\Users\SASIKUMAR\Downloads\distri
+bution-channel-main (2)../../../../../../../
+distribution-channel-main/Radha-Govind-Distr
+ibution/radha-govind-frontend/node_modules/r
+eact-dom/cjs/react-dom-client.development.js
+:18758:19
+      at runWithFiberInDEV (C:\Users\SASIKUM
+AR\Downloads\distribution-channel-main (2)..
+/../../../../../../distribution-channel-main
+/Radha-Govind-Distribution/radha-govind-fron
+tend/node_modules/react-dom/cjs/react-dom-cl
+ient.development.js:874:13)
+      at warnIfUpdatesNotWrappedWithActDEV (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/react-dom/
+cjs/react-dom-client.development.js:18757:9)
+      at scheduleUpdateOnFiber (C:\Users\SAS
+IKUMAR\Downloads\distribution-channel-main (
+2)../../../../../../../distribution-channel-
+main/Radha-Govind-Distribution/radha-govind-
+frontend/node_modules/react-dom/cjs/react-do
+m-client.development.js:16409:11)
+      at dispatchSetStateInternal (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/react-dom/cjs/react
+-dom-client.development.js:9170:13)
+      at dispatchSetState (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)../
+../../../../../../distribution-channel-main/
+Radha-Govind-Distribution/radha-govind-front
+end/node_modules/react-dom/cjs/react-dom-cli
+ent.development.js:9127:7)
+      at setIsLoading (C:\Users\SASIKUMAR\Do
+wnloads\distribution-channel-main (2)\distri
+bution-channel-main\Radha-Govind-Distributio
+n\radha-govind-frontend\src\app\(admin)../..
+/../../../../../party-section/page.tsx:43:9)
+
+PASS src/components/form/input/__tests__/Inp
+utField.test.tsx
+PASS src/components/form/__tests__/Select.te
+st.tsx
+PASS src/components/ui/table/__tests__/Table
+.test.tsx
+PASS src/components/ui/modal/__tests__/Modal
+.test.tsx
+PASS src/context/__tests__/SidebarContext.te
+st.tsx
+PASS src/app/(admin)/master-database/__tests
+__/MasterDatabasePage.test.tsx
+PASS src/components/common/__tests__/ThemeTo
+ggleButton.test.tsx
+PASS src/components/tables/__tests__/Paginat
+ion.test.tsx
+PASS src/components/ui/button/__tests__/Butt
+on.test.tsx
+PASS src/components/form/input/__tests__/Rad
+ioSm.test.tsx
+PASS src/components/common/__tests__/ChartTa
+b.test.tsx
+PASS src/components/ui/avatar/__tests__/Avat
+ar.test.tsx
+PASS src/components/form/input/__tests__/Fil
+eInput.test.tsx
+PASS 
+src/context/__tests__/ThemeContext.test.tsx
+PASS src/components/common/__tests__/PageBre
+adCrumb.test.tsx
+PASS src/app/(admin)/saved-routes/__tests__/
+SavedRoutesPage.test.tsx
+PASS src/components/ui/badge/__tests__/Badge
+.test.tsx
+PASS src/components/common/__tests__/ListSea
+rch.test.tsx
+PASS src/components/form/switch/__tests__/Sw
+itch.test.tsx
+PASS src/components/ui/dropdown/__tests__/Dr
+opdown.test.tsx
+PASS src/components/common/__tests__/Compone
+ntCard.test.tsx
+PASS 
+src/components/form/__tests__/Label.test.tsx
+PASS src/components/ui/avatar/__tests__/Avat
+arText.test.tsx
+PASS src/app/(admin)/(others-pages)/blank/__
+tests__/BlankPage.test.tsx
+PASS src/hooks/__tests__/useModal.test.ts
+PASS src/hooks/__tests__/useGoBack.test.ts
+PASS src/components/ui/loader/__tests__/Load
+er.test.tsx
+
+Test Suites: 50 passed, 50 total
+Tests:       252 passed, 252 total
+Snapshots:   0 total
+Time:        34.737 s
+Ran all test suites.
+Force exiting Jest: Have you considered 
+using `--detectOpenHandles` to detect async 
+operations that kept running after all 
+tests finished?

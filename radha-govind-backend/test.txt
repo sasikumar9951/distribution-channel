@@ -1,0 +1,623 @@
+
+> radha-govind-backend@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage --passWithNoTests
+
+(node:14696) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/routes/saved-routes.test.js
+  ● Console
+
+    console.error
+      Error saving route: TypeError: Cannot read properties of undefined (reading 'rows')
+          at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\saved-routes.js:61:22)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 62 |[39m       })[33m;[39m
+     [90m 63 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 64 |[39m       console[33m.[39merror([32m"Error saving route:"[39m[33m,[39m err)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 65 |[39m       res
+     [90m 66 |[39m         [33m.[39mstatus([35m500[39m)
+     [90m 67 |[39m         [33m.[39mjson({ message[33m:[39m [32m"Failed to save route"[39m[33m,[39m error[33m:[39m err[33m.[39mmessage })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/saved-routes.js:64:15)
+
+    console.error
+      Error fetching routes: TypeError: Cannot read properties of undefined (reading 'rows')
+          at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\saved-routes.js:91:26)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m  96 |[39m       })[33m;[39m
+     [90m  97 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m  98 |[39m       console[33m.[39merror([32m"Error fetching routes:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m  99 |[39m       res
+     [90m 100 |[39m         [33m.[39mstatus([35m500[39m)
+     [90m 101 |[39m         [33m.[39mjson({ message[33m:[39m [32m"Failed to fetch routes"[39m[33m,[39m error[33m:[39m err[33m.[39mmessage })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/saved-routes.js:98:15)
+
+    console.error
+      Error fetching shared route: TypeError: Cannot read properties of undefined (reading 'rows')
+          at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\saved-routes.js:136:18)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 138 |[39m       res[33m.[39mjson({ data[33m:[39m result[33m.[39mrows[[35m0[39m] })[33m;[39m
+     [90m 139 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 140 |[39m       console[33m.[39merror([32m"Error fetching shared route:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 141 |[39m       res
+     [90m 142 |[39m         [33m.[39mstatus([35m500[39m)
+     [90m 143 |[39m         [33m.[39mjson({ message[33m:[39m [32m"Failed to fetch shared route"[39m[33m,[39m error[33m:[39m err[33m.[39mmessage })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/saved-routes.js:140:15)
+
+    console.error
+      Error fetching shared route: TypeError: Cannot read properties of undefined (reading 'rows')
+          at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\saved-routes.js:136:18)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 138 |[39m       res[33m.[39mjson({ data[33m:[39m result[33m.[39mrows[[35m0[39m] })[33m;[39m
+     [90m 139 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 140 |[39m       console[33m.[39merror([32m"Error fetching shared route:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 141 |[39m       res
+     [90m 142 |[39m         [33m.[39mstatus([35m500[39m)
+     [90m 143 |[39m         [33m.[39mjson({ message[33m:[39m [32m"Failed to fetch shared route"[39m[33m,[39m error[33m:[39m err[33m.[39mmessage })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/saved-routes.js:140:15)
+
+    console.error
+      Error revoking token: TypeError: Cannot read properties of undefined (reading 'rows')
+          at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\saved-routes.js:185:18)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 187 |[39m       res[33m.[39mjson({ message[33m:[39m [32m"Route is now private"[39m[33m,[39m data[33m:[39m result[33m.[39mrows[[35m0[39m] })[33m;[39m
+     [90m 188 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 189 |[39m       console[33m.[39merror([32m"Error revoking token:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 190 |[39m       res
+     [90m 191 |[39m         [33m.[39mstatus([35m500[39m)
+     [90m 192 |[39m         [33m.[39mjson({ message[33m:[39m [32m"Failed to revoke token"[39m[33m,[39m error[33m:[39m err[33m.[39mmessage })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/saved-routes.js:189:15)
+
+    console.error
+      Error deleting saved route: TypeError: Cannot read properties of undefined (reading 'rows')
+          at rows (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\routes\saved-routes.js:206:18)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+    [0m [90m 208 |[39m       res[33m.[39mjson({ message[33m:[39m [32m"Route deleted"[39m[33m,[39m data[33m:[39m result[33m.[39mrows[[35m0[39m] })[33m;[39m
+     [90m 209 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 210 |[39m       console[33m.[39merror([32m"Error deleting saved route:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 211 |[39m       res
+     [90m 212 |[39m         [33m.[39mstatus([35m500[39m)
+     [90m 213 |[39m         [33m.[39mjson({ message[33m:[39m [32m"Failed to delete route"[39m[33m,[39m error[33m:[39m err[33m.[39mmessage })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/saved-routes.js:210:15)
+
+  ● Saved-Routes routes › should save a public route
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 500
+
+    [0m [90m 41 |[39m         [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39mpost([32m'/api/saved-routes'[39m)[33m.[39msend({ origin[33m:[39m [32m'A'[39m[33m,[39m destination[33m:[39m [32m'B'[39m[33m,[39m is_public[33m:[39m [36mtrue[39m })[33m;[39m
+     [90m 42 |[39m
+    [31m[1m>[22m[39m[90m 43 |[39m         expect(response[33m.[39mstatus)[33m.[39mtoBe([35m201[39m)[33m;[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 44 |[39m         expect(response[33m.[39mbody[33m.[39mdata[33m.[39mis_public)[33m.[39mtoBe([36mtrue[39m)[33m;[39m
+     [90m 45 |[39m         expect(response[33m.[39mbody[33m.[39mdata[33m.[39mshare_token)[33m.[39mtoBe([32m'uuid'[39m)[33m;[39m
+     [90m 46 |[39m     })[33m;[39m[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/saved-routes.test.js:43:33)
+
+  ● Saved-Routes routes › should get paginated saved routes
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 52 |[39m
+     [90m 53 |[39m         [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39m[36mget[39m([32m'/api/saved-routes'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 54 |[39m         expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 55 |[39m         expect(response[33m.[39mbody[33m.[39mdata)[33m.[39mtoHaveLength([35m1[39m)[33m;[39m
+     [90m 56 |[39m     })[33m;[39m
+     [90m 57 |[39m[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/saved-routes.test.js:54:33)
+
+  ● Saved-Routes routes › should fetch public share token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 60 |[39m
+     [90m 61 |[39m         [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39m[36mget[39m([32m'/api/saved-routes/share/token/123'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 62 |[39m         expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 63 |[39m         expect(response[33m.[39mbody[33m.[39mdata[33m.[39mshare_token)[33m.[39mtoBe([32m'123'[39m)[33m;[39m
+     [90m 64 |[39m     })[33m;[39m
+     [90m 65 |[39m[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/saved-routes.test.js:62:33)
+
+  ● Saved-Routes routes › should return 404 for invalid share token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+    [0m [90m 68 |[39m
+     [90m 69 |[39m         [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39m[36mget[39m([32m'/api/saved-routes/share/token/invalid'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 70 |[39m         expect(response[33m.[39mstatus)[33m.[39mtoBe([35m404[39m)[33m;[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 71 |[39m     })[33m;[39m
+     [90m 72 |[39m
+     [90m 73 |[39m     it([32m'should revoke share token'[39m[33m,[39m [36masync[39m () [33m=>[39m {[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/saved-routes.test.js:70:33)
+
+  ● Saved-Routes routes › should revoke share token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 75 |[39m
+     [90m 76 |[39m         [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39mput([32m'/api/saved-routes/1/revoke-token'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 77 |[39m         expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 78 |[39m         expect(response[33m.[39mbody[33m.[39mdata[33m.[39mshare_token)[33m.[39mtoBe([36mnull[39m)[33m;[39m
+     [90m 79 |[39m     })[33m;[39m
+     [90m 80 |[39m[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/saved-routes.test.js:77:33)
+
+  ● Saved-Routes routes › should safely delete a route
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 500
+
+    [0m [90m 83 |[39m
+     [90m 84 |[39m         [36mconst[39m response [33m=[39m [36mawait[39m request(app)[33m.[39m[36mdelete[39m([32m'/api/saved-routes/1'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 85 |[39m         expect(response[33m.[39mstatus)[33m.[39mtoBe([35m200[39m)[33m;[39m
+     [90m    |[39m                                 [31m[1m^[22m[39m
+     [90m 86 |[39m         expect(response[33m.[39mbody[33m.[39mmessage)[33m.[39mtoBe([32m'Route deleted'[39m)[33m;[39m
+     [90m 87 |[39m     })[33m;[39m
+     [90m 88 |[39m })[33m;[39m[0m
+
+      at Object.toBe (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/saved-routes.test.js:85:33)
+
+PASS tests/routes/master-data.test.js
+PASS tests/routes/analytics.test.js
+  ● Console
+
+    console.error
+      Error fetching quotation analytics: Error: DB Error
+          at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\analytics.test.js:49:46)
+          at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+          at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 121 |[39m       })[33m;[39m
+     [90m 122 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 123 |[39m       console[33m.[39merror([32m"Error fetching quotation analytics:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m               [31m[1m^[22m[39m
+     [90m 124 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 125 |[39m     }
+     [90m 126 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/analytics.js:123:15)
+
+PASS tests/utils/quotation-pdf-generator.test.js
+  ● Console
+
+    console.warn
+      ⚠️ Failed to load logo, using text fallback: Unknown image format.
+
+    [0m [90m 52 |[39m           doc[33m.[39mimage(logoPath[33m,[39m margin[33m,[39m [35m30[39m[33m,[39m { height[33m:[39m [35m45[39m[33m,[39m fit[33m:[39m [[35m150[39m[33m,[39m [35m45[39m] })[33m;[39m
+     [90m 53 |[39m         } [36mcatch[39m (e) {
+    [31m[1m>[22m[39m[90m 54 |[39m           console[33m.[39mwarn([32m"⚠️ Failed to load logo, using text fallback:"[39m[33m,[39m e[33m.[39mmessage)[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m 55 |[39m           [90m// Fallback if logo fails[39m
+     [90m 56 |[39m           doc
+     [90m 57 |[39m             [33m.[39mfontSize([35m20[39m)[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/quotation-pdf-generator.js:54:19)
+      at generateQuotationPdf (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/quotation-pdf-generator.js:17:10)
+      at Object.generateQuotationPdf (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/utils/quotation-pdf-generator.test.js:59:33)
+
+PASS tests/routes/freight.test.js
+  ● Console
+
+    console.error
+      Error fetching freight list: Error: DB Error
+          at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\freight.test.js:68:48)
+          at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+          at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 49 |[39m       })[33m;[39m
+     [90m 50 |[39m     } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 51 |[39m       console[33m.[39merror([32m"Error fetching freight list:"[39m[33m,[39m err)[33m;[39m
+     [90m    |[39m               [31m[1m^[22m[39m
+     [90m 52 |[39m       res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m [32m"Database error"[39m })[33m;[39m
+     [90m 53 |[39m     }
+     [90m 54 |[39m   })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/freight.js:51:15)
+
+    console.error
+      Python script exited with code 1
+
+    [0m [90m 233 |[39m     pythonProcess[33m.[39mon([32m"close"[39m[33m,[39m (code) [33m=>[39m {
+     [90m 234 |[39m       [36mif[39m (code [33m!==[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 235 |[39m         console[33m.[39merror([32m`Python script exited with code ${code}`[39m)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 236 |[39m         [36mreturn[39m res
+     [90m 237 |[39m           [33m.[39mstatus([35m500[39m)
+     [90m 238 |[39m           [33m.[39mjson({ error[33m:[39m [32m"Cost calculation failed in Python model."[39m })[33m;[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/freight.js:235:17)
+      at Object.cb (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/freight.test.js:143:40)
+      at on (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/freight.js:233:19)
+      at Layer.handleRequest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/layer.js:152:17)
+      at next (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/route.js:157:13)
+      at next (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/rate-limiter.js:57:7)
+      at Layer.handleRequest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/layer.js:152:17)
+      at next (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/route.js:157:13)
+      at Route.dispatch (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/route.js:117:3)
+      at handle (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:435:11)
+      at Layer.handleRequest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/layer.js:152:17)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:295:15
+      at processParams (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:582:12)
+      at next (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:291:5)
+      at Function.handle (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:186:3)
+      at router (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:60:12)
+      at Layer.handleRequest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/lib/layer.js:152:17)
+      at trimPrefix (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:342:13)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:297:9
+      at processParams (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:582:12)
+      at next (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/router/index.js:291:5)
+      at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/body-parser/lib/read.js:171:5
+      at invokeCallback (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/raw-body/index.js:238:16)
+      at done (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/raw-body/index.js:227:7)
+      at IncomingMessage.onEnd (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/node_modules/raw-body/index.js:287:7)
+
+    console.warn
+      Freight not found for id: 999
+
+    [0m [90m 438 |[39m
+     [90m 439 |[39m       [36mif[39m ([33m![39mresult [33m||[39m result[33m.[39mrowCount [33m===[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 440 |[39m         console[33m.[39mwarn([32m"Freight not found for id:"[39m[33m,[39m id)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 441 |[39m         [36mreturn[39m res[33m.[39mstatus([35m404[39m)[33m.[39mjson({ message[33m:[39m [32m"Freight not found"[39m[33m,[39m id })[33m;[39m
+     [90m 442 |[39m       }
+     [90m 443 |[39m       res[33m.[39mjson({ message[33m:[39m [32m"Deleted successfully"[39m[33m,[39m data[33m:[39m result[33m.[39mrows[[35m0[39m] })[33m;[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/freight.js:440:17)
+
+    console.warn
+      Freight not found for id: 999
+
+    [0m [90m 496 |[39m
+     [90m 497 |[39m       [36mif[39m ([33m![39mresult [33m||[39m result[33m.[39mrowCount [33m===[39m [35m0[39m) {
+    [31m[1m>[22m[39m[90m 498 |[39m         console[33m.[39mwarn([32m"Freight not found for id:"[39m[33m,[39m id)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 499 |[39m         [36mreturn[39m res[33m.[39mstatus([35m404[39m)[33m.[39mjson({ message[33m:[39m [32m"Freight not found"[39m[33m,[39m id })[33m;[39m
+     [90m 500 |[39m       }
+     [90m 501 |[39m[0m
+
+      at warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/freight.js:498:17)
+
+PASS tests/routes/products.test.js
+  ● Console
+
+    console.error
+      Error creating product: Error: DB Error
+          at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\tests\routes\products.test.js:141:52)
+          at Promise.finally.completed (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1557:28)
+          at new Promise (<anonymous>)
+          at callAsyncCircusFn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1497:10)
+          at _callCircusTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1007:40)
+          at processTicksAndRejections (node:internal/process/task_queues:105:5)
+          at _runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:947:3)
+          at C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:849:7
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:862:11)
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at _runTestsForDescribeBlock (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:857:11)
+          at run (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:761:3)
+          at runAndTransformResultsToJestFormat (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\jestAdapterInit.js:1918:21)
+          at jestAdapter (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-circus\build\runner.js:101:19)
+          at runTestInternal (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:275:16)
+          at runTest (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)\distribution-channel-main\Radha-Govind-Distribution\radha-govind-backend\node_modules\jest-runner\build\index.js:343:7)
+
+    [0m [90m 306 |[39m         }
+     [90m 307 |[39m       } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 308 |[39m         console[33m.[39merror([32m"Error creating product:"[39m[33m,[39m err)[33m;[39m
+     [90m     |[39m                 [31m[1m^[22m[39m
+     [90m 309 |[39m         res[33m.[39mstatus([35m500[39m)[33m.[39mjson({ error[33m:[39m err[33m.[39mmessage })[33m;[39m
+     [90m 310 |[39m       }
+     [90m 311 |[39m     }[33m,[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:308:17)
+
+    console.log
+      📊 Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+    console.log
+      📦 Found 1 products for update
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:639:15)
+
+    console.log
+      📋 Rates List Constructed:
+       A 10 / +tax
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:653:15)
+
+    console.log
+      👥 Found 1 customers for broadcast
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:675:15)
+
+    console.log
+      📱 Sending daily rates to +111
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:719:19)
+
+    console.log
+      ✅ Message sent to +111 - SID: SM123
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:741:19)
+
+    console.log
+      📊 Starting Daily Price Update Broadcast...
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/products.js:622:15)
+
+PASS tests/utils/scheduler.test.js
+  ● Console
+
+    console.log
+      ✅ Scheduled quotation 100 with job ID: quote_100_1771997897679
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:68:13)
+
+    console.error
+      ❌ Error scheduling quotation 100: Invalid cron expression: invalid
+
+    [0m [90m 69 |[39m     [36mreturn[39m jobId[33m;[39m
+     [90m 70 |[39m   } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 71 |[39m     console[33m.[39merror(
+     [90m    |[39m             [31m[1m^[22m[39m
+     [90m 72 |[39m       [32m`❌ Error scheduling quotation ${quotation.id}:`[39m[33m,[39m
+     [90m 73 |[39m       err[33m.[39mmessage
+     [90m 74 |[39m     )[33m;[39m[0m
+
+      at Module.error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:71:13)
+      at Object.scheduleQuotation (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/utils/scheduler.test.js:61:27)
+
+    console.log
+      ✅ Quotation 1 sent: 1 success, 0 failed
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:161:13)
+
+    console.log
+      ✅ Scheduled quotation 200 with job ID: quote_200_1771997897702
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:68:13)
+
+    console.log
+      ✅ Cancelled scheduled quotation: quote_200_1771997897702
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:191:13)
+
+    console.log
+      ✅ Resumed scheduled quotation: job_123
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:222:13)
+
+    console.log
+      ✅ Restored scheduled quotation job job_456 for quotation 400
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:278:19)
+
+    console.warn
+      ⚠️  Skipping job job_789: invalid cron expression "invalid"
+
+    [0m [90m 258 |[39m         [90m// Validate cron expression before scheduling[39m
+     [90m 259 |[39m         [36mif[39m ([33m![39mcron[33m.[39mvalidate(job[33m.[39mschedule_cron)) {
+    [31m[1m>[22m[39m[90m 260 |[39m           console[33m.[39mwarn(
+     [90m     |[39m                   [31m[1m^[22m[39m
+     [90m 261 |[39m             [32m`⚠️  Skipping job ${job.job_id}: invalid cron expression "${job.schedule_cron}"`[39m
+     [90m 262 |[39m           )[33m;[39m
+     [90m 263 |[39m           [36mcontinue[39m[33m;[39m[0m
+
+      at Module.warn (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:260:19)
+      at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/utils/scheduler.test.js:161:13)
+
+    console.log
+      ✅ Loaded 1 active scheduled quotation jobs from database
+
+      at Module.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/scheduler.js:292:13)
+
+PASS tests/utils/mailer.test.js
+  ● Console
+
+    console.log
+      ✅ Gmail OAuth2 configured
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/mailer.js:46:15)
+
+    console.log
+      ✅ SMTP configured
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/mailer.js:72:13)
+
+    console.log
+      ✅ SMTP configured
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/mailer.js:72:13)
+
+    console.log
+      ✅ SMTP configured
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/mailer.js:72:13)
+
+    console.log
+      ✅ SMTP configured
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/mailer.js:72:13)
+
+PASS tests/utils/twilio.test.js
+  ● Console
+
+    console.log
+      📎 Using short PDF URL: http://localhost:5000/api/quotation/download/10
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:89:15)
+
+    console.log
+      📎 Including short PDF URL in template message
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:107:15)
+
+    console.log
+      📱 Sending WhatsApp TEMPLATE message to +9876543210
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:117:13)
+
+    console.log
+        Template SID: HXtest
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:118:13)
+
+    console.log
+        Variables: [ 'John Doe', 'Test Quote', '1000', '10', '(PDF URL included)' ]
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:119:13)
+
+    console.log
+      ✅ WhatsApp template message sent! SID: SM123
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:131:13)
+
+    console.log
+      📱 Sending WhatsApp TEMPLATE message to +9876543210
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:117:13)
+
+    console.log
+        Template SID: HXtest
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:118:13)
+
+    console.log
+        Variables: [ 'John Doe', 'Test Quote', '1000', '10', '(no PDF)' ]
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:119:13)
+
+    console.error
+      ❌ WhatsApp Error: Twilio fail undefined undefined
+
+    [0m [90m 165 |[39m     }[33m;[39m
+     [90m 166 |[39m   } [36mcatch[39m (err) {
+    [31m[1m>[22m[39m[90m 167 |[39m     console[33m.[39merror([32m"❌ WhatsApp Error:"[39m[33m,[39m err[33m.[39mmessage[33m,[39m err[33m.[39mcode[33m,[39m err[33m.[39mmoreInfo)[33m;[39m
+     [90m     |[39m             [31m[1m^[22m[39m
+     [90m 168 |[39m     [36mreturn[39m {
+     [90m 169 |[39m       success[33m:[39m [36mfalse[39m[33m,[39m
+     [90m 170 |[39m       error[33m:[39m err[33m.[39mmessage[33m,[39m[0m
+
+      at error (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/utils/twilio.js:167:13)
+      at Object.<anonymous> (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/utils/twilio.test.js:67:28)
+
+FAIL tests/routes/plant.test.js
+  ● Test suite failed to run
+
+    ReferenceError: axios is not defined
+
+    [0m [90m  5 |[39m [36mimport[39m { limiters } [36mfrom[39m [32m'../../utils/rate-limiter.js'[39m[33m;[39m
+     [90m  6 |[39m
+    [31m[1m>[22m[39m[90m  7 |[39m jest[33m.[39mspyOn(axios[33m,[39m [32m'get'[39m)[33m;[39m
+     [90m    |[39m            [31m[1m^[22m[39m
+     [90m  8 |[39m jest[33m.[39mspyOn(limiters[33m,[39m [32m'moderate'[39m)[33m.[39mmockImplementation(() [33m=>[39m (req[33m,[39m res[33m,[39m next) [33m=>[39m next())[33m;[39m
+     [90m  9 |[39m jest[33m.[39mspyOn(limiters[33m,[39m [32m'lenient'[39m)[33m.[39mmockImplementation(() [33m=>[39m (req[33m,[39m res[33m,[39m next) [33m=>[39m next())[33m;[39m
+     [90m 10 |[39m[0m
+
+      at axios (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/plant.test.js:7:12)
+
+FAIL tests/routes/party.test.js
+  ● Test suite failed to run
+
+    ReferenceError: axios is not defined
+
+    [0m [90m  5 |[39m [36mimport[39m { limiters } [36mfrom[39m [32m'../../utils/rate-limiter.js'[39m[33m;[39m
+     [90m  6 |[39m
+    [31m[1m>[22m[39m[90m  7 |[39m jest[33m.[39mspyOn(axios[33m,[39m [32m'get'[39m)[33m;[39m
+     [90m    |[39m            [31m[1m^[22m[39m
+     [90m  8 |[39m jest[33m.[39mspyOn(limiters[33m,[39m [32m'moderate'[39m)[33m.[39mmockImplementation(() [33m=>[39m (req[33m,[39m res[33m,[39m next) [33m=>[39m next())[33m;[39m
+     [90m  9 |[39m jest[33m.[39mspyOn(limiters[33m,[39m [32m'lenient'[39m)[33m.[39mmockImplementation(() [33m=>[39m (req[33m,[39m res[33m,[39m next) [33m=>[39m next())[33m;[39m
+     [90m 10 |[39m[0m
+
+      at axios (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/party.test.js:7:12)
+
+-----------------------------|---------|----------|---------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                                                    
+-----------------------------|---------|----------|---------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+All files                    |   74.34 |    64.78 |   73.68 |      75 |                                                                                                                                                                                      
+ routes                      |   71.35 |    56.76 |   80.55 |   71.85 |                                                                                                                                                                                      
+  analytics.js               |   90.09 |    77.77 |     100 |   90.09 | 183-184,250-251,322-323,364-365,464-465                                                                                                                                              
+  freight.js                 |   81.41 |    73.21 |   84.21 |   82.11 | 127-131,179-180,228-229,246,263-264,287-288,296-302,317,347-352,370-371,397-398,445-446,509-510                                                                                      
+  master-data.js             |   52.13 |    38.63 |   81.81 |   51.78 | 20-143,220-221,246,249-254,285-286                                                                                                                                                   
+  products.js                |   67.71 |    51.78 |   70.83 |   68.57 | 33-34,54-63,71-74,96-112,132,177-178,206-207,230,247-248,274-285,327,344-350,357-400,423-431,472-473,504,518-519,539-540,557,568-569,591,604-609,669-670,686,692,716,745-752,766-767 
+  saved-routes.js            |   69.31 |    58.33 |      75 |   69.31 | 107-120,137-138,149-166,186-187,207-208                                                                                                                                              
+ utils                       |   81.38 |    76.83 |    61.9 |   82.46 |                                                                                                                                                                                      
+  mailer.js                  |      85 |    86.48 |     100 |   84.61 | 49,58-59,84,172,187                                                                                                                                                                  
+  quotation-pdf-generator.js |   98.66 |    97.87 |     100 |   98.63 | 311                                                                                                                                                                                  
+  rate-limiter.js            |      66 |    51.85 |      50 |   68.08 | 41-42,76-109,129,153                                                                                                                                                                 
+  scheduler.js               |   76.84 |    66.66 |   41.66 |   79.34 | 36,42,55,91-92,140-145,165-166,193,208,212,224-232,269,283-288,296                                                                                                                   
+  twilio.js                  |   77.19 |    66.66 |      75 |   77.19 | 14,55,59,71,141,181-194,204-205                                                                                                                                                      
+-----------------------------|---------|----------|---------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Test Suites: 3 failed, 8 passed, 11 total
+Tests:       6 failed, 1 skipped, 67 passed, 74 total
+Snapshots:   0 total
+Time:        3.149 s
+Ran all test suites.

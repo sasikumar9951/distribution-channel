@@ -1,0 +1,43 @@
+﻿node.exe : PASS 
+src/hooks/__tests__/useModal.test.ts
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: 
+    (PASS src/hooks/...seModal.test.ts:Str  
+  ing) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommand 
+   Error
+ 
+PASS src/components/ui/avatar/__tests__/Avat
+arText.test.tsx
+PASS src/components/common/__tests__/Compone
+ntCard.test.tsx
+PASS src/components/form/input/__tests__/Inp
+utField.test.tsx
+PASS src/components/ui/badge/__tests__/Badge
+.test.tsx
+PASS 
+src/components/form/__tests__/Label.test.tsx
+PASS src/context/__tests__/SidebarContext.te
+st.tsx
+PASS src/components/ui/avatar/__tests__/Avat
+ar.test.tsx
+PASS src/components/ui/button/__tests__/Butt
+on.test.tsx
+PASS src/components/common/__tests__/PageBre
+adCrumb.test.tsx
+PASS src/components/ui/alert/__tests__/Alert
+.test.tsx
+PASS 
+src/context/__tests__/ThemeContext.test.tsx
+
+Test Suites: 12 passed, 12 total
+Tests:       50 passed, 50 total
+Snapshots:   0 total
+Time:        7.777 s
+Ran all test suites.
+Force exiting Jest: Have you considered 
+using `--detectOpenHandles` to detect async 
+operations that kept running after all 
+tests finished?

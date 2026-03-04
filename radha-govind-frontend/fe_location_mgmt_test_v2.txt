@@ -1,0 +1,515 @@
+﻿
+> free-nextjs-admin-dashboard@2.0.2 test
+> jest --coverage --passWithNoTests LocationManagementPage.test.tsx
+
+node.exe : FAIL src/app/(admin)/location-manageme
+nt/__tests__/LocationManagementPage.test.tsx
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (FAI 
+   L src/app/(a...ntPage.test.tsx:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  Location Management Page
+    ├ù renders basic elements and loading state 
+(8 ms)
+    ├ù handles navigation buttons (2 ms)
+    ├ù opens modal and handles form submission 
+success (1 ms)
+    ├ù handles form submission error (2 ms)
+    ├ù handles row deletion (2 ms)
+    ├ù handles fetch locations error (1 ms)
+    ├ù closes modal with Cancel button (1 ms)
+
+  ΓùÅ Location Management Page ΓÇ║ renders basic 
+elements and loading state
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ renders basic 
+elements and loading state
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+navigation buttons
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+navigation buttons
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+  ΓùÅ Location Management Page ΓÇ║ opens modal 
+and handles form submission success
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ opens modal 
+and handles form submission success
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+  ΓùÅ Location Management Page ΓÇ║ handles form 
+submission error
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ handles form 
+submission error
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+  ΓùÅ Location Management Page ΓÇ║ handles row 
+deletion
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ handles row 
+deletion
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+  ΓùÅ Location Management Page ΓÇ║ handles fetch 
+locations error
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ handles fetch 
+locations error
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+  ΓùÅ Location Management Page ΓÇ║ closes modal 
+with Cancel button
+
+    TypeError: Cannot redefine property: location
+        at Function.defineProperty (<anonymous>)
+
+    [0m [90m 25 |[39m         [90m// Mock 
+window.location.href assignment[39m
+     [90m 26 |[39m         [36mconst[39m 
+hrefSpy [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+    [31m[1m>[22m[39m[90m 27 |[39m         
+[33mObject[39m[33m.[39mdefineProperty(window[
+33m,[39m [32m'location'[39m[33m,[39m {
+     [90m    |[39m                
+[31m[1m^[22m[39m
+     [90m 28 |[39m             
+value[33m:[39m { href[33m:[39m [32m''[39m 
+}[33m,[39m
+     [90m 29 |[39m             
+writable[33m:[39m [36mtrue[39m[33m,[39m
+     [90m 30 |[39m             
+configurable[33m:[39m [36mtrue[39m[0m
+
+      at Object.defineProperty (C:\Users\SASIKUMA
+R\Downloads\distribution-channel-main (2)\distrib
+ution-channel-main\Radha-Govind-Distribution\radh
+a-govind-frontend\src\app\(admin)../../../../../.
+./../location-management/__tests__/LocationManage
+mentPage.test.tsx:27:16)
+
+  ΓùÅ Location Management Page ΓÇ║ closes modal 
+with Cancel button
+
+    TypeError: Cannot read properties of 
+undefined (reading 'mockRestore')
+
+    [0m [90m 47 |[39m
+     [90m 48 |[39m     afterEach(() 
+[33m=>[39m {
+    [31m[1m>[22m[39m[90m 49 |[39m         
+errorSpy[33m.[39mmockRestore()[33m;[39m
+     [90m    |[39m                  
+[31m[1m^[22m[39m
+     [90m 50 |[39m     })[33m;[39m
+     [90m 51 |[39m
+     [90m 52 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKUMAR\D
+ownloads\distribution-channel-main (2)\distributi
+on-channel-main\Radha-Govind-Distribution\radha-g
+ovind-frontend\src\app\(admin)../../../../../../.
+./location-management/__tests__/LocationManagemen
+tPage.test.tsx:49:18)
+
+-------------------------------------------------|---------|----------|---------|---------|-------------------
+File                                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------------------------------------|---------|----------|---------|---------|-------------------
+All files                                        |    0.59 |        0 |       0 |    0.65 |                   
+ app/(admin)/freight-management/view-freight     |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-328             
+ app/(admin)/location-management                 |   14.28 |        0 |       0 |   14.81 |                   
+  page.tsx                                       |   14.28 |        0 |       0 |   14.81 | 23-184            
+ app/(admin)/location-management/view-location   |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-302             
+ app/(admin)/master-database                     |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-124             
+ app/(admin)/master-database/products            |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-623             
+ app/(admin)/route-planning                      |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-993             
+ app/(admin)/transport-management/view-transport |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-279             
+ app/share/[token]                               |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-44              
+ components/auth                                 |       0 |        0 |       0 |       0 |                   
+  SignInForm.tsx                                 |       0 |        0 |       0 |       0 | 2-86              
+ components/common                               |       0 |        0 |       0 |       0 |                   
+  ChartTab.tsx                                   |       0 |        0 |       0 |       0 | 1-45              
+  ComponentCard.tsx                              |       0 |        0 |       0 |       0 | 1-40              
+  ListSearch.tsx                                 |       0 |        0 |       0 |       0 | 1-22              
+  NotFoundContent.tsx                            |       0 |        0 |       0 |       0 | 1-10              
+  PageBreadCrumb.tsx                             |       0 |      100 |       0 |       0 | 1-51              
+  ThemeToggleButton.tsx                          |       0 |      100 |       0 |       0 | 1-5               
+  ThemeTogglerTwo.tsx                            |       0 |      100 |       0 |       0 | 2-6               
+ components/form                                 |       0 |        0 |       0 |       0 |                   
+  Form.tsx                                       |       0 |      100 |       0 |       0 | 1-23              
+  Label.tsx                                      |       0 |      100 |       0 |       0 | 1-27              
+  MultiSelect.tsx                                |       0 |        0 |       0 |       0 | 1-184             
+  Select.tsx                                     |       0 |        0 |       0 |       0 | 1-75              
+  date-picker.tsx                                |       0 |        0 |       0 |       0 | 1-38              
+ components/form/group-input                     |       0 |        0 |       0 |       0 |                   
+  PhoneInput.tsx                                 |       0 |        0 |       0 |       0 | 2-141             
+ components/form/input                           |       0 |        0 |       0 |       0 |                   
+  Checkbox.tsx                                   |       0 |        0 |       0 |       0 | 12-82             
+  FileInput.tsx                                  |       0 |      100 |       0 |       0 | 1-18              
+  InputField.tsx                                 |       0 |        0 |       0 |       0 | 1-89              
+  Radio.tsx                                      |       0 |        0 |       0 |       0 | 1-65              
+  RadioSm.tsx                                    |       0 |        0 |       0 |       0 | 1-59              
+  TextArea.tsx                                   |       0 |        0 |       0 |       0 | 1-65              
+ components/form/switch                          |       0 |        0 |       0 |       0 |                   
+  Switch.tsx                                     |       0 |        0 |       0 |       0 | 2-74              
+ components/header                               |       0 |        0 |       0 |       0 |                   
+  NotificationDropdown.tsx                       |       0 |        0 |       0 |       0 | 2-21              
+  UserDropdown.tsx                               |       0 |        0 |       0 |       0 | 2-32              
+ components/tables                               |       0 |        0 |       0 |       0 |                   
+  BasicTableOne.tsx                              |       0 |        0 |       0 |       0 | 3-226             
+  Pagination.tsx                                 |       0 |        0 |       0 |       0 | 7-54              
+ components/ui/alert                             |       0 |        0 |       0 |       0 |                   
+  Alert.tsx                                      |       0 |        0 |       0 |       0 | 1-145             
+ components/ui/avatar                            |       0 |        0 |       0 |       0 |                   
+  Avatar.tsx                                     |       0 |        0 |       0 |       0 | 1-65              
+  AvatarText.tsx                                 |       0 |        0 |       0 |       0 | 1-47              
+ components/ui/badge                             |       0 |        0 |       0 |       0 |                   
+  Badge.tsx                                      |       0 |        0 |       0 |       0 | 1-79              
+ components/ui/button                            |       0 |        0 |       0 |       0 |                   
+  Button.tsx                                     |       0 |        0 |       0 |       0 | 1-54              
+ components/ui/dropdown                          |       0 |        0 |       0 |       0 |                   
+  Dropdown.tsx                                   |       0 |        0 |       0 |       0 | 3-38              
+  DropdownItem.tsx                               |       0 |        0 |       0 |       0 | 2-33              
+ components/ui/loader                            |       0 |        0 |       0 |       0 |                   
+  Loader.tsx                                     |       0 |        0 |       0 |       0 | 1-24              
+ components/ui/modal                             |       0 |        0 |       0 |       0 |                   
+  index.tsx                                      |       0 |        0 |       0 |       0 | 2-53              
+ components/ui/table                             |       0 |        0 |       0 |       0 |                   
+  index.tsx                                      |       0 |        0 |       0 |       0 | 1-64              
+ context                                         |       0 |        0 |       0 |       0 |                   
+  SidebarContext.tsx                             |       0 |        0 |       0 |       0 | 2-67              
+  ThemeContext.tsx                               |       0 |        0 |       0 |       0 | 4-62              
+ hooks                                           |       0 |        0 |       0 |       0 |                   
+  useGoBack.ts                                   |       0 |        0 |       0 |       0 | 1-17              
+  useModal.ts                                    |       0 |        0 |       0 |       0 | 2-11              
+-------------------------------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 7 total
+Snapshots:   0 total
+Time:        16.077 s
+Ran all test suites matching 
+LocationManagementPage.test.tsx.

@@ -1,0 +1,52 @@
+﻿
+> free-nextjs-admin-dashboard@2.0.2 test
+> jest --coverage --passWithNoTests src/components/form/__tests__/MultiSelect.test.tsx
+
+node.exe : PASS src/components/form/__tests__/
+MultiSelect.test.tsx
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( 
+   PASS src/compon...Select.test.tsx:String)  
+   [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandEr 
+   ror
+ 
+  MultiSelect Component
+    ΓêÜ renders label and placeholder when no 
+options selected (70 ms)
+    ΓêÜ toggles dropdown when clicked (148 ms)
+    ΓêÜ toggles dropdown with Enter and Space 
+keys (46 ms)
+    ΓêÜ selects an option (40 ms)
+    ΓêÜ toggles an option off by clicking it 
+again (25 ms)
+    ΓêÜ removes an option using the X button 
+(9 ms)
+    ΓêÜ does not open when disabled (27 ms)
+    ΓêÜ handles empty options array (17 ms)
+    ΓêÜ handles defaultSelected values not in 
+options (6 ms)
+    ΓêÜ toggles dropdown when clicking the 
+arrow button (27 ms)
+
+Failed to collect coverage from C:\Users\SASIK
+UMAR\Downloads\distribution-channel-main (2)\d
+istribution-channel-main\Radha-Govind-Distribu
+tion\radha-govind-frontend\src\components\comm
+on\ThemeTogglerTwo.tsx
+ERROR: Jest worker ran out of memory and 
+crashed
+STACK: Error: Jest worker ran out of memory 
+and crashed
+    at ChildProcessWorker._onExit (C:\Users\SA
+SIKUMAR\Downloads\distribution-channel-main (2
+)\distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\node_modules\jes
+t-worker\build\index.js:928:26)
+    at ChildProcess.emit (node:events:524:28)
+    at Process.ChildProcess._handle.onexit 
+(node:internal/child_process:293:12)
+    at Process.callbackTrampoline 
+(node:internal/async_hooks:130:17)

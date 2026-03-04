@@ -1,0 +1,582 @@
+﻿  console.log
+    DEBUG BODY: /api/quotation {
+      subject: 'Test',
+      body: 'Content',
+      recipients: '[{"email":"test@test.com"}]'
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: BEGIN undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotations(subject, body, from_email, status, schedule_type, schedule_cron, next_run) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING * [
+      'Test',    'Content',
+      undefined, 'Draft',
+      'none',    null,
+      null
+    ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT id, recipient_phone FROM quotation_recipients 
+           WHERE quotation_id=$1 AND (recipient_email=$2 OR recipient_phone=$3) [ 1, 'test@test.com', null ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4) RETURNING id [ 1, 'test@test.com', null, null ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    Γ£à Created new recipient: ID 10 for test@test.com
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:47:15)
+
+  console.log
+    SQL: SELECT feedback_token FROM quotation_recipients WHERE id=$1 [ 10 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: COMMIT undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation { body: 'Content' }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    DEBUG BODY: /api/quotation undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotations ORDER BY created_at DESC undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/send {
+      subject: 'Test',
+      body: 'Content',
+      recipients: '[{"email":"test@test.com"}]'
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: BEGIN undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotations(
+                subject, body, from_email, status, 
+                origin, destination, vehicle, price, distance, product_id
+              ) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING * [
+      'Test',    'Content',
+      undefined, 'Draft',
+      null,      null,
+      null,      null,
+      null,      null
+    ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT id, recipient_phone FROM quotation_recipients 
+           WHERE quotation_id=$1 AND (recipient_email=$2 OR recipient_phone=$3) [ 1, 'test@test.com', null ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotation_recipients(quotation_id, recipient_email, recipient_phone, recipient_name) VALUES($1,$2,$3,$4) [ 1, 'test@test.com', null, null ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: COMMIT undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotation_attachments(quotation_id, file_name, file_path, file_type, file_size) VALUES($1, $2, $3, $4, $5) [
+      1,
+      'quotation.pdf',
+      'quotations/1/quotation-1772281193469.pdf',
+      'application/pdf',
+      11
+    ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotations SET pdf_s3_key=$1 WHERE id=$2 [ 'quotations/1/quotation-1772281193469.pdf', 1 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT * FROM quotation_recipients WHERE quotation_id=$1 [ 1 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT feedback_token FROM quotation_recipients WHERE id=$1 [ 10 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotation_recipients SET status=$1, last_sent_at=NOW() WHERE id=$2 [ 'Sent', 10 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotations SET status=$1, sent_at=NOW() WHERE id=$2 [ 'Sent', 1 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/feedback { recipient_id: 10, feedback_type: 'Interested', feedback_rating: 5 }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: INSERT INTO quotation_feedback(
+              quotation_id, recipient_id, feedback_rating, feedback_comment, feedback_type
+            ) VALUES($1, $2, $3, $4, $5) RETURNING * [ '1', 10, 5, undefined, 'Interested' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotation_recipients SET status=$1 WHERE id=$2 [ 'FeedbackReceived', 10 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/feedback { recipient_id: 10, feedback_type: 'Approve' }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: INSERT INTO quotation_feedback(
+              quotation_id, recipient_id, feedback_rating, feedback_comment, feedback_type
+            ) VALUES($1, $2, $3, $4, $5) RETURNING * [ '1', 10, undefined, undefined, 'Quote Accepted' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotation_recipients SET status=$1 WHERE id=$2 [ 'FeedbackReceived', 10 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/schedule { schedule_type: 'once', next_run: '2023-12-31' }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotations WHERE id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotations SET status=$1, schedule_type=$2, schedule_cron=$3, next_run=$4 WHERE id=$5 [ 'Scheduled', 'once', null, '2023-12-31', '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/health/test undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT COUNT(*) FROM quotations undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT COUNT(*) FROM quotation_reminders WHERE status='Pending' undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/details undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotations WHERE id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT * FROM quotation_recipients WHERE quotation_id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT * FROM quotation_attachments WHERE quotation_id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT * FROM quotation_feedback WHERE quotation_id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT * FROM mail_replies WHERE quotation_id=$1 ORDER BY received_at DESC [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/send-whatsapp { recipient_phone: '+911234567890' }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotations WHERE id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT id FROM quotation_recipients 
+               WHERE quotation_id = $1 AND recipient_phone = $2 [ '1', '+911234567890' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotation_recipients (quotation_id, recipient_phone, recipient_name, recipient_email)
+                 VALUES ($1, $2, $3, $4) [ '1', '+911234567890', 'Ad-hoc User', null ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    Γ£à Saved ad-hoc recipient: +911234567890 for quotation 1
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:496:19)
+
+  console.log
+    ≡ƒô▒ Sending Template WhatsApp to +911234567890
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/routes/quotation.js:525:15)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/finalize-order { final_price: 1000, manufacturer_id: 5 }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: BEGIN undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT * FROM quotations WHERE id = $1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: 
+              INSERT INTO manufacturer_pricing_history 
+              (manufacturer_id, source_location, destination_location, quoted_price, final_price, quotation_id, notes, created_at)
+              VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
+              RETURNING *
+             [ 5, 'A', 'B', 0, 1000, '1', undefined ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: 
+              INSERT INTO manufacturer_route_pricing 
+              (manufacturer_id, source_location, destination_location, avg_price, total_orders, last_updated)
+              VALUES ($1, $2, $3, $4, 1, NOW())
+              ON CONFLICT (manufacturer_id, source_location, destination_location)
+              DO UPDATE SET 
+                avg_price = (SELECT AVG(final_price) FROM manufacturer_pricing_history 
+                            WHERE manufacturer_id = $1 AND source_location = $2 AND destination_location = $3),
+                total_orders = total_orders + 1,
+                last_updated = NOW()
+              RETURNING *
+             [ 5, 'A', 'B', 1000 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: 
+              UPDATE quotations 
+              SET status = 'Finalized', updated_at = NOW()
+              WHERE id = $1
+              RETURNING *
+             [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: COMMIT undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/health/jobs undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT qsj.*, q.subject as quotation_subject
+             FROM quotation_schedule_jobs qsj
+             LEFT JOIN quotations q ON qsj.quotation_id = q.id
+             ORDER BY qsj.created_at DESC undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT 
+               COUNT(*) as total_sends,
+               SUM(CASE WHEN status='Sent' THEN 1 ELSE 0 END) as successful,
+               SUM(CASE WHEN status='Failed' THEN 1 ELSE 0 END) as failed,
+               MAX(last_sent_at) as last_send_at
+             FROM quotation_recipients
+             WHERE last_sent_at > NOW() - INTERVAL '24 hours' undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/cancel-schedule undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT job_id FROM quotation_schedule_jobs WHERE quotation_id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotations SET status=$1, schedule_type='none' WHERE id=$2 [ 'Draft', '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/download/1 undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/recipient/10/token-status undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/feedback/validate-token {
+      token: 'token-1',
+      recipient_id: 10,
+      feedback_type: 'Interested',
+      feedback_rating: 5
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: BEGIN undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: INSERT INTO quotation_feedback(
+                quotation_id, recipient_id, feedback_rating, feedback_comment, feedback_type
+              ) VALUES($1, $2, $3, $4, $5) RETURNING * [ '1', 10, 5, undefined, 'Interested' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: UPDATE quotation_recipients 
+               SET feedback_submitted_at=NOW(), feedback_token=NULL, feedback_token_expires=NULL, status=$1
+               WHERE id=$2 [ 'FeedbackReceived', 10 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: COMMIT undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/feedback/validate-token { recipient_id: 10 }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/feedback/list undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotations WHERE id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT 
+              fb.id,
+              fb.quotation_id,
+              fb.recipient_id,
+              fb.feedback_rating,
+              fb.feedback_comment,
+              fb.feedback_type,
+              fb.received_at,
+              qr.recipient_email,
+              qr.recipient_name
+             FROM quotation_feedback fb
+             LEFT JOIN quotation_recipients qr ON fb.recipient_id = qr.id
+             WHERE fb.quotation_id=$1
+             ORDER BY fb.received_at DESC [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT COUNT(*) as total FROM quotation_recipients WHERE quotation_id=$1 [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/send-reminder {
+      reminder_type: 'Email',
+      recipient_email: 'test@test.com',
+      scheduled_for: '2023-12-31'
+    }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/reminders undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotation_reminders WHERE quotation_id=$1 ORDER BY scheduled_for DESC [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1/whatsapp-history undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT * FROM quotation_whatsapp_sends WHERE quotation_id=$1 ORDER BY created_at DESC [ '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/manufacturer-learning/5 undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: 
+            SELECT 
+              mph.id,
+              mph.manufacturer_id,
+              mph.source_location,
+              mph.destination_location,
+              mph.quoted_price,
+              mph.final_price,
+              mph.notes,
+              mph.created_at,
+              mrp.avg_price,
+              mrp.total_orders
+            FROM manufacturer_pricing_history mph
+            LEFT JOIN manufacturer_route_pricing mrp 
+              ON mph.manufacturer_id = mrp.manufacturer_id 
+              AND mph.source_location = mrp.source_location
+              AND mph.destination_location = mrp.destination_location
+            WHERE mph.manufacturer_id = $1
+            ORDER BY mph.created_at DESC
+            LIMIT $2 OFFSET $3
+           [ '5', 100, 0 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: 
+            SELECT 
+              COUNT(*) as total_orders,
+              AVG(final_price) as avg_final_price,
+              MIN(final_price) as min_price,
+              MAX(final_price) as max_price,
+              STDDEV(final_price) as price_stddev,
+              COUNT(DISTINCT source_location) as unique_routes,
+              MAX(created_at) as last_order_date
+            FROM manufacturer_pricing_history
+            WHERE manufacturer_id = $1
+           [ '5' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/health/recent undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT 
+               id, subject, status, created_at, updated_at,
+               (SELECT COUNT(*) FROM quotation_recipients WHERE quotation_id=q.id) as recipient_count,
+               (SELECT COUNT(*) FROM quotation_recipients WHERE quotation_id=q.id AND status='Sent') as sent_count,
+               (SELECT COUNT(*) FROM quotation_recipients WHERE quotation_id=q.id AND status='Failed') as failed_count
+             FROM quotations q
+             ORDER BY updated_at DESC
+             LIMIT $1 [ 20 ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    SQL: SELECT 
+               COUNT(*) as total_failures,
+               COUNT(DISTINCT quotation_id) as quotations_with_failures,
+               MAX(last_sent_at) as last_failure_time
+             FROM quotation_recipients
+             WHERE status='Failed' undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/health/test-send { recipient_email: 'admin@test.com' }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    DEBUG BODY: /api/quotation/health/scheduled-jobs-status undefined
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: SELECT 
+               qsj.*,
+               q.subject as quotation_subject,
+               (SELECT COUNT(*) FROM quotation_recipients WHERE quotation_id=qsj.quotation_id) as recipient_count,
+               (SELECT COUNT(*) FROM quotation_recipients WHERE quotation_id=qsj.quotation_id AND status='Sent') as sent_count
+             FROM quotation_schedule_jobs qsj
+             LEFT JOIN quotations q ON qsj.quotation_id = q.id
+             ORDER BY qsj.created_at DESC undefined
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+
+  console.log
+    DEBUG BODY: /api/quotation/1 { status: 'Accepted' }
+
+      at log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:190:21)
+
+  console.log
+    SQL: UPDATE quotations SET status=$1 WHERE id=$2 [ 'Accepted', '1' ]
+
+      at Object.log (C:\Users\SASIKUMAR\Downloads\distribution-channel-main (2)../../../../../../../distribution-channel-main/Radha-Govind-Distribution/radha-govind-backend/tests/routes/quotation.test.js:63:13)
+

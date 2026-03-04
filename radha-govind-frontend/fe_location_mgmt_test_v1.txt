@@ -1,0 +1,833 @@
+﻿
+> free-nextjs-admin-dashboard@2.0.2 test
+> jest --coverage --passWithNoTests LocationManagementPage.test.tsx
+
+node.exe : FAIL src/app/(admin)/location-man
+agement/__tests__/LocationManagementPage.tes
+t.tsx
+At C:\Program Files\nodejs\npm.ps1:29 char:3
++   & $NODE_EXE $NPM_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: 
+(FAI    L 
+src/app/(a...ntPage.test.tsx:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : 
+NativeCommandError
+ 
+  Location Management Page
+    ├ù renders basic elements and loading 
+state (9 ms)
+    ├ù handles navigation buttons (1 ms)
+    ├ù opens modal and handles form 
+submission success
+    ├ù handles form submission error
+    ├ù handles row deletion
+    ├ù handles fetch locations error
+    ├ù closes modal with Cancel button
+
+  ΓùÅ Location Management Page ΓÇ║ renders 
+basic elements and loading state
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ renders 
+basic elements and loading state
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+navigation buttons
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+navigation buttons
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+  ΓùÅ Location Management Page ΓÇ║ opens 
+modal and handles form submission success
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ opens 
+modal and handles form submission success
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+form submission error
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+form submission error
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+row deletion
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+row deletion
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+fetch locations error
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ handles 
+fetch locations error
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+  ΓùÅ Location Management Page ΓÇ║ closes 
+modal with Cancel button
+
+    TypeError: 'toString' called on an 
+object that is not a valid instance of 
+Location.
+
+    [0m [90m 23 |[39m         
+jest[33m.[39mclearAllMocks()[33m;[39m
+     [90m 24 |[39m         
+[36mdelete[39m (window [36mas[39m 
+any)[33m.[39mlocation[33m;[39m
+    [31m[1m>[22m[39m[90m 25 |[39m     
+    window[33m.[39mlocation [33m=[39m { 
+[33m...[39moriginalLocation[33m,[39m 
+href[33m:[39m [32m''[39m } [36mas[39m 
+any[33m;[39m
+     [90m    |[39m                        
+[31m[1m^[22m[39m
+     [90m 26 |[39m         
+window[33m.[39malert [33m=[39m 
+jest[33m.[39mfn()[33m;[39m
+     [90m 27 |[39m         
+window[33m.[39mconfirm [33m=[39m jest[3
+3m.[39mfn()[33m.[39mmockReturnValue([36m
+true[39m)[33m;[39m
+     [90m 28 |[39m         
+jest[33m.[39mspyOn(console[33m,[39m [32
+m'error'[39m)[33m.[39mmockImplementation(
+() [33m=>[39m { })[33m;[39m[0m
+
+      at Object.toString (C:\Users\SASIKUMAR
+\Downloads\distribution-channel-main (2)../.
+./../../../../../distribution-channel-main/R
+adha-Govind-Distribution/radha-govind-fronte
+nd/node_modules/jsdom/lib/jsdom/living/gener
+ated/Location.js:130:17)
+          at String (<anonymous>)
+      at Object.exports.DOMString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:250:10)
+      at Object.exports.USVString (C:\Users\
+SASIKUMAR\Downloads\distribution-channel-mai
+n (2)../../../../../../../distribution-chann
+el-main/Radha-Govind-Distribution/radha-govi
+nd-frontend/node_modules/webidl-conversions/
+lib/index.js:266:21)
+      at Location.set href [as href] (C:\Use
+rs\SASIKUMAR\Downloads\distribution-channel-
+main (2)../../../../../../../distribution-ch
+annel-main/Radha-Govind-Distribution/radha-g
+ovind-frontend/node_modules/jsdom/lib/jsdom/
+living/generated/Location.js:120:37)
+          at Reflect.set (<anonymous>)
+      at Window.set location [as location] (
+C:\Users\SASIKUMAR\Downloads\distribution-ch
+annel-main (2)../../../../../../../distribut
+ion-channel-main/Radha-Govind-Distribution/r
+adha-govind-frontend/node_modules/jsdom/lib/
+jsdom/browser/Window.js:424:15)
+      at Object.<anonymous> (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:25:2
+4)
+
+  ΓùÅ Location Management Page ΓÇ║ closes 
+modal with Cancel button
+
+    TypeError: console.error.mockRestore is 
+not a function
+
+    [0m [90m 41 |[39m     afterEach(() 
+[33m=>[39m {
+     [90m 42 |[39m         
+window[33m.[39mlocation [33m=[39m 
+originalLocation[33m;[39m
+    [31m[1m>[22m[39m[90m 43 |[39m     
+    (console[33m.[39merror [36mas[39m je
+st[33m.[39m[33mMock[39m)[33m.[39mmockR
+estore()[33m;[39m
+     [90m    |[39m                        
+              [31m[1m^[22m[39m
+     [90m 44 |[39m     })[33m;[39m
+     [90m 45 |[39m
+     [90m 46 |[39m     test([32m'renders 
+basic elements and loading 
+state'[39m[33m,[39m [36masync[39m () 
+[33m=>[39m {[0m
+
+      at Object.mockRestore (C:\Users\SASIKU
+MAR\Downloads\distribution-channel-main (2)\
+distribution-channel-main\Radha-Govind-Distr
+ibution\radha-govind-frontend\src\app\(admin
+)../../../../../../../location-management/__
+tests__/LocationManagementPage.test.tsx:43:3
+8)
+
+-------------------------------------------------|---------|----------|---------|---------|-------------------
+File                                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------------------------------------|---------|----------|---------|---------|-------------------
+All files                                        |    0.59 |        0 |       0 |    0.65 |                   
+ app/(admin)/freight-management/view-freight     |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-328             
+ app/(admin)/location-management                 |   14.28 |        0 |       0 |   14.81 |                   
+  page.tsx                                       |   14.28 |        0 |       0 |   14.81 | 23-184            
+ app/(admin)/location-management/view-location   |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-302             
+ app/(admin)/master-database                     |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-124             
+ app/(admin)/master-database/products            |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-623             
+ app/(admin)/route-planning                      |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-993             
+ app/(admin)/transport-management/view-transport |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-279             
+ app/share/[token]                               |       0 |        0 |       0 |       0 |                   
+  page.tsx                                       |       0 |        0 |       0 |       0 | 2-44              
+ components/auth                                 |       0 |        0 |       0 |       0 |                   
+  SignInForm.tsx                                 |       0 |        0 |       0 |       0 | 2-86              
+ components/common                               |       0 |        0 |       0 |       0 |                   
+  ChartTab.tsx                                   |       0 |        0 |       0 |       0 | 1-45              
+  ComponentCard.tsx                              |       0 |        0 |       0 |       0 | 1-40              
+  ListSearch.tsx                                 |       0 |        0 |       0 |       0 | 1-22              
+  NotFoundContent.tsx                            |       0 |        0 |       0 |       0 | 1-10              
+  PageBreadCrumb.tsx                             |       0 |      100 |       0 |       0 | 1-51              
+  ThemeToggleButton.tsx                          |       0 |      100 |       0 |       0 | 1-5               
+  ThemeTogglerTwo.tsx                            |       0 |      100 |       0 |       0 | 2-6               
+ components/form                                 |       0 |        0 |       0 |       0 |                   
+  Form.tsx                                       |       0 |      100 |       0 |       0 | 1-23              
+  Label.tsx                                      |       0 |      100 |       0 |       0 | 1-27              
+  MultiSelect.tsx                                |       0 |        0 |       0 |       0 | 1-184             
+  Select.tsx                                     |       0 |        0 |       0 |       0 | 1-75              
+  date-picker.tsx                                |       0 |        0 |       0 |       0 | 1-38              
+ components/form/group-input                     |       0 |        0 |       0 |       0 |                   
+  PhoneInput.tsx                                 |       0 |        0 |       0 |       0 | 2-141             
+ components/form/input                           |       0 |        0 |       0 |       0 |                   
+  Checkbox.tsx                                   |       0 |        0 |       0 |       0 | 12-82             
+  FileInput.tsx                                  |       0 |      100 |       0 |       0 | 1-18              
+  InputField.tsx                                 |       0 |        0 |       0 |       0 | 1-89              
+  Radio.tsx                                      |       0 |        0 |       0 |       0 | 1-65              
+  RadioSm.tsx                                    |       0 |        0 |       0 |       0 | 1-59              
+  TextArea.tsx                                   |       0 |        0 |       0 |       0 | 1-65              
+ components/form/switch                          |       0 |        0 |       0 |       0 |                   
+  Switch.tsx                                     |       0 |        0 |       0 |       0 | 2-74              
+ components/header                               |       0 |        0 |       0 |       0 |                   
+  NotificationDropdown.tsx                       |       0 |        0 |       0 |       0 | 2-21              
+  UserDropdown.tsx                               |       0 |        0 |       0 |       0 | 2-32              
+ components/tables                               |       0 |        0 |       0 |       0 |                   
+  BasicTableOne.tsx                              |       0 |        0 |       0 |       0 | 3-226             
+  Pagination.tsx                                 |       0 |        0 |       0 |       0 | 7-54              
+ components/ui/alert                             |       0 |        0 |       0 |       0 |                   
+  Alert.tsx                                      |       0 |        0 |       0 |       0 | 1-145             
+ components/ui/avatar                            |       0 |        0 |       0 |       0 |                   
+  Avatar.tsx                                     |       0 |        0 |       0 |       0 | 1-65              
+  AvatarText.tsx                                 |       0 |        0 |       0 |       0 | 1-47              
+ components/ui/badge                             |       0 |        0 |       0 |       0 |                   
+  Badge.tsx                                      |       0 |        0 |       0 |       0 | 1-79              
+ components/ui/button                            |       0 |        0 |       0 |       0 |                   
+  Button.tsx                                     |       0 |        0 |       0 |       0 | 1-54              
+ components/ui/dropdown                          |       0 |        0 |       0 |       0 |                   
+  Dropdown.tsx                                   |       0 |        0 |       0 |       0 | 3-38              
+  DropdownItem.tsx                               |       0 |        0 |       0 |       0 | 2-33              
+ components/ui/loader                            |       0 |        0 |       0 |       0 |                   
+  Loader.tsx                                     |       0 |        0 |       0 |       0 | 1-24              
+ components/ui/modal                             |       0 |        0 |       0 |       0 |                   
+  index.tsx                                      |       0 |        0 |       0 |       0 | 2-53              
+ components/ui/table                             |       0 |        0 |       0 |       0 |                   
+  index.tsx                                      |       0 |        0 |       0 |       0 | 1-64              
+ context                                         |       0 |        0 |       0 |       0 |                   
+  SidebarContext.tsx                             |       0 |        0 |       0 |       0 | 2-67              
+  ThemeContext.tsx                               |       0 |        0 |       0 |       0 | 4-62              
+ hooks                                           |       0 |        0 |       0 |       0 |                   
+  useGoBack.ts                                   |       0 |        0 |       0 |       0 | 1-17              
+  useModal.ts                                    |       0 |        0 |       0 |       0 | 2-11              
+-------------------------------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 7 total
+Snapshots:   0 total
+Time:        5.473 s
+Ran all test suites matching 
+LocationManagementPage.test.tsx.
