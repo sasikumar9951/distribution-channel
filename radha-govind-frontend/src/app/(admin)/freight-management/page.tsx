@@ -7,6 +7,7 @@ import Button from "@/components/ui/button/Button";
 import { PlusIcon } from "@/icons";
 import Label from "@/components/form/Label";
 import Input from "@/components/form/input/InputField";
+import { Modal } from "@/components/ui/modal";
 
 type FreightRecord = {
   id?: number;
@@ -22,6 +23,8 @@ type FreightRecord = {
 export default function FreightManagementPage() {
   const [freightData, setFreightData] = useState<FreightRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Form State
   const initialForm: FreightRecord = {
@@ -61,6 +64,31 @@ export default function FreightManagementPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/freight`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        alert("Freight record added successfully!");
+        setFormData(initialForm);
+        setIsModalOpen(false);
+        fetchFreight();
+      } else {
+        alert("Failed to add freight record");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error adding freight record");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -109,9 +137,11 @@ export default function FreightManagementPage() {
               <tbody>
                 {isLoading ? (
                   <tr><td colSpan={7} className="text-center py-16"><div className="flex flex-col items-center justify-center"><Loader size="md" /><p className="mt-4 text-sm text-gray-500">Loading Freight...</p></div></td></tr>
+                ) : freightData.length === 0 ? (
+                  <tr><td colSpan={8} className="text-center py-6 text-gray-500">No freight records yet</td></tr>
                 ) : (
                   freightData.map((f, idx) => (
-                    <tr key={record.id || idx} className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900">
+                    <tr key={f.id || idx} className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900">
                       <td className="px-5 py-4 text-gray-700 dark:text-white">{formatDate(f.fDate)}</td>
                       <td className="px-5 py-4 text-gray-700 dark:text-white">{f.fromParty}</td>
                       <td className="px-5 py-4 text-gray-700 dark:text-white">{f.toParty}</td>

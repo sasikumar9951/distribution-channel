@@ -68,8 +68,11 @@ describe('Location Management Page', () => {
         fireEvent.click(screen.getByText('Add New Location'));
         expect(screen.getByTestId('modal')).toBeInTheDocument();
 
-        fireEvent.change(screen.getByLabelText('Location Name*'), { target: { name: 'name', value: 'New Loc' } });
-        fireEvent.change(screen.getByLabelText('Party Name'), { target: { name: 'party', value: 'New Party' } });
+        const nameInput = document.querySelector('input[name="name"]') as HTMLInputElement;
+        const partyInput = document.querySelector('input[name="party"]') as HTMLInputElement;
+
+        fireEvent.change(nameInput, { target: { name: 'name', value: 'New Loc' } });
+        fireEvent.change(partyInput, { target: { name: 'party', value: 'New Party' } });
 
         await act(async () => { fireEvent.click(screen.getByText('Save Location')); });
 

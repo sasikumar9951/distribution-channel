@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 jest.mock('next/link', () => ({
@@ -65,5 +65,108 @@ describe('Master Database Page', () => {
     test('renders Start Upload button', () => {
         render(<MasterDatabasePage />);
         expect(screen.getByText('Start Upload')).toBeInTheDocument();
+    });
+
+    test('handles file selection and upload correctly', async () => {
+        render(<MasterDatabasePage />);
+
+        const file = new File(['dummy content'], 'test.csv', { type: 'text/csv' });
+        const input = document.getElementById('fileUpload') as HTMLInputElement;
+
+        fireEvent.change(input, { target: { files: [file] } });
+
+        const typeSelect = document.getElementById('tableType') as HTMLSelectElement;
+        fireEvent.change(typeSelect, { target: { value: 'party' } });
+
+        const uploadBtn = screen.getByText('Start Upload');
+
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: true, json: async () => ({ message: 'Uploaded!' }),
+        }) as any;
+
+        await act(async () => {
+            fireEvent.click(uploadBtn);
+        });
+
+        expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/api/master-data/upload'), expect.objectContaining({ method: 'POST' }));
+        expect(window.alert).toHaveBeenCalledWith('Uploaded!');
+    });
+
+    test('handles upload error response', async () => {
+        render(<MasterDatabasePage />);
+
+        const file = new File([''], 'test.csv');
+        const input = document.getElementById('fileUpload') as HTMLInputElement;
+        fireEvent.change(input, { target: { files: [file] } });
+
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: false, json: async () => ({ error: 'Bad file' }),
+        }) as any;
+
+        await act(async () => {
+            fireEvent.click(screen.getByText('Start Upload'));
+        });
+
+        expect(window.alert).toHaveBeenCalledWith('Error: Bad file');
+    });
+
+    test('handles upload exception', async () => {
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+        render(<MasterDatabasePage />);
+        const input = document.getElementById('fileUpload') as HTMLInputElement;
+        fireEvent.change(input, { target: { files: [new File([''], 'test.csv')] } });
+
+        global.fetch = jest.fn().mockRejectedValue(new Error('Network Error'));
+
+        await act(async () => { fireEvent.click(screen.getByText('Start Upload')); });
+
+        expect(window.alert).toHaveBeenCalledWith('Server Connection Error');
+        errorSpy.mockRestore();
+    });
+
+    test('alerts if uploading without a file', async () => {
+        render(<MasterDatabasePage />);
+        await act(async () => { fireEvent.click(screen.getByText('Start Upload')); });
+        expect(window.alert).toHaveBeenCalledWith('Please select a file!');
+    });
+
+    test('handles successful download', async () => {
+        global.URL.createObjectURL = jest.fn().mockReturnValue('blob:test');
+        global.URL.revokeObjectURL = jest.fn();
+
+        render(<MasterDatabasePage />);
+
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: true, blob: async () => new Blob(),
+        }) as any;
+
+        await act(async () => {
+            fireEvent.click(screen.getByText('📥 Freight List'));
+        });
+
+        expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/api/master-data/download?table=freight'));
+        expect(global.URL.createObjectURL).toHaveBeenCalled();
+    });
+
+    test('handles download error response', async () => {
+        render(<MasterDatabasePage />);
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: false, status: 500, json: async () => ({ error: 'Not found' }),
+        }) as any;
+
+        await act(async () => { fireEvent.click(screen.getByText('📥 Party List')); });
+
+        expect(window.alert).toHaveBeenCalledWith('Download failed: Not found');
+    });
+
+    test('handles download exception', async () => {
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+        render(<MasterDatabasePage />);
+        global.fetch = jest.fn().mockRejectedValue(new Error('Crash'));
+
+        await act(async () => { fireEvent.click(screen.getByText('📥 Party List')); });
+
+        expect(window.alert).toHaveBeenCalledWith('Download failed: Crash');
+        errorSpy.mockRestore();
     });
 });

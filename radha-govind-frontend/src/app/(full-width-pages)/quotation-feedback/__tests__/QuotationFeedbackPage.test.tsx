@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 jest.mock('next/navigation', () => ({
@@ -117,5 +117,109 @@ describe('Quotation Feedback Page', () => {
         render(<QuotationFeedbackPage />);
         // Breadcrumb is always present regardless of state
         expect(screen.getByText('Quotation Feedback')).toBeInTheDocument();
+    });
+
+    test('handles fetching error (Quotation not found)', async () => {
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: false,
+        }) as jest.Mock;
+
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => {
+            expect(screen.getByText('Quotation not found')).toBeInTheDocument();
+            expect(screen.getByText('❌ Error')).toBeInTheDocument();
+        });
+    });
+
+    test('handles fetching exception', async () => {
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+        global.fetch = jest.fn().mockRejectedValue(new Error('Network Crash')) as jest.Mock;
+
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => {
+            expect(screen.getByText('Network Crash')).toBeInTheDocument();
+            expect(screen.getByText('❌ Error')).toBeInTheDocument();
+        });
+        errorSpy.mockRestore();
+    });
+
+    test('handles successful feedback submission with rating interaction', async () => {
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => expect(screen.getByText('Test Subject')).toBeInTheDocument());
+
+        const ratingStars = screen.getAllByText('★');
+        act(() => { fireEvent.click(ratingStars[2]); }); // Click 3rd star
+
+        const commentInput = screen.getByPlaceholderText('Share any thoughts, questions, or reasons for your decision...');
+        act(() => { fireEvent.change(commentInput, { target: { value: 'Looks good' } }); });
+
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: true, json: async () => ({ status: 'success' }),
+        }) as jest.Mock;
+
+        await act(async () => { fireEvent.click(screen.getByText(/Submit Approve Feedback/)); });
+
+        expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('/feedback/validate-token'), expect.objectContaining({
+            method: 'POST',
+            body: expect.stringContaining('Looks good'),
+        }));
+
+        expect(screen.getByText('✅ Thank You!')).toBeInTheDocument();
+        expect(screen.getByText('Feedback Submitted Successfully')).toBeInTheDocument();
+        expect(screen.getByText('Looks good')).toBeInTheDocument();
+    });
+
+    test('handles changing feedback type to Reject', async () => {
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => expect(screen.getByText('Test Subject')).toBeInTheDocument());
+
+        const rejectRadio = document.getElementById('decision-reject') as HTMLInputElement;
+        act(() => { fireEvent.click(rejectRadio); });
+
+        expect(screen.getByText(/Submit Reject Feedback/)).toBeInTheDocument();
+
+        // Assert rating options are hidden
+        expect(screen.queryByText(/Rating \(out of 5\)/)).not.toBeInTheDocument();
+    });
+
+    test('handles feedback API error', async () => {
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => expect(screen.getByText('Test Subject')).toBeInTheDocument());
+
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: false, json: async () => ({ error: 'Token expired' }),
+        }) as jest.Mock;
+
+        await act(async () => { fireEvent.click(screen.getByText(/Submit Approve Feedback/)); });
+
+        expect(screen.getByText('Token expired')).toBeInTheDocument();
+    });
+
+    test('handles feedback API exception', async () => {
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => expect(screen.getByText('Test Subject')).toBeInTheDocument());
+
+        global.fetch = jest.fn().mockRejectedValue(new Error('Network error on submit')) as jest.Mock;
+
+        await act(async () => { fireEvent.click(screen.getByText(/Submit Approve Feedback/)); });
+
+        expect(screen.getByText('Network error on submit')).toBeInTheDocument();
+        errorSpy.mockRestore();
+    });
+
+    test('handles clear button click', async () => {
+        render(<QuotationFeedbackPage />);
+        await waitFor(() => expect(screen.getByText('Test Subject')).toBeInTheDocument());
+
+        const rejectRadio = document.getElementById('decision-reject') as HTMLInputElement;
+        act(() => { fireEvent.click(rejectRadio); });
+
+        const commentInput = screen.getByPlaceholderText('Share any thoughts, questions, or reasons for your decision...');
+        act(() => { fireEvent.change(commentInput, { target: { value: 'Something' } }); });
+
+        act(() => { fireEvent.click(screen.getByText('Clear')); });
+
+        expect(screen.getByText(/Submit Approve Feedback/)).toBeInTheDocument();
     });
 });

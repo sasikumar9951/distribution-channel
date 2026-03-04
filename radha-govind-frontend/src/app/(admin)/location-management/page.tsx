@@ -126,7 +126,7 @@ export default function LocationManagementPage() {
                   <tr><td colSpan={6} className="text-center py-10">Loading...</td></tr>
                 ) : (
                   locations.map((loc, idx) => (
-                    <tr key={plant.id || idx} className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900">
+                    <tr key={loc.id || idx} className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900">
                       <td className="px-5 py-4 text-sm font-medium text-gray-800 dark:text-white">{loc.name}</td>
                       <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-400">{loc.party}</td>
                       <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-400">{loc.location}</td>

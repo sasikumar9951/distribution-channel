@@ -35,6 +35,7 @@ function FeedbackContent() {
       if (!token || !quotationId || !recipientId) {
         setError("Invalid or missing parameters (token, quotation_id, recipient_id)");
         setValidating(false);
+        setLoading(false);
         return;
       }
 
@@ -47,6 +48,7 @@ function FeedbackContent() {
         if (!qRes.ok) {
           setError("Quotation not found");
           setValidating(false);
+          setLoading(false);
           return;
         }
 
