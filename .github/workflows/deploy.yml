@@ -1,4 +1,4 @@
-name: Deploy Application
+name: Auto Deploy to GCP VM
 
 on:
   push:
@@ -14,29 +14,48 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v3
 
-
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      # -------- FRONTEND BUILD --------
 
-      - name: Install Dependencies
-        run: npm install
+      - name: Install Frontend Dependencies
+        run: |
+          cd radha-govind-frontend
+          npm install
 
+      - name: Build Frontend
+        run: |
+          cd radha-govind-frontend
+          npm run build
 
-      - name: Build Project
-        run: npm run build
+      # -------- BACKEND BUILD --------
 
+      - name: Install Backend Dependencies
+        run: |
+          cd radha-govind-backend
+          npm install --omit=dev
 
-      - name: Prepare Deploy Package
+      # -------- CREATE DEPLOY PACKAGE --------
+
+      - name: Prepare Deployment Package
         run: |
           mkdir deploy
-          cp -r .next deploy/
-          cp -r public deploy/
-          cp package.json deploy/
-          cp next.config.js deploy/ || true
+          
+          mkdir deploy/frontend
+          cp -r radha-govind-frontend/.next deploy/frontend
+          cp -r radha-govind-frontend/public deploy/frontend
+          cp radha-govind-frontend/package.json deploy/frontend
+          cp radha-govind-frontend/next.config.js deploy/frontend || true
+          
+          mkdir deploy/backend
+          cp -r radha-govind-backend/* deploy/backend
+          rm -rf deploy/backend/node_modules
+          rm -rf deploy/backend/.git
 
+      # -------- UPLOAD TO SERVER --------
 
       - name: Upload Build to Server
         uses: appleboy/scp-action@v0.1.4
@@ -45,8 +64,9 @@ jobs:
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
           source: "deploy/*"
-          target: "/opt/app/distribution-channel/frontend"
+          target: "/opt/app/distribution-channel/"
 
+      # -------- RESTART SERVER --------
 
       - name: Restart Application
         uses: appleboy/ssh-action@v1.0.0
@@ -55,6 +75,13 @@ jobs:
           username: ${{ secrets.VM_USER }}
           key: ${{ secrets.VM_SSH_KEY }}
           script: |
+
+            # FRONTEND
             cd /opt/app/distribution-channel/frontend
             npm install --production
             pm2 restart frontend || pm2 start npm --name frontend -- start
+
+            # BACKEND
+            cd /opt/app/distribution-channel/backend
+            npm install --omit=dev
+            pm2 restart backend || pm2 start index.js --name backend
