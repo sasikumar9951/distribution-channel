@@ -10,53 +10,51 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout repository
-      - name: Checkout code
-        uses: actions/checkout@v4
 
-      # Setup Node
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # Install backend dependencies
-      - name: Install backend dependencies
+
+      - name: Install Dependencies
+        run: npm install
+
+
+      - name: Build Project
+        run: npm run build
+
+
+      - name: Prepare Deploy Package
         run: |
-          cd radha-govind-backend
-          npm install
+          mkdir deploy
+          cp -r .next deploy/
+          cp -r public deploy/
+          cp package.json deploy/
+          cp next.config.js deploy/ || true
 
-      # Install frontend dependencies and build
-      - name: Build frontend
-        run: |
-          cd radha-govind-frontend
-          npm install
-          npm run build
 
-      # Upload build files to server
-      - name: Upload build files
-        uses: appleboy/scp-action@v0.1.7
+      - name: Upload Build to Server
+        uses: appleboy/scp-action@v0.1.4
         with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
-          source: "radha-govind-backend,radha-govind-frontend/.next,radha-govind-frontend/public,radha-govind-frontend/package.json"
-          target: "/opt/app/app"
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          source: "deploy/*"
+          target: "/opt/app/distribution-channel/frontend"
 
-      # Restart applications on server
-      - name: Restart applications
-        uses: appleboy/ssh-action@v1.0.3
+
+      - name: Restart Application
+        uses: appleboy/ssh-action@v1.0.0
         with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SERVER_SSH_KEY }}
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
           script: |
-            cd /opt/app/app/radha-govind-backend
-            npm install --production
-            pm2 restart backend || pm2 start index.js --name backend
-
-            cd /opt/app/app/radha-govind-frontend
+            cd /opt/app/distribution-channel/frontend
             npm install --production
             pm2 restart frontend || pm2 start npm --name frontend -- start
-
-            pm2 save
