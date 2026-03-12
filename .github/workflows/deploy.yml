@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Checkout repository
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -25,29 +26,25 @@ jobs:
           cd radha-govind-backend
           npm install
 
-      # Install frontend dependencies
-      - name: Install frontend dependencies
+      # Install frontend dependencies and build
+      - name: Build frontend
         run: |
           cd radha-govind-frontend
           npm install
           npm run build
 
-      # Copy build files to server
-      - name: Upload build files to server
+      # Upload build files to server
+      - name: Upload build files
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
-          source: |
-            radha-govind-backend/*
-            radha-govind-frontend/.next/*
-            radha-govind-frontend/package.json
-            radha-govind-frontend/public/*
-          target: /opt/app/app
+          source: "radha-govind-backend,radha-govind-frontend/.next,radha-govind-frontend/public,radha-govind-frontend/package.json"
+          target: "/opt/app/app"
 
-      # Restart application
-      - name: Restart application
+      # Restart applications on server
+      - name: Restart applications
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -61,3 +58,5 @@ jobs:
             cd /opt/app/app/radha-govind-frontend
             npm install --production
             pm2 restart frontend || pm2 start npm --name frontend -- start
+
+            pm2 save
