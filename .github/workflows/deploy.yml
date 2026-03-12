@@ -14,34 +14,40 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v3
 
-      - name: Setup Node.js
+
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # -------- FRONTEND BUILD --------
+
+      # ---------- FRONTEND ----------
 
       - name: Install Frontend Dependencies
         run: |
           cd radha-govind-frontend
           npm install
 
+
       - name: Build Frontend
         run: |
           cd radha-govind-frontend
           npm run build
 
-      # -------- BACKEND BUILD --------
+
+      # ---------- BACKEND ----------
 
       - name: Install Backend Dependencies
         run: |
           cd radha-govind-backend
           npm install --omit=dev
 
-      # -------- CREATE DEPLOY PACKAGE --------
+
+      # ---------- PREPARE DEPLOY PACKAGE ----------
 
       - name: Prepare Deployment Package
         run: |
+
           mkdir deploy
           
           mkdir deploy/frontend
@@ -52,12 +58,14 @@ jobs:
           
           mkdir deploy/backend
           cp -r radha-govind-backend/* deploy/backend
+          
           rm -rf deploy/backend/node_modules
           rm -rf deploy/backend/.git
 
-      # -------- UPLOAD TO SERVER --------
 
-      - name: Upload Build to Server
+      # ---------- UPLOAD BUILD TO SERVER ----------
+
+      - name: Upload to Server
         uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.VM_HOST }}
@@ -65,8 +73,10 @@ jobs:
           key: ${{ secrets.VM_SSH_KEY }}
           source: "deploy/*"
           target: "/opt/app/distribution-channel/"
+          strip_components: 1
 
-      # -------- RESTART SERVER --------
+
+      # ---------- START / RESTART APPLICATION ----------
 
       - name: Restart Application
         uses: appleboy/ssh-action@v1.0.0
@@ -76,10 +86,15 @@ jobs:
           key: ${{ secrets.VM_SSH_KEY }}
           script: |
 
+            mkdir -p /opt/app/distribution-channel/frontend
+            mkdir -p /opt/app/distribution-channel/backend
+
+
             # FRONTEND
             cd /opt/app/distribution-channel/frontend
-            npm install --production
+            npm install --omit=dev
             pm2 restart frontend || pm2 start npm --name frontend -- start
+
 
             # BACKEND
             cd /opt/app/distribution-channel/backend
