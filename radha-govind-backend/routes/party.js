@@ -1,6 +1,29 @@
 import express from "express";
 import axios from "axios";
+import multer from "multer";
 import { limiters } from "../utils/rate-limiter.js";
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
+
+const parseExcelRows = async (buffer) => {
+  const ExcelJS = (await import("exceljs")).default;
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(buffer);
+  const worksheet = workbook.getWorksheet(1);
+  const rows = [];
+  worksheet.eachRow((row, rowNumber) => {
+    if (rowNumber > 1) {
+      const rowData = {};
+      row.eachCell((cell, colNumber) => {
+        const header = worksheet.getRow(1).getCell(colNumber).value;
+        if (header) rowData[header] = cell.value;
+      });
+      rows.push(rowData);
+    }
+  });
+  return rows;
+};
 
 // ...existing code...
 const partyRouterFactory = (pool) => {
@@ -21,12 +44,12 @@ const partyRouterFactory = (pool) => {
           id,
           pname, bname, businesstype, partytype, address, local, city, state, 
           pincode, contactno, hname, desig, "hNo", email, msmestatus, items, "group"
-        FROM party_list 
+        FROM main_party_list 
         ORDER BY pname ASC 
         LIMIT $1 OFFSET $2
       `;
       const dataResult = await client.query(dataQuery, [limit, offset]);
-      const countQuery = "SELECT COUNT(*) FROM party_list";
+      const countQuery = "SELECT COUNT(*) FROM main_party_list";
       const countResult = await client.query(countQuery);
       const totalCount = Number.parseInt(countResult.rows[0].count);
       client.release();
@@ -79,11 +102,11 @@ const partyRouterFactory = (pool) => {
         });
       }
 
-      // STEP 2: Database search - search party_list and master_data for manufacturers
-      // Try party_list first with pagination and optional state
+      // STEP 2: Database search - search main_party_list and master_data for manufacturers
+      // Try main_party_list first with pagination and optional state
       let dbQ = `
         SELECT pname as name, address, city, state, pincode, businesstype
-        FROM party_list
+        FROM main_party_list
         WHERE (city ILIKE $1 OR local ILIKE $1 OR pname ILIKE $1 OR address ILIKE $1)
         -- Filter removed to allow Distillery, Traders, etc.
       `;
@@ -197,6 +220,91 @@ const partyRouterFactory = (pool) => {
     }
   });
 
+  // POST - Create new party
+  router.post("/", moderateLimiter, async (req, res) => {
+    try {
+      const {
+        pname,
+        bname,
+        businesstype,
+        partytype,
+        address,
+        local,
+        city,
+        state,
+        pincode,
+        contactno,
+        hname,
+        desig,
+        hNo,
+        email,
+        msmestatus,
+        items,
+        group,
+        group_name,
+        party_type,
+        broker_name,
+        business_type,
+        external_link,
+        google_location_link
+      } = req.body;
+
+      if (!pname) {
+        return res.status(400).json({ error: "Party name (pname) is required" });
+      }
+
+      const client = await pool.connect();
+
+      // Check for uniqueness
+      const checkResult = await client.query("SELECT id FROM main_party_list WHERE pname = $1", [pname]);
+      if (checkResult.rows.length > 0) {
+        client.release();
+        return res.status(400).json({ error: "A party with this name already exists." });
+      }
+
+      const query = `
+        INSERT INTO main_party_list (
+          pname, bname, businesstype, partytype, address, local, city, state, 
+          pincode, contactno, hname, desig, "hNo", email, msmestatus, items, "group",
+          group_name, party_type, broker_name, business_type, external_link, google_location_link
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23) 
+        RETURNING *
+      `;
+
+      const result = await client.query(query, [
+        pname,
+        bname,
+        businesstype,
+        partytype,
+        address,
+        local,
+        city,
+        state,
+        pincode,
+        contactno,
+        hname,
+        desig,
+        hNo,
+        email,
+        msmestatus,
+        items,
+        group,
+        group_name,
+        party_type,
+        broker_name,
+        business_type,
+        external_link,
+        google_location_link
+      ]);
+
+      client.release();
+      res.status(201).json({ success: true, data: result.rows[0] });
+    } catch (err) {
+      console.error("Error creating party:", err);
+      res.status(500).json({ error: "Failed to create party", details: err.message });
+    }
+  });
+
   // PUT - Update party by ID (using proper id column)
   router.put("/:id", moderateLimiter, async (req, res) => {
     try {
@@ -220,11 +328,28 @@ const partyRouterFactory = (pool) => {
         msmestatus,
         items,
         group,
+        group_name,
+        party_type,
+        broker_name,
+        business_type,
+        external_link,
+        google_location_link
       } = req.body;
 
       const client = await pool.connect();
+
+      // Check for uniqueness
+      if (pname) {
+        const checkQuery = "SELECT id FROM main_party_list WHERE pname = $1 AND id != $2";
+        const checkResult = await client.query(checkQuery, [pname, id]);
+        if (checkResult.rows.length > 0) {
+          client.release();
+          return res.status(400).json({ error: "A party with this name already exists." });
+        }
+      }
+
       const updateQuery = `
-        UPDATE party_list SET
+        UPDATE main_party_list SET
           pname = COALESCE($1, pname),
           bname = COALESCE($2, bname),
           businesstype = COALESCE($3, businesstype),
@@ -241,8 +366,14 @@ const partyRouterFactory = (pool) => {
           email = COALESCE($14, email),
           msmestatus = COALESCE($15, msmestatus),
           items = COALESCE($16, items),
-          "group" = COALESCE($17, "group")
-        WHERE id = $18
+          "group" = COALESCE($17, "group"),
+          group_name = COALESCE($18, group_name),
+          party_type = COALESCE($19, party_type),
+          broker_name = COALESCE($20, broker_name),
+          business_type = COALESCE($21, business_type),
+          external_link = COALESCE($22, external_link),
+          google_location_link = COALESCE($23, google_location_link)
+        WHERE id = $24
         RETURNING *
       `;
 
@@ -264,6 +395,12 @@ const partyRouterFactory = (pool) => {
         msmestatus,
         items,
         group,
+        group_name,
+        party_type,
+        broker_name,
+        business_type,
+        external_link,
+        google_location_link,
         id,
       ]);
 
@@ -290,7 +427,7 @@ const partyRouterFactory = (pool) => {
 
       const client = await pool.connect();
       const deleteQuery = `
-        DELETE FROM party_list
+        DELETE FROM main_party_list
         WHERE id = $1
       `;
 
@@ -307,6 +444,71 @@ const partyRouterFactory = (pool) => {
       res
         .status(500)
         .json({ error: "Failed to delete party", details: err.message });
+    }
+  });
+
+  // EXCEL UPLOAD
+  router.post("/upload-excel", upload.single("file"), async (req, res) => {
+    try {
+      if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+      const rows = await parseExcelRows(req.file.buffer);
+      const client = await pool.connect();
+      let inserted = 0;
+      let failed = [];
+
+      await client.query("BEGIN");
+      for (const row of rows) {
+        try {
+          const pname = row.pname || row["Party Name"] || row.Name;
+          if (!pname) continue;
+
+          // Simple check for existence
+          const check = await client.query("SELECT id FROM main_party_list WHERE pname = $1", [pname]);
+          if (check.rows.length > 0) continue;
+
+          await client.query(
+            `INSERT INTO main_party_list (
+              pname, bname, businesstype, partytype, address, local, city, state, 
+              pincode, contactno, hname, desig, "hNo", email, msmestatus, items, "group",
+              group_name, party_type, broker_name, business_type, external_link, google_location_link
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)`,
+            [
+              pname,
+              row.bname || "",
+              row.businesstype || "",
+              row.partytype || "",
+              row.address || "",
+              row.local || "",
+              row.city || "",
+              row.state || "",
+              row.pincode || "",
+              row.contactno || "",
+              row.hname || "",
+              row.desig || "",
+              row.hNo || row.handler_no || "",
+              row.email || "",
+              row.msmestatus || "",
+              row.items || "",
+              row.group || "",
+              row.group_name || "",
+              row.party_type || "",
+              row.broker_name || "",
+              row.business_type || "",
+              row.external_link || "",
+              row.google_location_link || ""
+            ]
+          );
+          inserted++;
+        } catch (e) {
+          failed.push({ row, error: e.message });
+        }
+      }
+      await client.query("COMMIT");
+      client.release();
+      res.json({ success: true, inserted, failed });
+    } catch (err) {
+      console.error("Party Excel error:", err);
+      res.status(500).json({ error: err.message });
     }
   });
 

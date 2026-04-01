@@ -7,8 +7,9 @@ import { initializeReminderScheduler } from "./utils/reminder-scheduler.js";
 import { loadScheduledJobsFromDatabase } from "./utils/scheduler.js";
 
 const app = express();
+console.log("--- RADHA GOVIND BACKEND STARTUP (BUILD 1008) ---");
 app.disable("x-powered-by");
-const port = 5000;
+const port = 5001;
 app.use(
   cors({
     origin: process.env.FRONTEND_URL || "http://localhost:3000",
@@ -18,7 +19,6 @@ app.use(
 );
 app.use(express.json());
 
-// 1. Create the database connection pool
 if (!process.env.DATABASE_URL) {
   console.error("ERROR: DATABASE_URL environment variable is not set.");
   process.exit(1);
@@ -27,31 +27,25 @@ if (!process.env.DATABASE_URL) {
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
-  connectionTimeoutMillis: 10000, // 10 seconds varaikum wait pannum (New Line)
+  connectionTimeoutMillis: 10000,
 });
-// 2. Test DB Route
-app.get("/test-db", async (req, res) => {
+
+app.get("/api/debug-schema", async (req, res) => {
   try {
     const client = await pool.connect();
-    const result = await client.query("SELECT NOW()");
-    res.json({
-      message: "Database connection successful!",
-      time: result.rows[0].now,
-    });
+    const tables = await client.query("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'");
+    const columns = await client.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public' AND table_name IN ('unit_list', 'freight_list', 'global_settings')");
     client.release();
-  } catch (err) {
-    console.error("Database connection error:", err);
-    res.status(500).json({
-      message: "Database connection failed!",
-      error: err.message,
+    res.json({
+      url: process.env.DATABASE_URL?.substring(0, 30) + "...",
+      tables: tables.rows.map(r => r.table_name),
+      columns: columns.rows
     });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
   }
 });
 
-// 3. Import Routes
-// (All routers are now imported dynamically below for ES module compatibility)
-
-// Dynamic import for ES module compatibility
 const freightModule = await import("./routes/freight.js");
 const partyModule = await import("./routes/party.js");
 const transportModule = await import("./routes/transport.js");
@@ -67,6 +61,8 @@ const freightManagementModule = await import("./routes/freight-management.js");
 const analyticsModule = await import("./routes/analytics.js");
 const adminPricingModule = await import("./routes/admin-pricing.js");
 const twilioWebhookModule = await import("./routes/twilio-webhook.js");
+const productPricesModule = await import("./routes/product-prices.js");
+const internationalModule = await import("./routes/international-logistics.js");
 
 const freightRouter = freightModule.default(pool);
 const partyRouter = partyModule.default(pool);
@@ -84,8 +80,10 @@ const freightManagementRouter = freightManagementModule.default(pool);
 const analyticsRouter = analyticsModule.default(pool);
 const adminPricingRouter = adminPricingModule.default(pool);
 const twilioWebhookRouter = twilioWebhookModule.default(pool);
+const productPricesRouter = productPricesModule.default(pool);
 
-// 4. Use Routes
+const internationalRouter = internationalModule.default(pool);
+
 app.use("/api/freight", freightRouter);
 app.use("/api/party", partyRouter);
 app.use("/api/transport", transportRouter);
@@ -97,31 +95,18 @@ app.use("/api/auth", authRouter);
 app.use("/api/saved-routes", savedRoutesRouter);
 app.use("/api/dashboard", dashboardRouter);
 app.use("/api/mail-monitor", mailMonitorRouter);
-app.use("/api/quotation", quotationRouter); // NEW ROUTE
-app.use("/api/freight-management", freightManagementRouter); // NEW ROUTE
-app.use("/api/analytics", analyticsRouter); // NEW ROUTE
+app.use("/api/quotation", quotationRouter);
+app.use("/api/freight-management", freightManagementRouter);
+app.use("/api/analytics", analyticsRouter);
 app.use("/api/admin", adminPricingRouter);
-app.use("/api/twilio", twilioWebhookRouter); // NEW ROUTE
-// Add this temporarily in index.js to find column names
-app.get("/check-columns", async (req, res) => {
-  try {
-    const result = await pool.query(
-      "SELECT column_name FROM information_schema.columns WHERE table_name = 'freight_list'",
-    );
-    res.json(result.rows.map((row) => row.column_name));
-  } catch (err) {
-    res.send(err.message);
-  }
-});
+app.use("/api/twilio", twilioWebhookRouter);
+app.use("/api/product-prices", productPricesRouter);
+app.use("/api/international-logistics", internationalRouter);
 
-// Initialize reminder scheduler
 initializeReminderScheduler(pool);
-
-// Load scheduled quotation jobs from database on startup
 await loadScheduledJobsFromDatabase(pool);
 console.log("✅ Quotation scheduler initialized on startup");
 
-// 5. Start Server
 app.listen(port, () => {
-  console.log(`Backend server is running on http://localhost:${port}`);
+  console.log("Backend server is running on http://localhost:5001");
 });

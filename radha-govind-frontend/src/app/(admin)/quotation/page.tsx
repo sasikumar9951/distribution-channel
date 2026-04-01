@@ -21,6 +21,7 @@ function QuotationContent() {
   const distance = searchParams.get("distance") || "";
   const initialVehicle = searchParams.get("vehicle") || "Standard Truck";
   const productId = searchParams.get("product") || "";
+  const initialPriceGivenBy = searchParams.get("price_given_by") || "Manufacturer";
 
   // Form States
   const [clientName, setClientName] = useState("");
@@ -32,6 +33,7 @@ function QuotationContent() {
   const [loading, setLoading] = useState(false);
   const [vehicle, setVehicle] = useState<string>(initialVehicle);
   const [product] = useState<string>(productId);
+  const [priceGivenBy, setPriceGivenBy] = useState<string>(initialPriceGivenBy);
 
   // Schedule States
   const [scheduleType, setScheduleType] = useState<
@@ -103,6 +105,7 @@ function QuotationContent() {
     if (product) {
       formData.append("product_id", product);
     }
+    formData.append("price_given_by", priceGivenBy);
 
     if (file) {
       formData.append("attachments", file);
@@ -224,6 +227,14 @@ function QuotationContent() {
                   <option value="Container">Container</option>
                   <option value="Trailer">Trailer</option>
                   <option value="Mini Truck">Mini Truck</option>
+                </select>
+              </div>
+              <div>
+                <Label>Price Given By</Label>
+                <select value={priceGivenBy} onChange={(e) => setPriceGivenBy(e.target.value)} className="w-full rounded-lg border border-gray-300 py-2 px-3">
+                  <option value="Manufacturer">Manufacturer</option>
+                  <option value="Market">Market</option>
+                  <option value="Self">Self</option>
                 </select>
               </div>
             </div>

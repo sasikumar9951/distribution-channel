@@ -18,6 +18,7 @@ type Transport = {
   lorrytype?: string | null;
   loadings?: string | null;
   destinations?: string | null;
+  email?: string | null;
 };
 
 export default function ViewTransportPage() {
@@ -52,7 +53,11 @@ export default function ViewTransportPage() {
     setEditData(transport);
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => setEditData({ ...editData, [e.target.name]: e.target.value });
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (editData) {
+      setEditData({ ...editData, [e.target.name]: e.target.value });
+    }
+  };
 
   const handleSaveEdit = async () => {
     if (!editData || !editingId) return;
@@ -136,8 +141,46 @@ export default function ViewTransportPage() {
       <PageBreadcrumb pageTitle="View Transport" />
       <div className="space-y-6">
         <ComponentCard title="Transport List">
-          <div className="mb-4">
-            <ListSearch value={searchQuery} onChange={setSearchQuery} placeholder="Search transports by name, city, or handler" />
+          <div className="mb-4 flex flex-wrap justify-between items-center gap-3">
+            <div className="flex-1 min-w-[300px]">
+              <ListSearch value={searchQuery} onChange={setSearchQuery} placeholder="Search transports by name, city, or handler" />
+            </div>
+            <div className="flex gap-2">
+              <input
+                id="transport-excel-upload"
+                type="file"
+                accept=".xlsx,.xls,.csv"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  if (!confirm('Upload Transporters file? This will insert records.')) return;
+                  const fd = new FormData();
+                  fd.append('file', file);
+                  try {
+                    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/transport/upload-excel`, {
+                      method: 'POST',
+                      body: fd,
+                    });
+                    const data = await res.json();
+                    if (res.ok) {
+                      alert(`Upload completed. Inserted: ${data.inserted}, Failed: ${data.failed.length}`);
+                      fetchTransports();
+                    } else {
+                      alert(`Upload failed: ${data.error || JSON.stringify(data)}`);
+                    }
+                  } catch (err) {
+                    console.error(err);
+                    alert('Error uploading file');
+                  } finally {
+                    (document.getElementById('transport-excel-upload') as HTMLInputElement).value = '';
+                  }
+                }}
+                className="hidden"
+              />
+              <label htmlFor="transport-excel-upload" className="inline-flex items-center px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer text-sm font-medium transition-all h-[40px]">
+                Upload Excel
+              </label>
+            </div>
           </div>
           <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-800">
             <table className="w-full min-w-[1200px] table-auto">
@@ -149,13 +192,14 @@ export default function ViewTransportPage() {
                   <th className="px-5 py-4">State</th>
                   <th className="px-5 py-4">Handler Name</th>
                   <th className="px-5 py-4">Mobile</th>
+                  <th className="px-5 py-4">Email</th>
                   <th className="px-5 py-4">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredTransports.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="text-center py-10 text-gray-700 dark:text-gray-300">
+                    <td colSpan={8} className="text-center py-10 text-gray-700 dark:text-gray-300">
                       No transports match your search
                     </td>
                   </tr>
@@ -215,6 +259,14 @@ export default function ViewTransportPage() {
                               onChange={handleInputChange}
                             />
                           </td>
+                          <td className="px-5 py-4">
+                            <Input
+                              type="text"
+                              name="email"
+                              value={editData?.email || ""}
+                              onChange={handleInputChange}
+                            />
+                          </td>
                           <td className="px-5 py-4 flex gap-2 whitespace-nowrap">
                             <button
                               type="button"
@@ -256,6 +308,9 @@ export default function ViewTransportPage() {
                           </td>
                           <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-400">
                             {transport.mobile || "-"}
+                          </td>
+                          <td className="px-5 py-4 text-sm text-gray-600 dark:text-gray-400">
+                            {transport.email || "-"}
                           </td>
                           <td className="px-5 py-4 flex gap-2 whitespace-nowrap items-center">
                             <button

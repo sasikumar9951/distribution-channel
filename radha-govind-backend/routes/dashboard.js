@@ -11,7 +11,7 @@ const dashboardRouterFactory = (pool) => {
       const client = await pool.connect();
 
       // 1. Total Customers
-      const partyQuery = await client.query("SELECT COUNT(*) FROM party_list");
+      const partyQuery = await client.query("SELECT COUNT(*) FROM main_party_list");
       const totalCustomers = Number.parseInt(partyQuery.rows[0].count || 0);
 
       // 2. Total Orders (Freight)
@@ -21,7 +21,7 @@ const dashboardRouterFactory = (pool) => {
       const totalOrders = Number.parseInt(freightQuery.rows[0].count || 0);
 
       // 3. Total Manufacturers (Plants)
-      const plantQuery = await client.query("SELECT COUNT(*) FROM plant_list");
+      const plantQuery = await client.query("SELECT COUNT(*) FROM unit_list");
       const totalManufacturers = Number.parseInt(plantQuery.rows[0].count || 0);
 
       // 4. Saved Routes (Quotations/Plans)

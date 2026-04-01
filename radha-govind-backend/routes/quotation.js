@@ -131,7 +131,7 @@ async function sendQuotationNotifications(client, pool, quotation, reqHeaders, f
           rcp.recipient_name || "Customer",
           {
             subject: quotation.subject,
-            cost: quotation.price,
+            cost: quotation.total_cost,
             quotation_id: quotation.id,
           },
           pdfPresignedUrl,
@@ -331,6 +331,7 @@ const quotationRouterFactory = (pool) => {
           schedule_type,
           schedule_cron,
           next_run,
+          price_given_by,
         } = req.body;
         if (!subject) {
           return res.status(400).json({ error: "subject is required" });
@@ -349,7 +350,7 @@ const quotationRouterFactory = (pool) => {
             : recipients || [];
 
         await client.query("BEGIN");
-        const insertQ = `INSERT INTO quotations(subject, body, from_email, status, schedule_type, schedule_cron, next_run) VALUES($1,$2,$3,$4,$5,$6,$7) RETURNING *`;
+        const insertQ = `INSERT INTO quotations(subject, body, from_email, status, schedule_type, schedule_cron, next_run, total_cost, price_given_by) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`;
         const status =
           schedule_type && schedule_type !== "none" ? "Scheduled" : "Draft";
         const r = await client.query(insertQ, [
@@ -360,6 +361,8 @@ const quotationRouterFactory = (pool) => {
           schedule_type || "none",
           schedule_cron || null,
           next_run || null,
+          req.body.price || req.body.total_cost || 0,
+          price_given_by || null,
         ]);
         const quotation = r.rows[0];
 
@@ -529,7 +532,7 @@ const quotationRouterFactory = (pool) => {
         recipient_name || "Customer",
         {
           subject: quotation.subject,
-          cost: quotation.price,
+          cost: quotation.total_cost,
           quotation_id: quotationId,
         },
         pdfUrl, // PDF for WhatsApp
@@ -570,6 +573,7 @@ const quotationRouterFactory = (pool) => {
         const destination = req.body.destination || null;
         const price = req.body.price || req.body.total || null;
         const vehicle = req.body.vehicle || null;
+        const price_given_by = req.body.price_given_by || null;
 
         // Parse recipients
         const parsedRecipients =
@@ -617,8 +621,8 @@ const quotationRouterFactory = (pool) => {
         const r = await client.query(
           `INSERT INTO quotations(
             subject, body, from_email, status, 
-            origin, destination, vehicle, price, distance, product_id
-          ) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+            origin, destination, vehicle, total_cost, distance, product_id, price_given_by
+          ) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
           [
             subject,
             body,
@@ -630,6 +634,7 @@ const quotationRouterFactory = (pool) => {
             price,
             distance,
             product_id,
+            price_given_by,
           ]
         );
         const quotation = r.rows[0];
@@ -1230,7 +1235,7 @@ const quotationRouterFactory = (pool) => {
         // 2. Record in manufacturer_pricing_history for ML training
         const historyInsertQ = `
           INSERT INTO manufacturer_pricing_history 
-          (manufacturer_id, source_location, destination_location, quoted_price, final_price, quotation_id, notes, created_at)
+          (manufacturer_id, source_location, destination_location, total_cost, final_price, quotation_id, notes, created_at)
           VALUES ($1, $2, $3, $4, $5, $6, $7, NOW())
           RETURNING *
         `;

@@ -18,6 +18,8 @@ type FreightRecord = {
   items: string;
   itemsQty: string;
   pmt: number;
+  truck_number?: string;
+  total_cost?: number;
 };
 
 export default function FreightManagementPage() {
@@ -118,7 +120,9 @@ export default function FreightManagementPage() {
         <td className="px-5 py-4 text-gray-700 dark:text-white">{f.transportName}</td>
         <td className="px-5 py-4 text-gray-700 dark:text-white">{f.items}</td>
         <td className="px-5 py-4 text-gray-700 dark:text-white">{f.itemsQty}</td>
-        <td className="px-5 py-4 text-right text-green-600 font-bold">₹{f.pmt}</td>
+        <td className="px-5 py-4 text-gray-700 dark:text-white">{f.truck_number || "-"}</td>
+        <td className="px-5 py-4 text-right">₹{f.pmt}</td>
+        <td className="px-5 py-4 text-right text-blue-600 font-bold">₹{f.total_cost || (parseFloat(f.itemsQty) * f.pmt)}</td>
         <td className="px-5 py-4 text-center">
           <span className="text-xs text-gray-400">—</span>
         </td>
@@ -149,7 +153,41 @@ export default function FreightManagementPage() {
         </div>
 
         <ComponentCard title="Freight Records">
-          <div className="mb-4 flex justify-end">
+          <div className="mb-4 flex flex-wrap justify-end gap-3 items-center">
+            <input
+              id="freight-excel-upload"
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                if (!confirm('Upload Freight file? This will insert records.')) return;
+                const fd = new FormData();
+                fd.append('file', file);
+                try {
+                  const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/freight/upload-excel`, {
+                    method: 'POST',
+                    body: fd,
+                  });
+                  const data = await res.json();
+                  if (res.ok) {
+                    alert(`Upload completed. Inserted: ${data.inserted}, Failed: ${data.failed.length}`);
+                    fetchFreight();
+                  } else {
+                    alert(`Upload failed: ${data.error || JSON.stringify(data)}`);
+                  }
+                } catch (err) {
+                  console.error(err);
+                  alert('Error uploading file');
+                } finally {
+                  (document.getElementById('freight-excel-upload') as HTMLInputElement).value = '';
+                }
+              }}
+              className="hidden"
+            />
+            <label htmlFor="freight-excel-upload" className="inline-flex items-center px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer text-sm font-medium transition-all h-[40px]">
+              Upload Excel
+            </label>
             <Button size="sm" startIcon={<PlusIcon />} onClick={() => setIsModalOpen(true)}>
               Add Freight Record
             </Button>
@@ -160,12 +198,14 @@ export default function FreightManagementPage() {
               <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
                 <tr className="text-left text-sm font-medium text-gray-700 dark:text-white">
                   <th className="px-5 py-4">Date</th>
-                  <th className="px-5 py-4">From Party</th>
-                  <th className="px-5 py-4">To Party</th>
+                  <th className="px-5 py-4">From Main Party</th>
+                  <th className="px-5 py-4">To Main Party</th>
                   <th className="px-5 py-4">Transport</th>
                   <th className="px-5 py-4">Items</th>
                   <th className="px-5 py-4">Qty</th>
-                  <th className="px-5 py-4 text-right">Amount (Pmt)</th>
+                  <th className="px-5 py-4">Truck No</th>
+                  <th className="px-5 py-4 text-right">Rate PMT</th>
+                  <th className="px-5 py-4 text-right">Total Cost</th>
                   <th className="px-5 py-4 text-center">Action</th>
                 </tr>
               </thead>
@@ -192,11 +232,11 @@ export default function FreightManagementPage() {
             {/* 2. Parties */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label>From Party</Label>
+                <Label>From Main Party</Label>
                 <Input type="text" name="fromParty" value={formData.fromParty} onChange={handleInputChange} placeholder="Ex: Chennai Hub" />
               </div>
               <div>
-                <Label>To Party</Label>
+                <Label>To Main Party</Label>
                 <Input type="text" name="toParty" value={formData.toParty} onChange={handleInputChange} placeholder="Ex: Madurai Branch" />
               </div>
             </div>

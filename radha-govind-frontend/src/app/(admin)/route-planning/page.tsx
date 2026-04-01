@@ -7,27 +7,20 @@ import {
   Autocomplete,
   DirectionsRenderer,
   Marker,
-  InfoWindow,
 } from "@react-google-maps/api";
-import { FiMapPin, FiTruck, FiDollarSign, FiClock, FiPackage, FiX, FiCheck, FiAlertCircle, FiChevronRight } from "react-icons/fi";
+import {
+  FiMapPin, FiTruck, FiDollarSign, FiClock, FiPackage,
+  FiX, FiCheck, FiAlertCircle, FiChevronRight, FiNavigation, FiMap, FiSearch, FiInfo, FiAnchor
+} from "react-icons/fi";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import Label from "@/components/form/Label";
 import Button from "../../../components/ui/button/Button";
 
 // --- Styles & Config ---
-const containerStyle = {
-  width: "100%",
-  height: "100%",
-  borderRadius: "1rem",
-};
-
-const defaultCenter = {
-  lat: 21.1458,
-  lng: 79.0882,
-};
+const defaultCenter = { lat: 21.1458, lng: 79.0882 };
 
 const inputStyle =
-  "w-full rounded-xl border border-gray-200 bg-white py-3 px-5 pl-12 text-gray-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 active:border-blue-500 disabled:cursor-default disabled:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:focus:border-blue-400 dark:focus:ring-blue-400/20";
+  "w-full rounded-xl border border-gray-200 bg-white dark:bg-gray-700 py-3 px-5 pl-12 text-gray-900 dark:text-white outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 active:border-blue-500 disabled:cursor-default disabled:bg-gray-100 dark:border-gray-600 dark:focus:border-blue-400 dark:focus:ring-blue-400/20";
 
 const libraries: ("places")[] = ["places"];
 
@@ -40,7 +33,14 @@ interface Plant {
   lat: number;
   lng: number;
   distanceKm: string;
+  pmt?: string;
   source: "DB" | "Google" | "History";
+  category?: "matched" | "similar" | "others";
+  origin?: string;
+  freight?: number;
+  exPrice?: number;
+  deliveredPrice?: number;
+  info?: string;
 }
 
 // Define Type for Product
@@ -50,957 +50,528 @@ interface Product {
   famous_name?: string;
   grade?: string;
   status: "Active" | "Inactive";
+  price_given_by?: string;
 }
 
 // Toast notification type
-interface Toast {
+interface ToastType {
   id: string;
   type: "success" | "error" | "warning" | "info";
   message: string;
   duration?: number;
 }
 
-// Premium Card Component
-const PremiumCard = ({ title, icon: Icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) => (
-  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6 hover:shadow-md transition-shadow">
+// --- Helper Components ---
+
+function SectionHeader({ emoji, title, sub, count, color }: { emoji: string; title: string; sub: string; count: number; color: string }) {
+  return (
+    <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-100 dark:border-gray-700">
+      <span className="text-2xl">{emoji}</span>
+      <div>
+        <h3 className="text-base font-bold text-gray-900 dark:text-white">{title}</h3>
+        <p className="text-xs text-gray-500 dark:text-gray-400">{sub}</p>
+      </div>
+      <span className={`ml-auto text-xs font-bold px-3 py-1 rounded-full ${color}`}>{count} found</span>
+    </div>
+  );
+}
+
+const PremiumCard = ({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) => (
+  <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
     <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100 dark:border-gray-700">
-      <div className="text-blue-600 dark:text-blue-400">{Icon}</div>
+      <div className="text-blue-600 dark:text-blue-400">{icon}</div>
       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h3>
     </div>
     {children}
   </div>
 );
 
-// Toast Component
-const Toast = ({ toast, onClose }: { toast: Toast; onClose: () => void }) => {
+const Toast = ({ toast, onClose }: { toast: ToastType; onClose: () => void }) => {
   useEffect(() => {
-    const timer = setTimeout(onClose, toast.duration || 4000);
+    const timer = setTimeout(onClose, 4000);
     return () => clearTimeout(timer);
-  }, [onClose, toast.duration]);
-
-  const bgColors = {
-    success: "bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-800",
-    error: "bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800",
-    warning: "bg-yellow-50 dark:bg-yellow-900/30 border-yellow-200 dark:border-yellow-800",
-    info: "bg-blue-50 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800",
-  };
-
-  const textColors = {
-    success: "text-green-800 dark:text-green-300",
-    error: "text-red-800 dark:text-red-300",
-    warning: "text-yellow-800 dark:text-yellow-300",
-    info: "text-blue-800 dark:text-blue-300",
-  };
-
-  const icons = {
-    success: <FiCheck className="text-green-600 dark:text-green-400" />,
-    error: <FiAlertCircle className="text-red-600 dark:text-red-400" />,
-    warning: <FiAlertCircle className="text-yellow-600 dark:text-yellow-400" />,
-    info: <FiAlertCircle className="text-blue-600 dark:text-blue-400" />,
-  };
-
+  }, [onClose]);
   return (
-    <div className={`${bgColors[toast.type]} border rounded-lg p-4 flex items-start gap-3 animate-in fade-in slide-in-from-top-2`}>
-      <div className="mt-0.5">{icons[toast.type]}</div>
-      <div className="flex-1">
-        <p className={`${textColors[toast.type]} text-sm font-medium`}>{toast.message}</p>
-      </div>
-      <button
-        onClick={onClose}
-        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-      >
-        <FiX size={18} />
-      </button>
+    <div className={`border rounded-lg p-4 flex items-start gap-3 shadow-lg animate-in slide-in-from-right duration-300 ${toast.type === "success" ? "bg-green-50 border-green-200" : "bg-blue-50 border-blue-200"}`}>
+      <div className="flex-1 text-sm font-medium">{toast.message}</div>
+      <button onClick={onClose}><FiX size={18} /></button>
     </div>
   );
 };
-// --- Helper Functions (Add these above your main component) ---
-const geocodeAddress = async (geocoder: google.maps.Geocoder, address: string) => {
-  return new Promise<{ result: { lat: number; lng: number } | null; status: string }>((resolve) => {
-    geocoder.geocode({ address, componentRestrictions: { country: "IN" } }, (results, status) => {
-      const loc = results?.[0]?.geometry?.location;
-      if (status === 'OK' && loc) {
-        resolve({ result: { lat: loc.lat(), lng: loc.lng() }, status });
-      } else {
-        resolve({ result: null, status: String(status) });
-      }
-    });
-  });
+
+const SupplyTable = ({
+  plants,
+  emptyMsg,
+  originRef,
+  setCost,
+  setDistance,
+  setCostSource,
+  showToast,
+  isFetchingManufacturers,
+  calculateRoute
+}: {
+  plants: any[],
+  emptyMsg: string,
+  originRef: React.RefObject<HTMLInputElement | null>,
+  setCost: React.Dispatch<React.SetStateAction<number | null>>,
+  setDistance: React.Dispatch<React.SetStateAction<string>>,
+  setCostSource: React.Dispatch<React.SetStateAction<string>>,
+  showToast: (m: string, t?: any) => void,
+  isFetchingManufacturers: boolean,
+  calculateRoute: () => Promise<void>
+}) => {
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 8;
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [plants]);
+
+  const totalPages = Math.ceil(plants.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const slicedPlants = plants.slice(startIndex, startIndex + itemsPerPage);
+
+  return (
+    <div className="space-y-4">
+      <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+        <table className="w-full text-left border-collapse min-w-[800px]">
+          <thead className="bg-gray-50/50 dark:bg-gray-900/30 border-b border-gray-100 dark:border-gray-700">
+            <tr>
+              <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider w-16">Rank</th>
+              <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Manufacturer / Origin</th>
+              <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Freight (/MT)</th>
+              <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Ex-Price (/MT)</th>
+              <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right text-green-600 dark:text-green-400">Delivered (/MT)</th>
+              <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Historical Info</th>
+              <th className="p-4 w-10"></th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-50 dark:divide-gray-700/50">
+            {isFetchingManufacturers ? (
+              [1, 2, 3].map(i => (
+                <tr key={i} className="animate-pulse">
+                  <td className="p-4"><div className="h-4 bg-gray-100 dark:bg-gray-700 rounded w-3/4 mb-2"></div><div className="h-3 bg-gray-50 dark:bg-gray-800 rounded w-1/2"></div></td>
+                  <td className="p-4"><div className="h-4 bg-gray-100 dark:bg-gray-700 rounded ml-auto w-16"></div></td>
+                  <td className="p-4"><div className="h-4 bg-gray-100 dark:bg-gray-700 rounded ml-auto w-16"></div></td>
+                  <td className="p-4"><div className="h-5 bg-green-50 dark:bg-green-900/20 rounded ml-auto w-20"></div></td>
+                  <td className="p-4"><div className="h-3 bg-gray-100 dark:bg-gray-700 rounded w-full"></div></td>
+                  <td className="p-4"></td>
+                </tr>
+              ))
+            ) : slicedPlants.length > 0 ? (
+              slicedPlants.map((p, i) => {
+                const rank = startIndex + i + 1;
+                return (
+                  <tr
+                    key={i}
+                    onClick={async () => {
+                      if (originRef.current) originRef.current.value = p.origin;
+                      setCost(p.freight);
+                      setDistance(`${p.distance} km`);
+                      setCostSource("Historical Record");
+                      showToast(`Selected ${p.name}. Updating route...`, "success");
+                      setTimeout(() => calculateRoute(), 100);
+                    }}
+                    className="group hover:bg-blue-50/30 dark:hover:bg-blue-900/10 cursor-pointer transition-colors"
+                  >
+                    <td className="p-4 text-center">
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ${rank === 1 ? 'bg-yellow-100 text-yellow-700 border-2 border-yellow-400' : 'bg-gray-100 text-gray-500'}`}>
+                        #{rank}
+                      </div>
+                    </td>
+                    <td className="p-4 text-sm font-medium">
+                      <div className="flex flex-col">
+                        <div className="flex items-center gap-2">
+                           <span className="font-bold text-gray-900 dark:text-white group-hover:text-blue-600 transition-colors">{p.name}</span>
+                           {rank === 1 && <span className="text-[9px] bg-green-500 text-white px-2 py-0.5 rounded-full font-black uppercase tracking-tighter">Best Feasible Origin</span>}
+                        </div>
+                        <span className="text-[11px] text-gray-500 dark:text-gray-400 flex items-center gap-1 mt-0.5"><FiMapPin size={10} /> {p.origin}</span>
+                      </div>
+                    </td>
+                    <td className="p-4 text-right text-sm font-semibold text-gray-900 dark:text-white">₹{p.freight?.toLocaleString() || 0}</td>
+                    <td className="p-4 text-right text-sm font-semibold text-gray-900 dark:text-white">₹{p.exPrice?.toLocaleString() || 0}</td>
+                    <td className="p-4 text-right text-lg font-black text-green-600 dark:text-green-400">₹{p.deliveredPrice?.toLocaleString() || 0}</td>
+                    <td className="p-4 text-[10px] text-gray-500 dark:text-gray-400 italic"><FiInfo size={12} className="inline mr-1" />{p.info}</td>
+                    <td className="p-4 text-right"><FiChevronRight size={18} className="text-gray-300 group-hover:text-blue-600" /></td>
+                  </tr>
+                );
+              })
+            ) : (
+              <tr><td colSpan={6} className="p-12 text-center text-gray-500 text-sm">{(emptyMsg || "No records found.")}</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      {!isFetchingManufacturers && totalPages > 1 && (
+        <div className="flex justify-between items-center text-xs text-gray-500">
+          <span>{plants.length} records found</span>
+          <div className="flex gap-2">
+            <button onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))} disabled={currentPage === 1} className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-lg disabled:opacity-30">Prev</button>
+            <button onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))} disabled={currentPage === totalPages} className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-lg disabled:opacity-30">Next</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 };
 
-// Extract route calculation results from directions response
-const extractRouteData = (result: google.maps.DirectionsResult) => {
-  const legs = result.routes[0]?.legs;
-  if (!legs || legs.length === 0) return null;
-
-  const totalMeters = legs.reduce((sum, l) => sum + (l.distance?.value || 0), 0);
-  const totalDurationSec = legs.reduce((sum, l) => sum + (l.duration?.value || 0), 0);
-
-  const kmValue = totalMeters / 1000;
-  const distanceStr = kmValue > 0 ? `${kmValue.toFixed(2)} km` : "";
-  const hours = Math.floor(totalDurationSec / 3600);
-  const minutes = Math.floor((totalDurationSec % 3600) / 60);
-  const durationStr = hours > 0 ? `${hours}h ${minutes}m` : `${minutes} mins`;
-
-  return {
-    distance: distanceStr,
-    duration: durationStr,
-    distanceKm: kmValue,
-    lastLeg: legs.at(-1),
-  };
-};
-
-// Fetch cost prediction from backend
-const fetchCostPrediction = async (kmValue: number, vehicleType: string) => {
-  try {
-    const costRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/freight/predict`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        distance_km: kmValue,
-        vehicle_type: vehicleType,
-        fuel_price: 90,
-      }),
-    });
-
-    const costData = await costRes.json().catch(() => ({}));
-
-    if (costRes.ok || typeof costData.estimatedCost === "number") {
-      return {
-        cost: costData.estimatedCost,
-        source: costData.source || "rule-based",
-        success: costRes.ok,
-      };
-    }
-
-    return { cost: null, source: "", success: false };
-  } catch (err) {
-    console.error("Cost prediction error:", err);
-    return { cost: null, source: "", success: false };
-  }
-};
-
-// Handle geocoding retry logic
-const retryRouteWithGeocoding = async (
-  directionsService: google.maps.DirectionsService,
-  originVal: string,
-  destVal: string,
-  wp: Array<{ location: string; stopover: boolean }>
-) => {
-  const geocoder = new google.maps.Geocoder();
-
-  const [originGeo, destGeo] = await Promise.all([
-    geocodeAddress(geocoder, originVal),
-    geocodeAddress(geocoder, destVal),
-  ]);
-
-  if (originGeo.status !== "OK" || originGeo.result === null ||
-    destGeo.status !== "OK" || destGeo.result === null) {
-    return null;
-  }
-
-  // Geocode waypoints if present
-  let retryWaypoints: Array<{ location: { lat: number; lng: number }; stopover: boolean }> | undefined;
-  if (wp.length > 0) {
-    const wpPromises = wp.map((w) => geocodeAddress(geocoder, w.location));
-    const wpResults = await Promise.all(wpPromises);
-    retryWaypoints = wpResults
-      .filter((r) => r.result)
-      .map((r) => ({
-        location: { lat: r.result!.lat, lng: r.result!.lng },
-        stopover: true
-      }));
-  }
-
-  const retryReq: google.maps.DirectionsRequest = {
-    origin: { lat: originGeo.result.lat, lng: originGeo.result.lng },
-    destination: { lat: destGeo.result.lat, lng: destGeo.result.lng },
-    travelMode: google.maps.TravelMode.DRIVING,
-    waypoints: retryWaypoints?.length ? retryWaypoints : undefined,
-    optimizeWaypoints: !!(retryWaypoints?.length),
-  };
-
-  try {
-    return await directionsService.route(retryReq);
-  } catch (error) {
-    console.warn("Retry route failed:", error);
-    return null;
-  }
-};
-
-const getPlantClass = (source: string) => {
-  if (source === "History") return "border-green-300 bg-green-50 dark:bg-green-900/20 hover:bg-green-100 dark:hover:bg-green-900/30";
-  if (source === "DB") return "border-blue-300 bg-blue-50 dark:bg-blue-900/20 hover:bg-blue-100 dark:hover:bg-blue-900/30";
-  return "border-orange-300 bg-orange-50 dark:bg-orange-900/20 hover:bg-orange-100 dark:hover:bg-orange-900/30";
-};
-
-const getPlantBadgeClass = (source: string) => {
-  if (source === "History") return "bg-green-500";
-  if (source === "DB") return "bg-blue-500";
-  return "bg-orange-500";
-};
-
-const getPlantMarkerIcon = (source: string) => {
-  if (source === "History") return "https://maps.google.com/mapfiles/ms/icons/green-dot.png";
-  if (source === "DB") return "https://maps.google.com/mapfiles/ms/icons/blue-dot.png";
-  return "https://maps.google.com/mapfiles/ms/icons/red-dot.png";
-};
+// --- Main Page Component ---
 
 export default function RoutePlanningPage() {
   const router = useRouter();
-  const { isLoaded } = useJsApiLoader({
-    id: "google-map-script",
-    googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || "",
-    libraries,
-  });
+  const { isLoaded } = useJsApiLoader({ id: "google-map-script", googleMapsApiKey: process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY || "", libraries });
 
   // State
-  const [map, setMap] = useState<google.maps.Map | null>(null);
+  const [activeTab, setActiveTab] = useState<"plan" | "history">("plan");
   const [waypoints, setWaypoints] = useState<{ id: string; value: string }[]>([]);
   const [directionsResponse, setDirectionsResponse] = useState<google.maps.DirectionsResult | null>(null);
   const [distance, setDistance] = useState("");
   const [duration, setDuration] = useState("");
   const [cost, setCost] = useState<number | null>(null);
   const [costSource, setCostSource] = useState<string>("");
+  const [costBreakdown, setCostBreakdown] = useState<any>(null);
+  const [showBreakdownModal, setShowBreakdownModal] = useState(false);
   const [vehicleType, setVehicleType] = useState<string>("Standard Truck");
+  const [isSeaRoute, setIsSeaRoute] = useState(false);
   const [manufacturers, setManufacturers] = useState<Plant[]>([]);
-  const [fetchSource, setFetchSource] = useState<string | null>(null);
-  const [selectedManufacturer, setSelectedManufacturer] = useState<Plant | null>(null);
-  const [showSaveModal, setShowSaveModal] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<string>("");
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = useState<ToastType[]>([]);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [isFetchingManufacturers, setIsFetchingManufacturers] = useState(false);
+  const [mapPickerTarget, setMapPickerTarget] = useState<"origin" | "destination" | null>(null);
+  const [mapPickerCoords, setMapPickerCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [mapPickerAddress, setMapPickerAddress] = useState("");
+  const [isPickerGeocoding, setIsPickerGeocoding] = useState(false);
 
-  // Refs for Inputs
+  // Refs
   const originRef = useRef<HTMLInputElement>(null);
   const destRef = useRef<HTMLInputElement>(null);
+  const pickerAutocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const pickerMapRef = useRef<google.maps.Map | null>(null);
 
-  // waypoint refs handled by state
-
-  // Toast Helper
-  const showToast = (message: string, type: "success" | "error" | "warning" | "info" = "info") => {
-    const id = Date.now().toString();
-    setToasts((prev) => [...prev, { id, message, type }]);
-  };
-
-  const removeToast = (id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
-
-  // Load Map
-  const onLoad = useCallback((map: google.maps.Map) => {
-    map.setZoom(11);
-    map.setCenter(defaultCenter);
-    setMap(map);
-  }, []);
-
-  const onUnmount = useCallback(() => {
-    setMap(null);
-  }, []);
-
-  // Fetch Products on Component Mount
-  useEffect(() => {
-    async function fetchProducts() {
-      try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/products?limit=100`);
-        if (res.ok) {
-          const data = await res.json();
-          setProducts(data.data || []);
+  // Geocoding helper with fallback
+  const tryGeocode = async (address: string): Promise<string | null> => {
+    return new Promise((resolve) => {
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ address }, (results, status) => {
+        if (status === google.maps.GeocoderStatus.OK && results?.[0]) {
+          resolve(results[0].formatted_address);
         } else {
-          console.error("Failed to fetch products");
+          // Fallback retry with context
+          const cleanAddr = address.trim();
+          if (cleanAddr && !cleanAddr.toLowerCase().includes("india") && cleanAddr.length < 100) {
+            geocoder.geocode({ address: `${cleanAddr}, India` }, (res2, stat2) => {
+              if (stat2 === google.maps.GeocoderStatus.OK && res2?.[0]) {
+                resolve(res2[0].formatted_address);
+              } else {
+                resolve(null);
+              }
+            });
+          } else {
+            resolve(null);
+          }
         }
-      } catch (err) {
-        console.error("Error fetching products:", err);
-      }
-    }
-    fetchProducts();
+      });
+    });
+  };
+
+  // Toast helper
+  const showToast = (message: string, type: "success" | "error" | "warning" | "info" = "info") => {
+    setToasts((prev) => [...prev, { id: Date.now().toString(), message, type }]);
+  };
+
+  // Fetch Products on Mount
+  useEffect(() => {
+    fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/products?limit=100`)
+      .then(r => r.json())
+      .then(d => setProducts(d.data || []))
+      .catch(err => console.error("Error fetching products:", err));
   }, []);
 
-  // --- Process successful route calculation
-  const handleRouteSuccess = async (result: google.maps.DirectionsResult, destVal: string) => {
-    const routeData = extractRouteData(result);
-    if (!routeData) return false;
-
-    setDirectionsResponse(result);
-    setDistance(routeData.distance);
-    setDuration(routeData.duration);
-    showToast("Route calculated successfully!", "success");
-
-    // Fetch cost prediction
-    const costResult = await fetchCostPrediction(routeData.distanceKm, vehicleType);
-    setCost(costResult.cost);
-    setCostSource(costResult.source);
-
-    if (!costResult.success) {
-      showToast("Cost prediction failed. Using local estimates.", "warning");
-    }
-
-    // Trigger Smart Manufacturer Search
-    const endLat = routeData.lastLeg?.end_location.lat();
-    const endLng = routeData.lastLeg?.end_location.lng();
-    if (endLat && endLng) {
-      fetchNearbyManufacturers(endLat, endLng, destVal);
-    }
-
-    return true;
-  };
-
-  // --- Handle ZERO_RESULTS error with geocoding retry
-  const handleZeroResultsError = async (
-    directionsService: google.maps.DirectionsService,
-    originVal: string,
-    destVal: string,
-    wp: Array<{ location: string; stopover: boolean }>
-  ) => {
-    const geocoder = new google.maps.Geocoder();
-    const [originGeo, destGeo] = await Promise.all([
-      geocodeAddress(geocoder, originVal),
-      geocodeAddress(geocoder, destVal),
-    ]);
-
-    if (originGeo.status !== "OK" || !originGeo.result || destGeo.status !== "OK" || !destGeo.result) {
-      showToast(
-        "No route found: one or both locations couldn't be resolved. Check spelling or include city/state.",
-        "error"
-      );
-      return;
-    }
-
-    const retryResult = await retryRouteWithGeocoding(directionsService, originVal, destVal, wp);
-
-    if (retryResult?.routes?.[0]?.legs) {
-      await handleRouteSuccess(retryResult, destVal);
-    } else {
-      showToast(
-        "No drivable route exists between the two locations. Try adding waypoints or a different transport mode.",
-        "error"
-      );
-    }
-  };
-
-  // --- Handle different route calculation errors
-  const handleRouteError = async (
-    error: any,
-    directionsService: google.maps.DirectionsService,
-    originVal: string,
-    destVal: string,
-    wp: Array<{ location: string; stopover: boolean }>
-  ) => {
-    console.error("❌ Map Error:", error);
-
-    if (error.code === 'ZERO_RESULTS') {
-      await handleZeroResultsError(directionsService, originVal, destVal, wp);
-    } else if (error.code === 'NOT_FOUND') {
-      showToast("Location not found. Try adding city/state name.", "error");
-    } else if (error.code === 'INVALID_REQUEST') {
-      showToast("Invalid Request. Are inputs correct?", "error");
-    } else {
-      showToast(`Error: ${error.message || "Unknown error"}`, "error");
-    }
-  };
-
-  // --- Main Calculate Route Function
-  async function calculateRoute() {
-    setIsCalculating(true);
-    console.log("🚀 Button Clicked!");
-
-    const originVal = originRef.current?.value;
-    const destVal = destRef.current?.value;
-
-    if (!originVal || !destVal) {
-      showToast("Please enter both Origin and Destination", "warning");
-      setIsCalculating(false);
-      return;
-    }
-
+  const fetchCostPrediction = async (kmValue: number, vehicle: string) => {
     try {
-      const directionsService = new google.maps.DirectionsService();
-
-      const wp = waypoints
-        .map((w) => w.value.trim())
-        .filter((w) => w.length > 0)
-        .map((w) => ({ location: w, stopover: true }));
-
-      const result = await directionsService.route({
-        origin: originVal,
-        destination: destVal,
-        travelMode: google.maps.TravelMode.DRIVING,
-        waypoints: wp.length ? wp : undefined,
-        optimizeWaypoints: wp.length > 0,
-      });
-
-      console.log("✅ Map Result:", result);
-      await handleRouteSuccess(result, destVal);
-    } catch (error: any) {
-      const directionsService = new google.maps.DirectionsService();
-      const wp = waypoints
-        .map((w) => w.value.trim())
-        .filter((w) => w.length > 0)
-        .map((w) => ({ location: w, stopover: true }));
-
-      await handleRouteError(error, directionsService, originVal, destVal, wp);
-    } finally {
-      setIsCalculating(false);
-    }
-  }
-
-  function addWaypoint() {
-    setWaypoints((s) => [...s, { id: crypto.randomUUID(), value: "" }]);
-  }
-
-  function updateWaypoint(id: string, val: string) {
-    setWaypoints((s) => s.map((w) => (w.id === id ? { ...w, value: val } : w)));
-  }
-
-  function removeWaypoint(id: string) {
-    setWaypoints((s) => s.filter((w) => w.id !== id));
-  }
-
-  // --- 2. Smart Manufacturer Search (History -> DB -> Google) ---
-  async function fetchNearbyManufacturers(lat: number, lng: number, destinationName: string) {
-    setManufacturers([]);
-    setManufacturers([]);
-    setFetchSource(null);
-
-    try {
-      // 🟢 LEVEL 1: Check Past History (Primary Suggestion)
-      console.log(`Checking history for destination: ${destinationName}`);
-      const historyRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/freight/history?destination=${encodeURIComponent(destinationName)}`);
-
-      if (historyRes.ok) {
-        const historyData = await historyRes.json();
-
-        if (historyData.found) {
-          console.log("Found in History:", historyData.data);
-
-          const geocoder = new google.maps.Geocoder();
-          const geocodeRes = await geocoder.geocode({ address: historyData.data.name, componentRestrictions: { country: "IN" } });
-
-          let historyLat = lat;
-          let historyLng = lng;
-
-          const firstResult = geocodeRes.results?.[0];
-          if (firstResult) {
-            historyLat = firstResult.geometry.location.lat();
-            historyLng = firstResult.geometry.location.lng();
-          }
-
-          const historyPlant: Plant = {
-            ...historyData.data,
-            lat: historyLat,
-            lng: historyLng,
-            source: "History"
-          };
-
-          setManufacturers([historyPlant]);
-          setFetchSource("History");
-          setFetchSource("History");
-          return;
-        }
-      }
-
-      // 🟡 LEVEL 2: Search Internal Database (Secondary Suggestion)
-      console.log("History not found. Checking DB...");
-      const radius = 50;
-
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/plant/nearby?lat=${lat}&lng=${lng}&destination=${encodeURIComponent(destinationName)}&radius=${radius}`);
-
-      if (response.ok) {
-        const result = await response.json();
-
-        const suggestions = result.suggestions ?? [];
-        if (suggestions.length > 0) {
-          // Backend returns { suggestions: [...] } structure based on plant.js logic
-          // So we need to map correctly if structure differs, checking "suggestions" instead of "data"
-          const dbSuggestions = suggestions.find((s: any) => s.source === "INTERNAL_DB");
-
-          if (dbSuggestions?.data?.length) {
-            const dbData = dbSuggestions.data.map((item: any) => ({
-              name: item.name,
-              party: item.handler || "Internal",
-              location: item.location,
-              address: item.location,
-              lat: lat, // We might need geocoding here if lat/lng missing in DB response
-              lng: lng,
-              distanceKm: item.distance,
-              source: "DB"
-            }));
-            setManufacturers(dbData);
-            setFetchSource("DB");
-            setFetchSource("DB");
-            return;
-          }
-        }
-      }
-
-      // 🔴 LEVEL 3: Fallback to Google Places API
-      console.log("No history or DB record, searching Google Maps...");
-      fetchGooglePlacesFallback(lat, lng);
-
-    } catch (error) {
-      console.error("Error fetching plants:", error);
-      fetchGooglePlacesFallback(lat, lng);
-    }
-  }  // --- 3. Google Places Fallback Logic ---
-  function fetchGooglePlacesFallback(lat: number, lng: number) {
-    if (!map) return;
-
-    const service = new google.maps.places.PlacesService(map);
-    const request = {
-      location: new google.maps.LatLng(lat, lng),
-      radius: 50000, // 50km
-      type: "establishment",
-      keyword: "manufacturing plant factory industry",
-    };
-
-    service.nearbySearch(request, (results, status) => {
-      if (status === google.maps.places.PlacesServiceStatus.OK && results) {
-        const googleData: Plant[] = results.map((place) => ({
-          name: place.name || "Unknown Factory",
-          party: "External (Google)",
-          location: place.vicinity || "Unknown Location",
-          address: place.vicinity || "",
-          lat: place.geometry?.location?.lat() || 0,
-          lng: place.geometry?.location?.lng() || 0,
-          distanceKm: "Near Destination",
-          source: "Google" as const,
-        })).slice(0, 5); // Limit to top 5
-
-        setManufacturers(googleData);
-        setFetchSource("Google");
-      } else {
-        setManufacturers([]);
-        setFetchSource("None");
-      }
-    });
-  }
-
-  function clearRoute() {
-    setDirectionsResponse(null);
-    setDistance("");
-    setDuration("");
-    setCost(null);
-    setCostSource("");
-    if (originRef.current) originRef.current.value = "";
-    if (destRef.current) destRef.current.value = "";
-    setManufacturers([]);
-    setFetchSource(null);
-  }
-
-  async function handleSaveRoute() {
-    if (!originRef.current?.value || !destRef.current?.value || cost === null) {
-      showToast("Please calculate route first", "warning");
-      return;
-    }
-
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/saved-routes`, {
+      const costRes = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/freight/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          origin: originRef.current.value,
-          destination: destRef.current.value,
-          waypoints: waypoints.map(w => w.value).filter((w) => w.trim()).join("|") || null,
-          distance: distance,
-          duration: duration,
-          cost: Math.round(cost),
-          is_public: false,
-          owner_id: null,
-        }),
+        body: JSON.stringify({ distance_km: kmValue, vehicle_type: vehicle }),
+      });
+      const costData = await costRes.json();
+      return { cost: costData.estimatedCost, source: costData.source, breakdown: costData.breakdown };
+    } catch { return { cost: null, source: "", breakdown: null }; }
+  };
+
+  async function calculateRoute() {
+    setIsCalculating(true);
+    const destVal = destRef.current?.value || "";
+    const originVal = originRef.current?.value || "";
+
+    if (!destVal) { showToast("Enter destination", "warning"); setIsCalculating(false); return; }
+    if (!selectedProduct) { showToast("Select product", "warning"); setIsCalculating(false); return; }
+
+    if (!originVal) {
+      setDirectionsResponse(null); setDistance(""); setCost(null);
+      await fetchSuggestions(destVal);
+      setIsCalculating(false); return;
+    }
+
+    try {
+      const ds = new google.maps.DirectionsService();
+      
+      // Step 1: Pre-validate and enrich addresses
+      const validatedOrigin = await tryGeocode(originVal);
+      if (!validatedOrigin) {
+        showToast(`Could not find origin: "${originVal.substring(0, 30)}..."`, "error");
+        setIsCalculating(false); return;
+      }
+
+      const validatedDest = await tryGeocode(destVal);
+      if (!validatedDest) {
+        showToast(`Could not find destination: "${destVal.substring(0, 30)}..."`, "error");
+        setIsCalculating(false); return;
+      }
+
+      const res = await ds.route({
+        origin: validatedOrigin,
+        destination: validatedDest,
+        travelMode: google.maps.TravelMode.DRIVING,
+        waypoints: waypoints.filter(w => w.value.trim()).map(w => ({ location: w.value, stopover: true })),
+        optimizeWaypoints: true,
       });
 
-      if (res.ok) {
-        showToast("Route saved successfully!", "success");
-        setShowSaveModal(false);
+      setDirectionsResponse(res);
+      const leg = res.routes[0].legs[0];
+      setDistance(leg.distance?.text || "");
+      setDuration(leg.duration?.text || "");
+      const km = (leg.distance?.value || 0) / 1000;
+      const cData = await fetchCostPrediction(km, vehicleType);
+      setCost(cData.cost); setCostSource(cData.source); setCostBreakdown(cData.breakdown);
+      await fetchSuggestions(destVal);
+    } catch (err: any) {
+      console.error("Route calculation error:", err);
+      if (err.code === "ZERO_RESULTS" || (err.message && err.message.includes("NOT_FOUND"))) {
+        showToast("No road route found between these locations.", "error");
       } else {
-        showToast("Failed to save route", "error");
+        showToast("Route calculation failed - check address details", "error");
       }
-    } catch (err) {
-      console.error(err);
-      showToast("Error saving route", "error");
     }
+    setIsCalculating(false);
   }
 
-  // --- 4. Create Quotation from Calculated Route ---
-  function createQuote() {
-    if (!originRef.current?.value || !destRef.current?.value || cost === null) {
-      showToast("Please calculate route first", "warning");
-      return;
-    }
+  async function fetchSuggestions(dest: string) {
+    setIsFetchingManufacturers(true);
+    const prod = products.find(p => p.id.toString() === selectedProduct);
+    const url = `${process.env.NEXT_PUBLIC_API_BASE}/api/freight/suggestions?product=${encodeURIComponent(prod?.name || "")}&grade=${encodeURIComponent(prod?.grade || "")}&destination=${encodeURIComponent(dest)}&is_sea=${isSeaRoute}`;
+    try {
+      const r = await fetch(url);
+      const d = await r.json();
+      setManufacturers([
+        ...(d.matched || []).map((p: any) => ({ ...p, category: 'matched' })),
+        ...(d.similar || []).map((p: any) => ({ ...p, category: 'similar' })),
+        ...(d.others || []).map((p: any) => ({ ...p, category: 'others' }))
+      ]);
+    } catch { showToast("Suggestions failed", "warning"); }
+    setIsFetchingManufacturers(false);
+  }
 
-    const params = new URLSearchParams();
-    params.set("origin", originRef.current.value);
-    params.set("destination", destRef.current.value);
-    params.set("cost", Math.round(cost).toString());
-    if (distance) params.set("distance", distance);
-    if (vehicleType) params.set("vehicle", vehicleType);
-    if (selectedProduct) params.set("product", selectedProduct);
-
-    // Navigate to admin quotation page with pre-filled values via query string
+  const createQuote = () => {
+    const params = new URLSearchParams({
+      origin: originRef.current?.value || "",
+      destination: destRef.current?.value || "",
+      cost: Math.round(cost || 0).toString(),
+      distance,
+      vehicle: vehicleType,
+      product: selectedProduct,
+      is_sea: isSeaRoute.toString()
+    });
     router.push(`/quotation?${params.toString()}`);
-  }
+  };
 
-  if (!isLoaded) {
-    return <div className="p-6">Loading Maps...</div>;
-  }
+  const clearRoute = () => {
+    setDirectionsResponse(null); setDistance(""); setCost(null); setManufacturers([]);
+    setCostSource(""); setCostBreakdown(null);
+    if (originRef.current) originRef.current.value = "";
+    if (destRef.current) destRef.current.value = "";
+    setWaypoints([]);
+  };
+
+  const handleMapPickerClick = (e: google.maps.MapMouseEvent) => {
+    const lat = e.latLng?.lat() || 0; const lng = e.latLng?.lng() || 0;
+    setMapPickerCoords({ lat, lng }); setIsPickerGeocoding(true);
+    new google.maps.Geocoder().geocode({ location: { lat, lng } }, (res, stat) => {
+      setMapPickerAddress(stat === "OK" ? res?.[0].formatted_address || "" : `${lat.toFixed(5)},${lng.toFixed(5)}`);
+      setIsPickerGeocoding(false);
+    });
+  };
+
+  const confirmMapPicker = () => {
+    const ref = mapPickerTarget === "origin" ? originRef : destRef;
+    if (ref.current) ref.current.value = mapPickerAddress;
+    setMapPickerTarget(null);
+  };
+
+  if (!isLoaded) return <div className="p-10 text-center animate-pulse">Loading Map Infrastructure...</div>;
 
   return (
-    <div>
-      <PageBreadcrumb pageTitle="Route Planning & Cost" />
+    <div className="pb-10">
+      <PageBreadcrumb pageTitle="Route Planning" />
 
       {/* Toast Notifications */}
-      <div className="fixed top-4 right-4 z-50 space-y-2 max-w-md">
+      <div className="fixed top-4 right-4 z-[100] space-y-2 max-w-sm">
         {toasts.map((toast) => (
-          <Toast
-            key={toast.id}
-            toast={toast}
-            onClose={() => removeToast(toast.id)}
-          />
+          <Toast key={toast.id} toast={toast} onClose={() => setToasts(prev => prev.filter(t => t.id !== toast.id))} />
         ))}
       </div>
 
-      <div className="space-y-6">
-        {/* Header Section */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Route Planning</h1>
-            <p className="text-gray-600 dark:text-gray-400 mt-1">Calculate optimal routes and predict costs</p>
+      <div className="max-w-5xl mx-auto space-y-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+          <div><h1 className="text-2xl font-bold text-gray-900 dark:text-white">Route & Freight Planning</h1><p className="text-sm text-gray-500">Calculate costs and find suppliers based on history</p></div>
+          <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
+            <button onClick={() => setActiveTab("plan")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "plan" ? "bg-white dark:bg-gray-700 shadow-sm text-blue-600 dark:text-blue-400" : "text-gray-500"}`}>Plan Route</button>
+            <button onClick={() => setActiveTab("history")} className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${activeTab === "history" ? "bg-white dark:bg-gray-700 shadow-sm text-blue-600 dark:text-blue-400" : "text-gray-500"}`}>Check Freight</button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* LEFT COLUMN: Controls */}
-          <div className="space-y-6">
-            {/* Plan Your Route Card */}
-            <PremiumCard title="Plan Your Route" icon={<FiMapPin size={24} />}>
-              <div className="space-y-5">
-                {/* Origin Input */}
-                <div>
-                  <Label className="text-sm font-semibold mb-2 block">Origin (Your Warehouse)</Label>
-                  <div className="relative">
-                    <FiMapPin className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <Autocomplete>
-                      <input
-                        type="text"
-                        placeholder="Enter starting location"
-                        ref={originRef}
-                        className={inputStyle}
-                      />
-                    </Autocomplete>
-                  </div>
-                </div>
-
-                {/* Destination Input */}
-                <div>
-                  <Label className="text-sm font-semibold mb-2 block">Destination (Customer)</Label>
-                  <div className="relative">
-                    <FiMapPin className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <Autocomplete>
-                      <input
-                        type="text"
-                        placeholder="Enter destination location"
-                        ref={destRef}
-                        className={inputStyle}
-                      />
-                    </Autocomplete>
-                  </div>
-                </div>
-
-                {/* Vehicle Type Selection */}
-                <div>
-                  <Label className="text-sm font-semibold mb-2 block">Vehicle Type</Label>
-                  <div className="relative">
-                    <FiTruck className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <select
-                      className={inputStyle}
-                      value={vehicleType}
-                      onChange={(e) => setVehicleType(e.target.value)}
-                    >
-                      <option value="Standard Truck">Standard Truck</option>
-                      <option value="Container">Container</option>
-                      <option value="Trailer">Trailer</option>
-                      <option value="Mini Truck">Mini Truck</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Product Selection */}
-                <div>
-                  <Label className="text-sm font-semibold mb-2 block">Product to Transport</Label>
-                  <div className="relative">
-                    <FiPackage className="absolute left-4 top-3.5 text-gray-400" size={18} />
-                    <select
-                      className={inputStyle}
-                      value={selectedProduct}
-                      onChange={(e) => setSelectedProduct(e.target.value)}
-                    >
-                      <option value="">-- Select a Product --</option>
-                      {products.map((product) => (
-                        <option key={product.id} value={product.id.toString()}>
-                          {product.name} {product.famous_name ? `(${product.famous_name})` : ""}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Waypoints Section */}
-                <div>
-                  <Label className="text-sm font-semibold mb-2 block">Waypoints (Optional)</Label>
-                  <div className="space-y-2">
-                    {waypoints.map((wp, idx) => (
-                      <div key={wp.id} className="flex gap-2">
-                        <div className="relative flex-1">
-                          <FiMapPin className="absolute left-4 top-3 text-gray-400" size={16} />
-                          <Autocomplete>
-                            <input
-                              type="text"
-                              placeholder={`Waypoint ${idx + 1}`}
-                              value={wp.value}
-                              onChange={(e) => updateWaypoint(wp.id, e.target.value)}
-                              className={inputStyle}
-                            />
-                          </Autocomplete>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => removeWaypoint(wp.id)}
-                          className="px-3 py-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors"
-                        >
-                          <FiX size={18} />
-                        </button>
-                      </div>
-                    ))}
-                    <button
-                      type="button"
-                      onClick={addWaypoint}
-                      className="w-full px-4 py-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors font-medium text-sm"
-                    >
-                      + Add Waypoint
-                    </button>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex gap-3 pt-2">
-                  <Button
-                    onClick={calculateRoute}
-                    disabled={isCalculating}
-                    className="flex-1 bg-blue-600 text-white hover:bg-blue-700 rounded-xl py-3 font-semibold transition-all"
-                  >
-                    {isCalculating ? "Calculating..." : "Calculate Route"}
-                  </Button>
-                  <Button
-                    onClick={clearRoute}
-                    className="flex-1 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 rounded-xl py-3 font-semibold transition-all"
-                  >
-                    Clear
-                  </Button>
-                </div>
-
-                {/* Results Stats */}
-                {distance && (
-                  <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700 space-y-4">
-                    <h4 className="font-semibold text-gray-900 dark:text-white">Route Summary</h4>
-                    <div className="grid grid-cols-2 gap-3">
-                      {/* Distance Card */}
-                      <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800">
-                        <div className="flex items-center gap-2 mb-2">
-                          <FiMapPin className="text-blue-600 dark:text-blue-400" size={18} />
-                          <span className="text-xs font-semibold text-gray-600 dark:text-gray-400">DISTANCE</span>
-                        </div>
-                        <p className="text-2xl font-bold text-blue-600 dark:text-blue-300">{distance}</p>
-                      </div>
-
-                      {/* Duration Card */}
-                      <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-4 border border-amber-200 dark:border-amber-800">
-                        <div className="flex items-center gap-2 mb-2">
-                          <FiClock className="text-amber-600 dark:text-amber-400" size={18} />
-                          <span className="text-xs font-semibold text-gray-600 dark:text-gray-400">DURATION</span>
-                        </div>
-                        <p className="text-2xl font-bold text-amber-600 dark:text-amber-300">{duration}</p>
-                      </div>
-
-                      {/* Cost Card */}
-                      {cost !== null && (
-                        <div className="col-span-2 bg-green-50 dark:bg-green-900/20 rounded-xl p-4 border border-green-200 dark:border-green-800">
-                          <div className="flex items-center gap-2 mb-2">
-                            <FiDollarSign className="text-green-600 dark:text-green-400" size={18} />
-                            <span className="text-xs font-semibold text-gray-600 dark:text-gray-400">ESTIMATED COST</span>
-                          </div>
-                          <div className="flex items-baseline gap-2">
-                            <p className="text-3xl font-bold text-green-600 dark:text-green-300">₹{cost.toLocaleString()}</p>
-                            <span className="text-xs text-gray-500 dark:text-gray-400">({costSource})</span>
-                          </div>
-                        </div>
-                      )}
+        {activeTab === "plan" ? (
+          <>
+            <PremiumCard title="Route Input" icon={<FiMapPin size={22} />}>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-4">
+                  <div>
+                    <Label>Origin / Unit</Label>
+                    <div className="relative">
+                      <FiMapPin className="absolute left-4 top-3.5 text-gray-400 z-10" />
+                      <Autocomplete><input ref={originRef} className={inputStyle} placeholder="Search origin location" /></Autocomplete>
                     </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex flex-col gap-2">
-                      <Button
-                        onClick={() => setShowSaveModal(true)}
-                        disabled={cost === null}
-                        className="w-full bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl py-3 font-semibold transition-all"
-                      >
-                        💾 Save Route
-                      </Button>
-                      <Button
-                        onClick={createQuote}
-                        disabled={cost === null}
-                        className="w-full bg-indigo-600 text-white hover:bg-indigo-700 rounded-xl py-3 font-semibold transition-all flex items-center justify-center gap-2"
-                      >
-                        Create Quote <FiChevronRight size={18} />
-                      </Button>
+                    <button onClick={() => setMapPickerTarget("origin")} className="text-[10px] text-blue-600 dark:text-blue-400 font-bold mt-1 px-1 hover:underline">Locate on Map</button>
+                  </div>
+                  <div>
+                    <Label>Vehicle & Mode</Label>
+                    <div className="flex gap-2">
+                      <select className={`${inputStyle} pl-5`} value={vehicleType} onChange={e => setVehicleType(e.target.value)}>
+                        <option value="Standard Truck">Standard Truck (25 MT)</option>
+                        <option value="Trailer">Trailer (30 MT)</option>
+                        <option value="Mini Truck">Mini Truck (1.5 MT)</option>
+                        <option value="Container">Container (25 MT)</option>
+                      </select>
+                      <button onClick={() => setIsSeaRoute(!isSeaRoute)} className={`px-4 rounded-xl border flex items-center gap-2 transition-all ${isSeaRoute ? "bg-blue-600 text-white border-blue-600" : "bg-gray-50 dark:bg-gray-900 text-gray-400 border-gray-200 dark:border-gray-700"}`}>
+                        <FiAnchor /> <span className="text-[10px] font-bold uppercase italic">Sea</span>
+                      </button>
                     </div>
                   </div>
-                )}
+                </div>
+                <div className="space-y-4">
+                  <div>
+                    <Label>Destination (Customer)</Label>
+                    <div className="relative">
+                      <FiMapPin className="absolute left-4 top-3.5 text-gray-400 z-10" />
+                      <Autocomplete><input ref={destRef} className={inputStyle} placeholder="Enter customer location" /></Autocomplete>
+                    </div>
+                    <button onClick={() => setMapPickerTarget("destination")} className="text-[10px] text-blue-600 dark:text-blue-400 font-bold mt-1 px-1 hover:underline">Locate on Map</button>
+                  </div>
+                  <div>
+                    <Label>Product to Transport</Label>
+                    <div className="relative">
+                      <FiPackage className="absolute left-4 top-3.5 text-gray-400" />
+                      <select className={inputStyle} value={selectedProduct} onChange={e => setSelectedProduct(e.target.value)}>
+                        <option value="">Select product...</option>
+                        {products.map(p => <option key={p.id} value={p.id}>{p.name} {p.grade ? `[${p.grade}]` : ""}</option>)}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div className="md:col-span-2 flex flex-wrap gap-3">
+                  <Button onClick={calculateRoute} disabled={isCalculating} className="flex-1 bg-blue-600 text-white h-14 rounded-xl font-bold shadow-lg shadow-blue-500/20 active:scale-95 transition-transform">{isCalculating ? "Calculating Optimal Route..." : "Calculate Route"}</Button>
+                  <Button onClick={clearRoute} className="px-8 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-white rounded-xl font-bold border border-gray-200 dark:border-gray-700">Clear</Button>
+                  <Button onClick={createQuote} disabled={!cost} className="px-8 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-500/20 disabled:opacity-50">Create Quote</Button>
+                </div>
               </div>
             </PremiumCard>
 
-            {/* Suggested Supply Points Card */}
-            {manufacturers.length > 0 && (
-              <PremiumCard title={`Supply Points (${fetchSource})`} icon={<FiTruck size={24} />}>
-                <div className="max-h-80 overflow-y-auto space-y-2">
-                  {manufacturers.map((plant, idx) => (
-                    <button
-                      key={`mfg-${plant.source}-${plant.name}-${plant.lat}`}
-                      onClick={() => {
-                        setSelectedManufacturer(plant);
-                        map?.panTo({ lat: plant.lat, lng: plant.lng });
-                        map?.setZoom(12);
-                      }}
-                      className={`w-full text-left rounded-xl p-4 border-2 transition-all ${getPlantClass(plant.source)}`}
-                    >
-                      <div className="flex justify-between items-start">
-                        <h4 className="font-semibold text-gray-900 dark:text-white text-sm">{plant.name}</h4>
-                        <span
-                          className={`text-xs px-2 py-1 rounded-full text-white font-semibold ${getPlantBadgeClass(plant.source)}`}
-                        >
-                          {plant.source}
-                        </span>
-                      </div>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{plant.address}</p>
-                    </button>
-                  ))}
+            {cost && (
+              <PremiumCard title="Freight Summary" icon={<FiDollarSign />}>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div><Label>Estimated Distance</Label><div className="relative"><FiMap className="absolute left-4 top-3.5 text-gray-400" /><input readOnly value={distance} className={inputStyle} /></div></div>
+                  <div>
+                    <Label>Price (PMT)</Label>
+                    <div className="relative">
+                      <FiDollarSign className="absolute left-4 top-3.5 text-gray-400" />
+                      <input type="number" value={cost} onChange={e => setCost(Number(e.target.value))} className={inputStyle} />
+                      <span className="absolute right-4 top-3.5 text-[10px] font-bold text-gray-400 border-l pl-3 dark:border-gray-600">PMT</span>
+                    </div>
+                  </div>
+                  <div className="flex items-end pb-1 gap-4">
+                    {costBreakdown && <button onClick={() => setShowBreakdownModal(true)} className="text-xs text-blue-600 dark:text-blue-400 font-bold underline underline-offset-4 flex items-center gap-1"><FiInfo /> View Breakdown</button>}
+                    <div className="text-[10px] text-gray-400 italic">Source: {costSource}</div>
+                  </div>
                 </div>
               </PremiumCard>
             )}
 
-            {/* Waypoints Section - moved down */}
-          </div>
+            <div className="space-y-10 mt-10">
+              <SectionHeader emoji="🎯" title="Exact Matched Terminals" sub="Historical routes matching product & destination" count={manufacturers.filter(p => p.category === 'matched').length} color="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300" />
+              <SupplyTable plants={manufacturers.filter(p => p.category === 'matched')} emptyMsg="No exact historical matching found for this specific destination." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} />
 
-          {/* RIGHT COLUMN: Map */}
-          <div className="lg:col-span-2">
-            <PremiumCard title="Map View" icon={<FiMapPin size={24} />}>
-              <div className="h-[600px] w-full rounded-2xl overflow-hidden shadow-lg">
-                <GoogleMap
-                  center={defaultCenter}
-                  zoom={11}
-                  mapContainerStyle={containerStyle}
-                  options={{
-                    zoomControl: true,
-                    streetViewControl: false,
-                    mapTypeControl: false,
-                    fullscreenControl: true,
-                  }}
-                  onLoad={onLoad}
-                  onUnmount={onUnmount}
-                >
-                  {directionsResponse && <DirectionsRenderer directions={directionsResponse} />}
+              <SectionHeader emoji="🏢" title="Regional Supply Suggestions" sub="Same state/region historical pricing" count={manufacturers.filter(p => p.category === 'similar').length} color="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300" />
+              <SupplyTable plants={manufacturers.filter(p => p.category === 'similar')} emptyMsg="No regional supply suggestions available." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} />
 
-                  {/* Render Manufacturer Markers */}
-                  {manufacturers.map((plant, idx) => (
-                    <Marker
-                      key={`mfg-mark-${plant.source}-${plant.name}-${plant.lat}`}
-                      position={{ lat: plant.lat, lng: plant.lng }}
-                      onClick={() => setSelectedManufacturer(plant)}
-                      icon={getPlantMarkerIcon(plant.source)}
-                    />
-                  ))}
-
-                  {selectedManufacturer && (
-                    <InfoWindow
-                      position={{ lat: selectedManufacturer.lat, lng: selectedManufacturer.lng }}
-                      onCloseClick={() => setSelectedManufacturer(null)}
-                    >
-                      <div className="text-gray-900 p-3 max-w-xs">
-                        <h3 className="font-bold text-sm">{selectedManufacturer.name}</h3>
-                        <p className="text-xs mt-1 text-gray-600">{selectedManufacturer.address}</p>
-                        <p className="text-xs font-semibold mt-2">
-                          Source: <span className="text-blue-600">{selectedManufacturer.source}</span>
-                        </p>
-                        <button
-                          onClick={() => {
-                            const val =
-                              selectedManufacturer.address ||
-                              selectedManufacturer.location ||
-                              selectedManufacturer.name;
-                            if (originRef.current) originRef.current.value = val;
-                            setSelectedManufacturer(null);
-                            if (map) {
-                              map.panTo({
-                                lat: selectedManufacturer.lat,
-                                lng: selectedManufacturer.lng,
-                              });
-                            }
-                          }}
-                          className="mt-3 px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-all"
-                        >
-                          Use as Origin
-                        </button>
-                      </div>
-                    </InfoWindow>
-                  )}
-                </GoogleMap>
+              <SectionHeader emoji="🔍" title="Other Potential Manufacturers" sub="Nearby plants, suppliers and Google predictions" count={manufacturers.filter(p => p.category === 'others').length} color="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300" />
+              <SupplyTable plants={manufacturers.filter(p => p.category === 'others')} emptyMsg="No other manufacturers found nearby." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} />
+            </div>
+          </>
+        ) : (
+          <PremiumCard title="Historical Freight Lookup" icon={<FiSearch />}>
+            <div className="max-w-md mx-auto py-10 space-y-4">
+              <div className="text-center mb-6"><div className="w-16 h-16 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600"><FiSearch size={30} /></div><h4 className="font-bold">Enter Customer Location</h4><p className="text-xs text-gray-500">Check all past rates for the selected product</p></div>
+              <Label>Search Destination</Label>
+              <Autocomplete><input ref={destRef} className={inputStyle} placeholder="Search destination address..." /></Autocomplete>
+              <Button onClick={() => destRef.current?.value && fetchSuggestions(destRef.current.value)} className="w-full h-14 bg-blue-600 text-white font-bold rounded-xl shadow-lg shadow-blue-500/20 active:scale-95 transition-all">Lookup Records</Button>
+            </div>
+            {manufacturers.length > 0 && (
+              <div className="mt-10 pt-10 border-t border-gray-100 dark:border-gray-700">
+                <h4 className="text-sm font-bold mb-6 text-gray-900 dark:text-white uppercase tracking-wider">Search Results</h4>
+                <SupplyTable plants={manufacturers} emptyMsg="No records found for this location." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} />
               </div>
-            </PremiumCard>
-          </div>
-        </div>
+            )}
+          </PremiumCard>
+        )}
       </div>
 
-      {/* Save Route Modal - Premium Styled */}
-      {showSaveModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-gray-700">
-            <div className="p-6 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Save Route</h2>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">Save this route for future reference</p>
+      {/* Modals */}
+      {showBreakdownModal && costBreakdown && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm flex items-center justify-center z-[110] p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm overflow-hidden p-6 space-y-4 shadow-2xl border border-gray-100 dark:border-gray-700 animate-in zoom-in duration-200">
+            <div className="flex justify-between items-center"><h3 className="font-bold text-lg text-gray-900 dark:text-white">Cost Breakdown</h3><button onClick={() => setShowBreakdownModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"><FiX /></button></div>
+            <div className="space-y-3 py-2">
+              <div className="flex justify-between text-sm text-gray-500"><span>Vehicle Capacity</span><span className="font-semibold text-gray-900 dark:text-white">{costBreakdown.payload_tons} MT</span></div>
+              <div className="flex justify-between text-sm text-gray-500"><span>Distance</span><span className="font-semibold text-gray-900 dark:text-white">{distance}</span></div>
+              <div className="flex justify-between text-sm text-gray-900 dark:text-white pt-2 border-t border-gray-50 dark:border-gray-700 font-medium"><span>Est. Total Trip Cost</span><span>₹{costBreakdown.total_trip_cost?.toLocaleString()}</span></div>
             </div>
-            <div className="p-6 space-y-4">
-              <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border border-blue-200 dark:border-blue-800">
-                <p className="text-sm text-gray-700 dark:text-gray-300">
-                  <span className="font-semibold">From:</span> {originRef.current?.value}
-                </p>
-                <p className="text-sm text-gray-700 dark:text-gray-300 mt-1">
-                  <span className="font-semibold">To:</span> {destRef.current?.value}
-                </p>
-                <div className="flex gap-4 mt-3 text-xs">
-                  <span className="flex items-center gap-1">
-                    <FiMapPin size={14} className="text-blue-600" />
-                    <span className="text-gray-600 dark:text-gray-400">{distance}</span>
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <FiDollarSign size={14} className="text-green-600" />
-                    <span className="text-gray-600 dark:text-gray-400">₹{cost?.toLocaleString()}</span>
-                  </span>
-                </div>
+            <div className="bg-green-50 dark:bg-green-900/20 p-5 rounded-2xl flex justify-between items-center border border-green-100 dark:border-green-900/50">
+              <div><p className="text-[10px] font-bold text-green-700 dark:text-green-300 uppercase">Rate (PMT)</p><p className="text-2xl font-black text-green-600 dark:text-green-400">₹{costBreakdown.pmt_cost?.toLocaleString()}</p></div>
+              <FiCheck className="text-green-600" size={30} />
+            </div>
+            <Button onClick={() => setShowBreakdownModal(false)} className="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl py-3 font-bold">Close Details</Button>
+          </div>
+        </div>
+      )}
+
+      {mapPickerTarget && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[110] p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-gray-100 dark:border-gray-700">
+            <div className="p-4 border-b dark:border-gray-700 flex justify-between items-center"><h2 className="font-bold text-gray-900 dark:text-white">Pin {mapPickerTarget} on Map</h2><button onClick={() => setMapPickerTarget(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"><FiX size={20} /></button></div>
+            <div className="h-[400px] w-full relative">
+              <GoogleMap mapContainerStyle={{ width: '100%', height: '100%' }} center={defaultCenter} zoom={5} onClick={handleMapPickerClick} options={{ streetViewControl: false, mapTypeControl: false }}>
+                {mapPickerCoords && <Marker position={mapPickerCoords} />}
+                <div className="absolute top-4 left-4 z-10 w-72"><Autocomplete onLoad={a => pickerAutocompleteRef.current = a} onPlaceChanged={() => { const p = pickerAutocompleteRef.current?.getPlace(); if (p?.geometry?.location) { const lat = p.geometry.location.lat(); const lng = p.geometry.location.lng(); setMapPickerCoords({ lat, lng }); setMapPickerAddress(p.formatted_address || ""); } }}><input className={`${inputStyle} shadow-xl`} placeholder="Search city or location..." /></Autocomplete></div>
+              </GoogleMap>
+            </div>
+            <div className="p-5 space-y-4 bg-gray-50 dark:bg-gray-900/50 border-t dark:border-gray-700">
+              {isPickerGeocoding ? <div className="text-xs text-gray-500 animate-pulse">📍 Geocoding selected location...</div> : mapPickerAddress ? <div className="p-4 bg-white dark:bg-gray-800 rounded-xl text-sm font-medium border border-gray-100 dark:border-gray-700 flex gap-3 items-start"><FiMapPin className="text-blue-600 mt-1 shrink-0" /> {mapPickerAddress}</div> : <div className="text-xs text-center text-gray-400">Click on the map or search above to select a location</div>}
+              <div className="flex gap-3">
+                <Button onClick={() => setMapPickerTarget(null)} className="flex-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-white rounded-xl border dark:border-gray-700">Cancel</Button>
+                <Button onClick={confirmMapPicker} disabled={!mapPickerAddress || isPickerGeocoding} className="flex-1 bg-blue-600 text-white rounded-xl shadow-lg shadow-blue-500/20">Confirm {mapPickerTarget === "origin" ? "Origin" : "Destination"}</Button>
               </div>
-            </div>
-            <div className="flex gap-3 p-6 border-t border-gray-200 dark:border-gray-700">
-              <button
-                onClick={() => setShowSaveModal(false)}
-                className="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 font-semibold transition-all"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSaveRoute}
-                className="flex-1 px-4 py-3 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-semibold transition-all"
-              >
-                Save Route
-              </button>
             </div>
           </div>
         </div>

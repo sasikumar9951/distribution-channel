@@ -80,6 +80,8 @@ const buildProductValues = (row) => {
     row.status_to || null,
     params ? JSON.stringify(params) : null,
     row.description || null,
+    row.domestic_tax || 0,
+    row.overseas_tax || 0,
   ];
 };
 
@@ -118,8 +120,8 @@ const insertProductRow = async (client, row, insertQuery, rowIndex) => {
  */
 const processProductRows = async (client, rows) => {
   const insertQuery = `
-    INSERT INTO products (name, famous_name, grade, status, status_from, status_to, parameters, description)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8)
+    INSERT INTO products (name, famous_name, grade, status, status_from, status_to, specifications, description, domestic_tax, overseas_tax)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
     RETURNING *
   `;
 
@@ -152,7 +154,7 @@ const productsRouterFactory = (pool) => {
       const client = await pool.connect();
 
       const dataQuery = `
-        SELECT id, name, famous_name, grade, status, status_from, status_to, parameters, description, created_at, updated_at
+        SELECT id, name, famous_name, grade, status, status_from, status_to, specifications, description, price, price_given_by, created_at, updated_at
         FROM products
         ORDER BY created_at DESC
         LIMIT $1 OFFSET $2
@@ -182,7 +184,7 @@ const productsRouterFactory = (pool) => {
   router.get("/export", moderateLimiter, async (req, res) => {
     try {
       const client = await pool.connect();
-      const q = `SELECT id, name, famous_name, grade, status, status_from, status_to, parameters, description, created_at, updated_at FROM products ORDER BY created_at DESC`;
+      const q = `SELECT id, name, famous_name, grade, status, status_from, status_to, parameters, description, price_given_by, created_at, updated_at FROM products ORDER BY created_at DESC`;
       const result = await client.query(q);
       client.release();
 
@@ -197,6 +199,8 @@ const productsRouterFactory = (pool) => {
         status_to: r.status_to,
         parameters: r.parameters ? JSON.stringify(r.parameters) : "",
         description: r.description || "",
+        price: r.price || 0,
+        price_given_by: r.price_given_by || "",
         created_at: r.created_at,
         updated_at: r.updated_at,
       }));
@@ -272,6 +276,10 @@ const productsRouterFactory = (pool) => {
           status_to,
           parameters,
           description,
+          price,
+          price_given_by,
+          domestic_tax,
+          overseas_tax
         } = req.body;
 
         if (!name) {
@@ -299,8 +307,8 @@ const productsRouterFactory = (pool) => {
 
           // Insert product
           const productQuery = `
-          INSERT INTO products (name, famous_name, grade, status, status_from, status_to, parameters, description)
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+          INSERT INTO products (name, famous_name, grade, status, status_from, status_to, specifications, description, price, price_given_by, domestic_tax, overseas_tax)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
           RETURNING *
         `;
           const productValues = [
@@ -312,6 +320,10 @@ const productsRouterFactory = (pool) => {
             status_to || null,
             JSON.stringify(parsedParams),
             description || null,
+            price || 0,
+            price_given_by || null,
+            domestic_tax || 0,
+            overseas_tax || 0
           ];
 
           const productResult = await client.query(productQuery, productValues);
@@ -414,6 +426,10 @@ const productsRouterFactory = (pool) => {
         status_to,
         parameters,
         description,
+        price,
+        price_given_by,
+        domestic_tax,
+        overseas_tax
       } = req.body;
 
       const client = await pool.connect();
@@ -440,21 +456,33 @@ const productsRouterFactory = (pool) => {
             status = COALESCE($4, status),
             status_from = COALESCE($5, status_from),
             status_to = COALESCE($6, status_to),
-            parameters = COALESCE($7, parameters),
-            description = COALESCE($8, description)
-        WHERE id = $9
+            specifications = COALESCE($7, specifications),
+            description = COALESCE($8, description),
+            price = COALESCE($9, price),
+            price_given_by = COALESCE($10, price_given_by),
+            domestic_tax = COALESCE($11, domestic_tax),
+            overseas_tax = COALESCE($12, overseas_tax)
+        WHERE id = $13
         RETURNING *
       `;
+
+      // Fix: convert empty strings to null for timestamp columns
+      const finalStatusFrom = status_from === "" ? null : status_from;
+      const finalStatusTo = status_to === "" ? null : status_to;
 
       const result = await client.query(query, [
         name,
         famous_name,
         grade,
         status,
-        status_from,
-        status_to,
+        finalStatusFrom,
+        finalStatusTo,
         parameters ? JSON.stringify(parsedParams) : null,
         description,
+        price,
+        price_given_by,
+        domestic_tax,
+        overseas_tax,
         id,
       ]);
 

@@ -16,12 +16,27 @@ type Freight = {
   itemsQty: string;
   pmt: string;
   distance: string;
+  truck_number: string;
+  carrier_type: string;
+  basic_freight: string;
+  variable_freight: string;
+  adjustment: string;
+  packing: string;
+  total_cost: string;
 };
+
+interface DropdownItem {
+  id: number;
+  name?: string;
+  pname?: string;
+  tname?: string;
+  unit_name?: string;
+}
 
 export default function AddFreightPage() {
   const router = useRouter();
   const [formData, setFormData] = useState<Freight>({
-    fDate: "",
+    fDate: new Date().toISOString().split('T')[0],
     fromParty: "",
     toParty: "",
     transportName: "",
@@ -29,12 +44,60 @@ export default function AddFreightPage() {
     itemsQty: "",
     pmt: "",
     distance: "",
+    truck_number: "",
+    carrier_type: "Truck",
+    basic_freight: "",
+    variable_freight: "",
+    adjustment: "",
+    packing: "Bags",
+    total_cost: "0",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const [parties, setParties] = useState<DropdownItem[]>([]);
+  const [units, setUnits] = useState<DropdownItem[]>([]);
+  const [transporters, setTransporters] = useState<DropdownItem[]>([]);
+  const [products, setProducts] = useState<DropdownItem[]>([]);
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [pRes, uRes, tRes, prRes] = await Promise.all([
+          fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/party?limit=1000`),
+          fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/plant?limit=1000`),
+          fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/transport?limit=1000`),
+          fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/products?limit=1000`),
+        ]);
+
+        const [pData, uData, tData, prData] = await Promise.all([
+          pRes.json(), uRes.json(), tRes.json(), prRes.json()
+        ]);
+
+        setParties(pData.data || []);
+        setUnits(uData.data || []);
+        setTransporters(tData.data || []);
+        setProducts(prData.data || []);
+      } catch (err) {
+        console.error("Fetch error:", err);
+      }
+    };
+    fetchData();
+  }, []);
+
+  const handleChange = (e: any) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => {
+      const updated = { ...prev, [name]: value };
+      
+      // Auto-calculate total cost
+      const qty = parseFloat(updated.itemsQty) || 0;
+      const pmt = parseFloat(updated.pmt) || 0;
+      const vFreight = parseFloat(updated.variable_freight) || 0;
+      const adj = parseFloat(updated.adjustment) || 0;
+      updated.total_cost = ((qty * pmt) + vFreight + adj).toFixed(2);
+      
+      return updated;
+    });
   };
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
@@ -71,88 +134,147 @@ export default function AddFreightPage() {
       <div className="space-y-6">
         <ComponentCard title="Add New Freight">
           <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <Label htmlFor="fDate">Date</Label>
+                <Label htmlFor="fDate">Freight Date*</Label>
                 <Input
                   id="fDate"
                   type="date"
                   name="fDate"
                   value={formData.fDate}
                   onChange={handleChange}
+                  required
                 />
               </div>
 
               <div>
-                <Label htmlFor="fromParty">From Party</Label>
-                <Input
+                <Label htmlFor="fromParty">From Party*</Label>
+                <select
                   id="fromParty"
-                  type="text"
                   name="fromParty"
-                  placeholder="Enter source party"
                   value={formData.fromParty}
                   onChange={handleChange}
-                />
+                  className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 h-[50px]"
+                  required
+                >
+                  <option value="">-- Select Party --</option>
+                  {parties.map(p => <option key={p.id} value={p.pname}>{p.pname}</option>)}
+                </select>
               </div>
 
               <div>
-                <Label htmlFor="toParty">To Party</Label>
-                <Input
+                <Label htmlFor="toParty">To Party / Unit*</Label>
+                <select
                   id="toParty"
-                  type="text"
                   name="toParty"
-                  placeholder="Enter destination party"
                   value={formData.toParty}
                   onChange={handleChange}
-                />
+                  className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 h-[50px]"
+                  required
+                >
+                  <option value="">-- Select Unit --</option>
+                  {units.map(u => <option key={u.id} value={u.unit_name}>{u.unit_name}</option>)}
+                  <option value="-----" disabled>----- Other Parties -----</option>
+                  {parties.map(p => <option key={`p-${p.id}`} value={p.pname}>{p.pname}</option>)}
+                </select>
               </div>
 
               <div>
-                <Label htmlFor="transportName">Transport Name</Label>
-                <Input
-                  id="transportName"
-                  type="text"
-                  name="transportName"
-                  placeholder="Enter transport name"
-                  value={formData.transportName}
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div>
-                <Label htmlFor="items">Items</Label>
-                <Input
+                <Label htmlFor="items">Item Name*</Label>
+                <select
                   id="items"
-                  type="text"
                   name="items"
-                  placeholder="Enter items"
                   value={formData.items}
                   onChange={handleChange}
-                />
+                  className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 h-[50px]"
+                  required
+                >
+                  <option value="">-- Select Item --</option>
+                  {products.map(pr => <option key={pr.id} value={pr.name}>{pr.name}</option>)}
+                </select>
               </div>
 
               <div>
-                <Label htmlFor="itemsQty">Quantity</Label>
+                <Label htmlFor="itemsQty">Quantity (MT / Units)*</Label>
                 <Input
                   id="itemsQty"
-                  type="text"
+                  type="number"
                   name="itemsQty"
-                  placeholder="Enter quantity"
+                  placeholder="0.00"
                   value={formData.itemsQty}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="pmt">Rate PMT*</Label>
+                <Input
+                  id="pmt"
+                  type="number"
+                  name="pmt"
+                  placeholder="0.00"
+                  value={formData.pmt}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="transportName">Transporter Name*</Label>
+                <select
+                  id="transportName"
+                  name="transportName"
+                  value={formData.transportName}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 h-[50px]"
+                  required
+                >
+                  <option value="">-- Select Transporter --</option>
+                  {transporters.map(t => <option key={t.id} value={t.tname}>{t.tname}</option>)}
+                </select>
+              </div>
+
+              <div>
+                <Label htmlFor="truck_number">Truck Number</Label>
+                <Input
+                  id="truck_number"
+                  type="text"
+                  name="truck_number"
+                  placeholder="MH 01 AB 1234"
+                  value={formData.truck_number}
                   onChange={handleChange}
                 />
               </div>
 
               <div>
-                <Label htmlFor="pmt">Payment</Label>
-                <Input
-                  id="pmt"
-                  type="text"
-                  name="pmt"
-                  placeholder="Enter payment amount"
-                  value={formData.pmt}
+                <Label htmlFor="carrier_type">Carrier Type</Label>
+                <select
+                  id="carrier_type"
+                  name="carrier_type"
+                  value={formData.carrier_type}
                   onChange={handleChange}
-                />
+                  className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 h-[50px]"
+                >
+                  <option value="Truck">Truck</option>
+                  <option value="Tanker">Tanker</option>
+                  <option value="Container">Container</option>
+                </select>
+              </div>
+
+              <div>
+                <Label htmlFor="packing">Packing Type</Label>
+                <select
+                  id="packing"
+                  name="packing"
+                  value={formData.packing}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 h-[50px]"
+                >
+                  <option value="Bags">Bags</option>
+                  <option value="Loose">Loose</option>
+                  <option value="Jumbo">Jumbo</option>
+                </select>
               </div>
 
               <div>
@@ -161,10 +283,42 @@ export default function AddFreightPage() {
                   id="distance"
                   type="number"
                   name="distance"
-                  placeholder="Enter distance in kilometers"
+                  placeholder="0"
                   value={formData.distance}
                   onChange={handleChange}
                 />
+              </div>
+
+              <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg col-span-1 md:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div>
+                   <Label htmlFor="variable_freight">Variable Freight (Extra)</Label>
+                   <Input
+                     id="variable_freight"
+                     type="number"
+                     name="variable_freight"
+                     placeholder="0.00"
+                     value={formData.variable_freight}
+                     onChange={handleChange}
+                   />
+                </div>
+                <div>
+                   <Label htmlFor="adjustment">Adjustment (+/-)</Label>
+                   <Input
+                     id="adjustment"
+                     type="number"
+                     name="adjustment"
+                     placeholder="0.00"
+                     value={formData.adjustment}
+                     onChange={handleChange}
+                   />
+                </div>
+                <div>
+                   <Label>Total Calculated Cost</Label>
+                   <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-2">
+                      ₹ {formData.total_cost}
+                   </div>
+                   <p className="text-xs text-gray-400 mt-1">(Qty * Rate) + Variable + Adjustment</p>
+                </div>
               </div>
             </div>
 

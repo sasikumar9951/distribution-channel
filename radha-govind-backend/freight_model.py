@@ -27,13 +27,26 @@ def calculate_cost(distance, vehicle_type):
 
     total_cost = (base_cost * (1 + fuel_surcharge_percentage)) + driver_allowance
 
+    # 3. Calculate PMT (Per Metric Ton)
+    # Define payload capacity per vehicle type
+    payloads = {
+        "Standard Truck": 25,
+        "Container": 25,
+        "Trailer": 30,
+        "Mini Truck": 1.5
+    }
+    payload_tons = payloads.get(vehicle_type, 25)
+    pmt_cost = round(total_cost / payload_tons, 2)
+
     return {
         "vehicle": vehicle_type,
         "distance_km": distance,
         "base_rate": base_rate,
         "fuel_surcharge_amount": base_cost * fuel_surcharge_percentage,
         "driver_allowance": driver_allowance,
-        "estimated_cost": round(total_cost, 2)
+        "payload_tons": payload_tons,
+        "estimated_cost": round(total_cost, 2),
+        "pmt_cost": pmt_cost
     }
 
 if __name__ == "__main__":

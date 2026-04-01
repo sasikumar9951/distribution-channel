@@ -19,6 +19,10 @@ interface Product {
   status_to?: string;
   parameters?: Record<string, any>;
   description?: string;
+  price?: number;
+  price_given_by?: string;
+  domestic_tax?: number;
+  overseas_tax?: number;
   created_at: string;
   updated_at: string;
 }
@@ -41,6 +45,7 @@ export default function ProductsPage() {
   const limit = 10;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isEditMode, setIsEditMode] = useState(false);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [attachments, setAttachments] = useState<Attachment[]>([]);
@@ -49,11 +54,16 @@ export default function ProductsPage() {
     name: "",
     famous_name: "",
     grade: "",
-    status: "Active",
+    status: "Active" as "Active" | "Inactive",
     status_from: "",
     status_to: "",
     parameters: "",
     description: "",
+    price: 0,
+    price_given_by: "Manufacturer",
+    domestic_tax: 0,
+    overseas_tax: 0,
+    spec_list: [] as { key: string; value: string }[]
   });
 
   const [files, setFiles] = useState<FileList | null>(null);
@@ -97,36 +107,82 @@ export default function ProductsPage() {
     }
   }
 
+  const handleEditClick = (product: Product) => {
+    setSelectedProduct(product);
+    setIsEditMode(true);
+    setFormData({
+      name: product.name || "",
+      famous_name: product.famous_name || "",
+      grade: product.grade || "",
+      status: product.status || "Active",
+      status_from: product.status_from ? new Date(product.status_from).toISOString().split('T')[0] : "",
+      status_to: product.status_to ? new Date(product.status_to).toISOString().split('T')[0] : "",
+      price: product.price || 0,
+      price_given_by: product.price_given_by || "Manufacturer",
+      domestic_tax: product.domestic_tax || 0,
+      overseas_tax: product.overseas_tax || 0,
+      parameters: "",
+      description: product.description || "",
+      spec_list: product.parameters ? Object.entries(product.parameters).map(([k, v]) => ({ key: k, value: String(v) })) : []
+    });
+    setIsModalOpen(true);
+  };
+
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!formData.name) return alert("Product name is required");
 
     setSubmitting(true);
     try {
-      const formDataToSend = new FormData();
-      formDataToSend.append("name", formData.name);
-      formDataToSend.append("famous_name", formData.famous_name);
-      formDataToSend.append("grade", formData.grade);
-      formDataToSend.append("status", formData.status);
-      formDataToSend.append("status_from", formData.status_from);
-      formDataToSend.append("status_to", formData.status_to);
-      formDataToSend.append("parameters", formData.parameters);
-      formDataToSend.append("description", formData.description);
+      const url = isEditMode && selectedProduct
+        ? `${process.env.NEXT_PUBLIC_API_BASE}/api/products/${selectedProduct.id}`
+        : `${process.env.NEXT_PUBLIC_API_BASE}/api/products`;
 
-      if (files) {
-        for (const file of files) {
-          formDataToSend.append("attachments", file);
+      const method = isEditMode ? "PUT" : "POST";
+      const specs: Record<string, any> = {};
+      formData.spec_list.forEach(s => { if (s.key.trim()) specs[s.key] = s.value; });
+
+      let res;
+      if (isEditMode && !files) {
+        res = await fetch(url, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...formData,
+            parameters: specs
+          }),
+        });
+      } else {
+        const formDataToSend = new FormData();
+        formDataToSend.append("name", formData.name);
+        formDataToSend.append("famous_name", formData.famous_name);
+        formDataToSend.append("grade", formData.grade);
+        formDataToSend.append("status", formData.status);
+        formDataToSend.append("status_from", formData.status_from);
+        formDataToSend.append("status_to", formData.status_to);
+        formDataToSend.append("parameters", JSON.stringify(specs));
+        formDataToSend.append("description", formData.description);
+        formDataToSend.append("price", formData.price.toString());
+        formDataToSend.append("price_given_by", formData.price_given_by);
+        formDataToSend.append("domestic_tax", formData.domestic_tax.toString());
+        formDataToSend.append("overseas_tax", formData.overseas_tax.toString());
+
+        if (files) {
+          for (let i = 0; i < files.length; i++) {
+            formDataToSend.append("attachments", files[i]);
+          }
         }
+        res = await fetch(url, {
+          method: method,
+          body: formDataToSend,
+        });
       }
 
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/products`, {
-        method: "POST",
-        body: formDataToSend,
-      });
-
       if (res.ok) {
-        alert("Product created successfully!");
+        alert(isEditMode ? "Product updated successfully!" : "Product created successfully!");
         setIsModalOpen(false);
+        setIsEditMode(false);
+        setSelectedProduct(null);
         setFormData({
           name: "",
           famous_name: "",
@@ -136,12 +192,16 @@ export default function ProductsPage() {
           status_to: "",
           parameters: "",
           description: "",
+          price: 0,
+          price_given_by: "Manufacturer",
+          domestic_tax: 0,
+          overseas_tax: 0,
+          spec_list: []
         });
         setFiles(null);
-        fetchProducts(1);
-        setPage(1);
+        fetchProducts(page);
       } else {
-        alert("Failed to create product");
+        alert("Failed to " + (isEditMode ? "update" : "create") + " product");
       }
     } catch (err) {
       console.error(err);
@@ -253,7 +313,6 @@ export default function ProductsPage() {
                   console.error(err);
                   alert('Error uploading file');
                 } finally {
-                  // clear input
                   (document.getElementById('excel-upload') as HTMLInputElement).value = '';
                 }
               }}
@@ -288,7 +347,26 @@ export default function ProductsPage() {
             <Button size="sm" variant="secondary" onClick={handleSendDailyRates} disabled={sendingRates}>
               {sendingRates ? "Sending..." : "📢 Send Daily Rates"}
             </Button>
-            <Button size="sm" startIcon={<PlusIcon />} onClick={() => setIsModalOpen(true)}>
+            <Button size="sm" startIcon={<PlusIcon />} onClick={() => {
+              setIsEditMode(false);
+              setSelectedProduct(null);
+              setFormData({
+                name: "",
+                famous_name: "",
+                grade: "",
+                status: "Active",
+                status_from: "",
+                status_to: "",
+                parameters: "",
+                description: "",
+                price: 0,
+                price_given_by: "Manufacturer",
+                domestic_tax: 0,
+                overseas_tax: 0,
+                spec_list: [],
+              });
+              setIsModalOpen(true);
+            }}>
               Add Product
             </Button>
           </div>
@@ -312,6 +390,7 @@ export default function ProductsPage() {
                       <th className="px-4 py-3">Famous Name</th>
                       <th className="px-4 py-3">Grade</th>
                       <th className="px-4 py-3">Status</th>
+                      <th className="px-4 py-3">Price (/MT)</th>
                       <th className="px-4 py-3">Status Period</th>
                       <th className="px-4 py-3">Action</th>
                     </tr>
@@ -341,6 +420,11 @@ export default function ProductsPage() {
                             {product.status}
                           </span>
                         </td>
+                        <td className="px-4 py-3 text-sm">
+                          <span className="font-bold text-gray-900 dark:text-white">
+                            ₹{product.price?.toLocaleString() || "0"}
+                          </span>
+                        </td>
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
                           {formatPeriod(product.status_from, product.status_to)}
                         </td>
@@ -356,6 +440,13 @@ export default function ProductsPage() {
                             View
                           </button>
                           <button
+                            onClick={() => handleEditClick(product)}
+                            className="inline-flex items-center justify-center p-2 rounded text-emerald-600 hover:bg-emerald-50 ml-3"
+                            title="Edit"
+                          >
+                            Edit
+                          </button>
+                          <button
                             onClick={() => handleDeleteProduct(product.id)}
                             className="inline-flex items-center justify-center p-2 rounded text-red-600 hover:bg-red-50 ml-3"
                             title="Delete"
@@ -369,7 +460,6 @@ export default function ProductsPage() {
                 </table>
               </div>
 
-              {/* Pagination */}
               <div className="mt-6 flex items-center justify-between">
                 <div className="text-sm text-gray-600 dark:text-gray-400">
                   Showing {(page - 1) * limit + 1} to {Math.min(page * limit, totalCount)} of {totalCount} products
@@ -413,9 +503,14 @@ export default function ProductsPage() {
       </div>
 
       {/* Create/Edit Modal */}
-      <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} className="max-w-2xl">
+      <Modal isOpen={isModalOpen} onClose={() => {
+        setIsModalOpen(false);
+        setIsEditMode(false);
+      }} className="max-w-2xl">
         <div className="p-6">
-          <h3 className="text-lg font-semibold mb-4 text-gray-800 dark:text-white">Add Product</h3>
+          <h3 className="text-lg font-semibold mb-4 text-gray-800 dark:text-white">
+            {isEditMode ? "Edit Product" : "Add Product"}
+          </h3>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -471,6 +566,21 @@ export default function ProductsPage() {
                 />
               </div>
               <div>
+                <Label>Price Given By</Label>
+                <select
+                  value={formData.price_given_by}
+                  onChange={(e) => setFormData({ ...formData, price_given_by: e.target.value })}
+                  className="w-full rounded border border-gray-300 p-2 bg-white dark:bg-gray-800 dark:border-gray-700"
+                >
+                  <option value="Manufacturer">Manufacturer</option>
+                  <option value="Market">Market</option>
+                  <option value="Self">Self</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4">
+              <div>
                 <Label>Status To</Label>
                 <Input
                   type="date"
@@ -491,15 +601,71 @@ export default function ProductsPage() {
               />
             </div>
 
-            <div>
-              <Label>Parameters (JSON)</Label>
-              <textarea
-                value={formData.parameters}
-                onChange={(e) => setFormData({ ...formData, parameters: e.target.value })}
-                placeholder='{"key": "value", "color": "red"}'
-                rows={2}
-                className="w-full rounded border border-gray-300 p-2 bg-white dark:bg-gray-800 dark:border-gray-700 text-xs font-mono"
-              />
+            <div className="grid grid-cols-3 gap-4">
+               <div>
+                  <Label>Price Per MT (Ex)*</Label>
+                  <Input
+                    type="number"
+                    value={formData.price}
+                    onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
+                    placeholder="e.g. 45000"
+                  />
+               </div>
+               <div>
+                  <Label>Domestic Tax (%)</Label>
+                  <Input
+                    type="number"
+                    value={formData.domestic_tax}
+                    onChange={(e) => setFormData({ ...formData, domestic_tax: Number(e.target.value) })}
+                    placeholder="e.g. 18"
+                  />
+               </div>
+               <div>
+                  <Label>Overseas Tax (%)</Label>
+                  <Input
+                    type="number"
+                    value={formData.overseas_tax}
+                    onChange={(e) => setFormData({ ...formData, overseas_tax: Number(e.target.value) })}
+                    placeholder="e.g. 5"
+                  />
+               </div>
+            </div>
+
+            <div className="border-t border-gray-100 dark:border-gray-700 pt-4">
+              <div className="flex items-center justify-between mb-2">
+                <Label>Quality Parameters / Specifications</Label>
+                <Button size="sm" variant="outline" type="button" onClick={() => setFormData({ ...formData, spec_list: [...formData.spec_list, { key: "", value: "" }] })}>
+                  + Add Spec
+                </Button>
+              </div>
+              <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                {formData.spec_list.map((spec, sidx) => (
+                  <div key={sidx} className="flex gap-2 items-center animate-in fade-in slide-in-from-left-2 duration-200">
+                    <Input 
+                      placeholder="e.g. Protein" 
+                      value={spec.key} 
+                      onChange={(e) => {
+                        const newList = [...formData.spec_list];
+                        newList[sidx].key = e.target.value;
+                        setFormData({ ...formData, spec_list: newList });
+                      }} 
+                    />
+                    <Input 
+                      placeholder="e.g. 46%" 
+                      value={spec.value} 
+                      onChange={(e) => {
+                        const newList = [...formData.spec_list];
+                        newList[sidx].value = e.target.value;
+                        setFormData({ ...formData, spec_list: newList });
+                      }} 
+                    />
+                    <button type="button" onClick={() => setFormData({ ...formData, spec_list: formData.spec_list.filter((_, i) => i !== sidx) })} className="text-red-500 hover:text-red-700 p-1">
+                      <TrashBinIcon className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+                {formData.spec_list.length === 0 && <p className="text-xs text-gray-400 italic">No custom specs added yet.</p>}
+              </div>
             </div>
 
             <div>
@@ -517,7 +683,9 @@ export default function ProductsPage() {
                 Cancel
               </Button>
               <Button type="submit" disabled={submitting}>
-                {submitting ? "Creating..." : "Create Product"}
+                {submitting 
+                  ? (isEditMode ? "Updating..." : "Creating...") 
+                  : (isEditMode ? "Update Product" : "Create Product")}
               </Button>
             </div>
           </form>
@@ -533,7 +701,7 @@ export default function ProductsPage() {
 
               <div className="space-y-4 mb-6">
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
+                   <div>
                     <p className="text-sm text-gray-500">Famous Name</p>
                     <p className="text-gray-800 dark:text-white">{selectedProduct.famous_name || "—"}</p>
                   </div>
@@ -563,6 +731,17 @@ export default function ProductsPage() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <p className="text-sm text-gray-500">Price Given By</p>
+                    <p className="text-gray-800 dark:text-white">{selectedProduct.price_given_by || "Manufacturer"}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-gray-500">Market Price (/MT)</p>
+                    <p className="text-lg font-bold text-green-600 dark:text-green-400">₹{selectedProduct.price?.toLocaleString() || "0"}</p>
+                  </div>
+                </div>
+
                 {selectedProduct.description && (
                   <div>
                     <p className="text-sm text-gray-500">Description</p>
@@ -572,10 +751,15 @@ export default function ProductsPage() {
 
                 {selectedProduct.parameters && Object.keys(selectedProduct.parameters).length > 0 && (
                   <div>
-                    <p className="text-sm text-gray-500">Parameters</p>
-                    <pre className="bg-gray-50 dark:bg-gray-900 p-2 rounded text-xs overflow-auto">
-                      {JSON.stringify(selectedProduct.parameters, null, 2)}
-                    </pre>
+                    <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Specifications</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {Object.entries(selectedProduct.parameters).map(([k, v]) => (
+                        <div key={k} className="flex justify-between bg-gray-50 dark:bg-gray-800 p-2 rounded-lg border border-gray-100 dark:border-gray-700">
+                          <span className="text-xs text-gray-500 font-medium uppercase">{k}</span>
+                          <span className="text-sm font-bold text-gray-800 dark:text-white">{String(v)}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -590,10 +774,10 @@ export default function ProductsPage() {
                         key={att.id}
                         className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-800 rounded"
                       >
-                        <div className="flex-1">
+                       <div className="flex-1">
                           <p className="text-sm text-gray-800 dark:text-white">{att.file_name}</p>
                           <p className="text-xs text-gray-500">
-                            {(att.file_size / 1024).toFixed(1)} KB
+                             {(att.file_size / 1024).toFixed(1)} KB
                           </p>
                         </div>
                         <div className="flex gap-2">

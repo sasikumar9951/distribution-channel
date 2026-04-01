@@ -13,6 +13,7 @@ const upload = multer({
 
 const masterDataRouterFactory = (pool) => {
   const moderateLimiter = limiters.moderate();
+  const lenientLimiter = limiters.lenient();
 
   // POST: Upload Excel/CSV File
   router.post("/upload", moderateLimiter, upload.single("file"), async (req, res) => {
@@ -70,7 +71,7 @@ const masterDataRouterFactory = (pool) => {
           else if (tableType === "party") {
             // CSV Headers used: pname, address, city, state, contactno, partytype, coords
             const query = `
-              INSERT INTO party_list 
+              INSERT INTO main_party_list 
               ("pname", "address", "city", "state", "contactno", "partytype", "coords")
               VALUES ($1, $2, $3, $4, $5, $6, $7)
             `;
@@ -90,8 +91,8 @@ const masterDataRouterFactory = (pool) => {
           else if (tableType === "plant") {
             // CSV Headers used: name, party, location, address, "Handler Name", "Handler Mobile", "Handler E-Mail", coords
             const query = `
-              INSERT INTO plant_list 
-              ("name", "party", "location", "address", "Handler Name", "Handler Mobile", "Handler E-Mail", "coords")
+              INSERT INTO unit_list 
+              ("name", "party", "unit_name", "address", "Handler Name", "Handler Mobile", "Handler E-Mail", "coords")
               VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
             `;
             const values = [
@@ -147,6 +148,52 @@ const masterDataRouterFactory = (pool) => {
     }
   });
 
+  // GET: All settings or specific setting
+  const getSettings = async (req, res) => {
+    const { key } = req.params;
+    try {
+      const client = await pool.connect();
+      let query = "SELECT * FROM global_settings";
+      let params = [];
+      if (key) {
+        query += " WHERE key = $1";
+        params.push(key);
+      }
+      const result = await client.query(query, params);
+      client.release();
+      if (key && result.rows.length === 0) return res.status(404).json({ error: "Setting not found" });
+      res.json(key ? result.rows[0] : result.rows);
+    } catch (err) {
+      console.error("Fetch settings error:", err);
+      res.status(500).json({ error: "Failed to fetch settings" });
+    }
+  };
+
+  router.get("/settings", lenientLimiter, getSettings);
+  router.get("/settings/:key", lenientLimiter, getSettings);
+
+  // POST: Update or Create setting
+  router.post("/settings/:key", moderateLimiter, async (req, res) => {
+    const { key } = req.params;
+    const { value } = req.body;
+    if (value === undefined) return res.status(400).json({ error: "Value is required" });
+    try {
+      const client = await pool.connect();
+      const query = `
+        INSERT INTO global_settings (key, value, updated_at)
+        VALUES ($1, $2, CURRENT_TIMESTAMP)
+        ON CONFLICT (key) DO UPDATE SET value = $2, updated_at = CURRENT_TIMESTAMP
+        RETURNING *
+      `;
+      const result = await client.query(query, [key, value]);
+      client.release();
+      res.json({ message: "Setting updated successfully", data: result.rows[0] });
+    } catch (err) {
+      console.error("Update setting error:", err);
+      res.status(500).json({ error: "Failed to update setting" });
+    }
+  });
+
   return router;
 };
 
@@ -166,8 +213,8 @@ export const downloadCsv = (pool) => {
     // Map frontend table names to actual database table names
     const tableMap = {
       freight: "freight_list",
-      party: "party_list",
-      plant: "plant_list",
+      party: "main_party_list",
+      plant: "unit_list",
       transport: "transport_list",
       products: "products",
     };
@@ -179,8 +226,8 @@ export const downloadCsv = (pool) => {
     // Whitelist allowed tables to avoid SQL injection and accidental exposure
     const allowed = [
       "freight_list",
-      "party_list",
-      "plant_list",
+      "main_party_list",
+      "unit_list",
       "transport_list",
       "products",
     ];
@@ -247,9 +294,9 @@ export const downloadCsv = (pool) => {
       if (table === "freight") {
         query = "SELECT * FROM freight_list ORDER BY fDate DESC";
       } else if (table === "party") {
-        query = "SELECT * FROM party_list ORDER BY pname ASC";
+        query = "SELECT * FROM main_party_list ORDER BY pname ASC";
       } else if (table === "plant") {
-        query = "SELECT * FROM plant_list ORDER BY name ASC";
+        query = "SELECT * FROM unit_list ORDER BY name ASC";
       } else if (table === "transport") {
         query = "SELECT * FROM transport_list ORDER BY tname ASC";
       } else if (table === "products") {

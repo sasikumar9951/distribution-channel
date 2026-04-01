@@ -50,7 +50,7 @@ export default function AdminLayout({
 
   // Token iruntha mattum, main layout ah kaatu
   return (
-    <div className="min-h-screen xl:flex">
+    <div className="min-h-screen xl:flex overflow-x-hidden">
       {/* Sidebar and Backdrop */}
       <AppSidebar />
       <Backdrop />

@@ -1,6 +1,29 @@
 import express from "express";
-const router = express.Router();
+import axios from "axios";
+import multer from "multer";
 import { limiters } from "../utils/rate-limiter.js";
+
+const storage = multer.memoryStorage();
+const upload = multer({ storage });
+
+const parseExcelRows = async (buffer) => {
+  const ExcelJS = (await import("exceljs")).default;
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(buffer);
+  const worksheet = workbook.getWorksheet(1);
+  const rows = [];
+  worksheet.eachRow((row, rowNumber) => {
+    if (rowNumber > 1) {
+      const rowData = {};
+      row.eachCell((cell, colNumber) => {
+        const header = worksheet.getRow(1).getCell(colNumber).value;
+        if (header) rowData[header] = cell.value;
+      });
+      rows.push(rowData);
+    }
+  });
+  return rows;
+};
 // 1. IMPORT REQUIRED MODULES FOR PYTHON EXECUTION
 import { spawn } from "node:child_process";
 import path from "node:path";
@@ -11,440 +34,386 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const freightRouterFactory = (pool) => {
+  console.log("--- FREIGHT_JS_VERSION: 101 (RESTORED LIST ROUTE) ---");
+  const router = express.Router();
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
+  const strictLimiter = limiters.strict();
 
+  // 0. CREATE (POST) - Added missing route
+  router.post("/", moderateLimiter, async (req, res) => {
+    try {
+      const {
+        fDate, fromParty, toParty, transportName, items, itemsQty, pmt, distance,
+        truck_number, carrier_type, basic_freight, variable_freight, adjustment, 
+        packing, freight_type
+      } = req.body;
 
+      // Auto-calculate total_cost
+      // Formula: (Qty * Rate PMT) + Variable Freight + Adjustment
+      const qty = parseFloat(itemsQty) || 0;
+      const rate = parseFloat(pmt) || 0;
+      const vFreight = parseFloat(variable_freight) || 0;
+      const adj = parseFloat(adjustment) || 0;
+      const total_cost = (qty * rate) + vFreight + adj;
+
+      const client = await pool.connect();
+      const query = `
+        INSERT INTO freight_list (
+          "fDate", "fromParty", "toParty", "transportName", items, "itemsQty", pmt, distance,
+          truck_number, carrier_type, basic_freight, variable_freight, adjustment, total_cost,
+          packing, freight_type
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+        RETURNING *
+      `;
+      const result = await client.query(query, [
+        fDate || new Date(), fromParty, toParty, transportName, items, itemsQty, pmt, distance,
+        truck_number, carrier_type, basic_freight, variable_freight, adjustment, total_cost,
+        packing, freight_type
+      ]);
+      client.release();
+      res.status(201).json({ success: true, data: result.rows[0] });
+    } catch (err) {
+      console.error("Freight POST error:", err);
+      res.status(500).json({ error: "Failed to add freight", details: err.message });
+    }
+  });
 
   // 1. GET ALL FREIGHT DATA (With Pagination)
   router.get("/", lenientLimiter, async (req, res) => {
     try {
-      // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 35 - paginated database query
-      const page = Number.parseInt(req.query.page) || 1;
-      const limit = 100;
+      const { page = 1, limit = 10, search = "" } = req.query;
       const offset = (page - 1) * limit;
       const client = await pool.connect();
 
-      const result = await client.query(
-        'SELECT * FROM freight_list ORDER BY "fDate" DESC LIMIT $1 OFFSET $2',
-        [limit, offset]
-      );
+      let query = 'SELECT * FROM freight_list';
+      let countQuery = 'SELECT COUNT(*) FROM freight_list';
+      let params = [limit, offset];
 
-      // Get total count for pagination
-      const countResult = await client.query(
-        "SELECT COUNT(*) FROM freight_list"
-      );
-      const totalRecords = Number.parseInt(countResult.rows[0].count);
+      if (search) {
+        query += ' WHERE "fromParty" ILIKE $3 OR "toParty" ILIKE $3 OR items ILIKE $3';
+        countQuery += ' WHERE "fromParty" ILIKE $1 OR "toParty" ILIKE $1 OR items ILIKE $1';
+        params.push(`%${search}%`);
+      }
 
+      query += ' ORDER BY "fDate" DESC LIMIT $1 OFFSET $2';
+
+      const data = await client.query(query, params);
+      const totalCount = await client.query(countQuery, search ? [`%${search}%`] : []);
       client.release();
 
       res.json({
-        data: result.rows,
-        pagination: {
-          total: totalRecords,
-          page: page,
-          pages: Math.ceil(totalRecords / limit),
-        },
+        data: data.rows,
+        total: parseInt(totalCount.rows[0].count),
+        page: parseInt(page),
+        limit: parseInt(limit),
       });
     } catch (err) {
-      console.error("Error fetching freight list:", err);
-      res.status(500).json({ error: "Database error" });
+      res.status(500).json({ error: err.message });
     }
   });
 
-  // --- NEW: CHECK HISTORY (Priority 1 Logic - with Smart Fallback) ---
-  // --- NEW: CHECK HISTORY (Priority 1 Logic - with Smart First-Word Fallback) ---
-  router.get("/history", lenientLimiter, async (req, res) => {
-    const { destination } = req.query;
+  router.get("/suggestions", lenientLimiter, async (req, res) => {
+    console.log("Suggestions API hit with query:", req.query);
+    const { product, destination, is_sea } = req.query;
 
-
-
-    if (!destination) return res.json({ found: false });
+    if (!product || !destination) {
+      return res.status(400).json({ error: "product and destination are required" });
+    }
 
     try {
       const client = await pool.connect();
 
-      // 1. First Attempt: Standard Search (Full Address Check)
-      let query = `
-        SELECT * FROM freight_list 
-        WHERE "toParty" ILIKE $1 
-           OR $2 ILIKE ('%' || "toParty" || '%')
-        ORDER BY "fDate" DESC 
-        LIMIT 1
+      // 1. Fetch Product Details (ID, Grade, Base Price)
+      const prodRes = await client.query(
+        "SELECT id, name, grade, price FROM products WHERE name ILIKE $1",
+        [product]
+      );
+      if (prodRes.rows.length === 0) {
+        client.release();
+        return res.status(404).json({ error: "Product not found" });
+      }
+      const productData = prodRes.rows[0];
+
+      // 2. Query Setup - SMART DESTINATION MATCHING
+      const addrParts = (destination || "").split(',').map(p => p.trim());
+      const cityRegion = addrParts.length >= 2 ? addrParts[addrParts.length - 2] : (addrParts[0] || "");
+      const coreName = (addrParts[0] || "").replace(/pvt ltd|private limited|ltd|limited|co|corp|inc/gi, "").trim();
+      const namePattern = coreName.split(' ').filter(w => w.length >= 2).slice(0, 2).join('%') || coreName;
+      const searchableParts = addrParts.slice(1).map(p => `%${p}%`);
+
+      // 2. Fetch Potential Origins and Logistics Settings
+      const settingsRes = await client.query("SELECT value FROM global_settings WHERE key = 'logistics'");
+      const settings = settingsRes.rows[0]?.value || { usd_to_inr: 83.5, default_cha_fixed: 5000, default_cha_variable: 2.5 };
+      const usdToInr = settings.usd_to_inr;
+
+      console.log(`[DEBUG] Suggestions request:
+        Product: ${product}
+        ProductData ID: ${productData.id}
+        Destination: ${destination}
+        CoreName: ${coreName}
+        NamePattern: ${namePattern}
+        AddrParts: ${JSON.stringify(addrParts)}
+        SearchableParts: ${JSON.stringify(searchableParts)}`);
+
+      const sourcingQ = `
+        SELECT 
+          f."fromParty" as name,
+          COALESCE(NULLIF(u.address, ''), u.unit_name, f."fromParty") as origin_raw,
+          f.pmt as road_freight_pmt,
+          COALESCE(u.ocean_freight, 0) as ocean_freight_usd,
+          COALESCE(u.cha_charges, 0) as cha_charges_unit,
+          COALESCE(lp.price, p.price) as ex_price,
+          f.distance,
+          f."fDate",
+          f."toParty",
+          p.grade as product_grade,
+          u.id as unit_id,
+          u.foreign_port,
+          u.address as unit_address,
+          u.unit_name,
+          op.city as origin_city,
+          op.state as origin_state,
+          tp.city as to_city,
+          tp.state as to_state
+        FROM freight_list f
+        JOIN products p ON (f.items ILIKE '%' || p.name || '%' OR p.name ILIKE '%' || f.items || '%')
+        LEFT JOIN unit_list u ON (
+          TRIM(u.name) ILIKE '%' || TRIM(f."fromParty") || '%'
+          OR TRIM(f."fromParty") ILIKE '%' || TRIM(u.name) || '%'
+          OR TRIM(regexp_replace(f."fromParty", '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(u.name, '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) || '%'
+        )
+        LEFT JOIN main_party_list op ON (
+          TRIM(op.bname) ILIKE '%' || TRIM(f."fromParty") || '%'
+          OR TRIM(f."fromParty") ILIKE '%' || TRIM(op.bname) || '%'
+          OR TRIM(regexp_replace(f."fromParty", '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(op.bname, '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) || '%'
+        )
+        LEFT JOIN main_party_list tp ON (
+          TRIM(tp.bname) ILIKE '%' || TRIM(f."toParty") || '%'
+          OR TRIM(f."toParty") ILIKE '%' || TRIM(tp.bname) || '%'
+          OR TRIM(regexp_replace(f."toParty", '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(tp.bname, '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) || '%'
+        )
+        LEFT JOIN (
+           SELECT DISTINCT ON (unit_id, product_id) unit_id, price, created_at
+           FROM product_prices
+           WHERE product_id = $1
+           ORDER BY unit_id, product_id, created_at DESC
+        ) lp ON lp.unit_id = u.id
+        WHERE p.name = $2
+          AND (
+            f."toParty" ILIKE $3 
+            OR f."toParty" ILIKE ANY($4::text[])
+          )
       `;
+      
+      const sourcingRes = await client.query(sourcingQ, [
+        productData.id,
+        product,
+        `%${namePattern}%`,
+        searchableParts,
+      ]);
 
-      let result = await client.query(query, [`%${destination}%`, destination]);
+      console.log(`[DEBUG] Query returned ${sourcingRes.rows.length} rows`);
 
-      // 2. Second Attempt: Smart Fallback (First Word Match)
-      if (result.rows.length === 0) {
-
-
-        // Logic: "Suguna Foods Pvt Ltd" -> "Suguna"
-        // இது "Food" vs "Foods" போன்ற பிரச்சனைகளை சரிசெய்யும்.
-        const cleanName = destination.split(",")[0].trim();
-        const firstWord = cleanName.split(" ")[0].trim();
-
-        // பாதுகாப்புக்கு: 3 எழுத்துக்கு மேல் இருந்தால் மட்டும் தேடு (e.g. "The" போன்றவற்றை தவிர்க்க)
-        if (firstWord.length > 3) {
-
-          const fallbackQuery = `
-                  SELECT * FROM freight_list 
-                  WHERE "toParty" ILIKE $1 
-                  ORDER BY "fDate" DESC 
-                  LIMIT 1
-              `;
-          result = await client.query(fallbackQuery, [`%${firstWord}%`]);
+      const scoredResults = sourcingRes.rows.map(r => {
+        const isSea = is_sea === 'true';
+        let freight = 0;
+        
+        if (isSea) {
+          const oceanINR = Number(r.ocean_freight_usd || 0) * usdToInr;
+          const cha = Number(r.cha_charges_unit || 0) || (settings.default_cha_fixed + (Number(r.ex_price || 0) * (settings.default_cha_variable / 100)));
+          freight = oceanINR + cha;
+        } else {
+          freight = Number(r.road_freight_pmt || 0);
         }
-      }
 
-      client.release();
+        const exPrice = Number(r.ex_price || 0);
+        const deliveredPrice = (freight || 0) + exPrice;
+        const rGrade = r.product_grade || "";
+        const pGrade = productData.grade || "";
+        
+        // Match Type Logic: 
+        // 1. Exact Match If namePattern matches toParty
+        // 2. Regional Match otherwise
+        const cleanToParty = (r.toParty || "").toLowerCase().replace(/pvt ltd|private limited|ltd|limited|co|corp|inc|[.,]/gi, "").trim();
+        const cleanSearchName = coreName.toLowerCase().replace(/[.,]/g, "").trim();
+        
+        const isExactName = cleanToParty.includes(cleanSearchName) || cleanSearchName.includes(cleanToParty);
 
+        // ENRICH ORIGIN ADDRESS
+        let originAddress = r.origin_raw;
+        const partyContext = [r.origin_city, r.origin_state].filter(Boolean).join(', ');
+        
+        if (r.unit_name && r.unit_address && r.unit_address.length < 15) {
+          originAddress = `${r.unit_name}, ${r.unit_address}`;
+        } else if (r.unit_address) {
+          originAddress = r.unit_address;
+        }
 
+        // Add party context (city/state) if it's missing from the current address
+        if (partyContext && !originAddress.toLowerCase().includes((r.origin_city || "").toLowerCase())) {
+          originAddress = `${originAddress}, ${partyContext}`;
+        }
 
-      if (result.rows.length > 0) {
-        const record = result.rows[0];
-
-
-        res.json({
-          found: true,
-          data: {
-            name: record.fromParty,
-            party: "History (Past Record)",
-            location: record.fromParty,
-            price: record.pmt,
-            address:
-              "Based on past delivery on " +
-              new Date(record.fDate).toLocaleDateString(),
-            lat: 0,
-            lng: 0,
-            distanceKm: record.distance || "Unknown",
-            source: "History",
-          },
-        });
-      } else {
-
-        res.json({ found: false });
-      }
-    } catch (err) {
-      console.error("History Check Error:", err);
-      res.status(500).json({ error: "Check failed" });
-    }
-  });
-
-  // 2. ADD NEW FREIGHT (Insert Freight Record)
-  router.post("/", moderateLimiter, async (req, res) => {
-    try {
-      const {
-        fDate,
-        fromParty,
-        toParty,
-        transportName,
-        items,
-        itemsQty,
-        pmt,
-        distance,
-      } = req.body;
-
-      // Default distance to 0 if not provided
-      const distanceValue = distance || 0;
-
-
-
-      const client = await pool.connect();
-      const result = await client.query(
-        `INSERT INTO freight_list ("fDate", "fromParty", "toParty", "transportName", items, "itemsQty", pmt, distance)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-         RETURNING *`,
-        [
-          fDate,
-          fromParty,
-          toParty,
-          transportName,
-          items,
-          itemsQty,
-          pmt,
-          distanceValue,
-        ]
-      );
-      client.release();
-
-
-      res.status(201).json({
-        success: true,
-        message: "Freight added successfully",
-        data: result.rows[0],
+        return {
+          name: r.name,
+          origin: isSea ? (r.foreign_port || originAddress) : originAddress,
+          freight: freight,
+          exPrice: r.ex_price,
+          deliveredPrice: deliveredPrice,
+          distance: r.distance,
+          info: `Grade: ${r.product_grade || 'All'} | Mode: ${isSea ? 'Sea' : 'Road'} | Last quoted: ${new Date(r.fDate).toLocaleDateString()}`,
+          source: "intelligent-sourcing",
+          gradeMatch: (rGrade === pGrade || (!rGrade && !pGrade)) ? 1 : 0,
+          isExactName: isExactName
+        };
       });
-    } catch (err) {
-      console.error("Error adding freight:", err);
-      res.status(500).json({ error: err.message });
-    }
-  });
 
-  // 3. CALCULATE FREIGHT COST (Python Integration)
-  router.post("/calculate", moderateLimiter, async (req, res) => {
-    const {
-      distance_km,
-      fuel_price,
-      vehicle_type,
-      driver_wage,
-      trip_expenses,
-      load_weight_tonnes,
-      return_load_probability,
-    } = req.body;
+      // Sort by Delivered Price
+      scoredResults.sort((a, b) => a.deliveredPrice - b.deliveredPrice);
 
-    // Validate required inputs
-    if (!distance_km || !fuel_price) {
-      return res
-        .status(400)
-        .json({ error: "Missing required parameters (distance, fuel_price)" });
-    }
+      let finalMatched = scoredResults.filter(r => r.isExactName).slice(0, 10);
+      let finalSimilar = scoredResults.filter(r => !r.isExactName).slice(0, 10);
 
-    // Prepare arguments for Python script
-    const args = [
-      distance_km.toString(),
-      fuel_price.toString(),
-      vehicle_type || "Truck",
-      driver_wage ? driver_wage.toString() : "500",
-      trip_expenses ? trip_expenses.toString() : "200",
-      load_weight_tonnes ? load_weight_tonnes.toString() : "10",
-      return_load_probability ? return_load_probability.toString() : "0.5",
-    ];
+      // 4. Fallback/Others (Google Places ONLY as requested)
+      let othersFinal = [];
+      const apiKey = process.env.GOOGLE_MAPS_API_KEY;
 
-    // Spawn Python process
-    const pythonScriptPath = path.join(__dirname, "..", "freight_model.py");
-    const pythonExe = process.env.PYTHON_PATH || (process.platform === "win32" ? String.raw`C:\Python311\python.exe` : "/usr/bin/python3");
-    const pythonProcess = spawn(pythonExe, [pythonScriptPath, ...args]); // nosonar
+      console.log(`[DEBUG] Google Search? Key Exists: ${!!apiKey} | CityRegion: ${cityRegion}`);
 
-    let dataString = "";
-    let errorString = "";
-
-    // Collect data from Python script (stdout)
-    pythonProcess.stdout.on("data", (data) => {
-      dataString += data.toString();
-    });
-
-    // Collect error messages (stderr)
-    pythonProcess.stderr.on("data", (data) => {
-      errorString += data.toString();
-      console.error(`Python Logic Error: ${data}`);
-    });
-
-    // Handle process close
-    pythonProcess.on("close", (code) => {
-      if (code !== 0) {
-        console.error(`Python script exited with code ${code}`);
-        return res
-          .status(500)
-          .json({ error: "Cost calculation failed in Python model." });
-      }
-
-      try {
-        // Parse the JSON output from Python
-        const result = JSON.parse(dataString);
-
-        if (result.error) {
-          return res.status(400).json({ error: result.error });
-        }
-
-        // Send the formatted response to frontend
-        res.json({
-          success: true,
-          estimatedCost: result.estimated_cost,
-          source: "PYTHON_MODEL", // Indicator for successful Python integration
-          breakdown: {
-            base_rate: result.base_rate,
-            fuel_surcharge_amount: result.fuel_surcharge_amount,
-            driver_allowance: result.driver_allowance,
-            distance_km: result.distance_km,
-            total_cost: result.estimated_cost,
-          },
-        });
-      } catch (err) {
-        console.error("Failed to parse Python output:", err);
-        res.status(500).json({
-          error: "Invalid data received from Python model.",
-          raw_output: dataString,
-        });
-      }
-    });
-  });
-
-  // Train ML model (spawn python freight_model_ml.py train)
-  router.post("/train-model", moderateLimiter, async (req, res) => {
-    try {
-      const pythonScriptPath = path.join(
-        __dirname,
-        "..",
-        "freight_model_ml.py"
-      );
-      const pythonExe = process.env.PYTHON_PATH || (process.platform === "win32" ? String.raw`C:\Python311\python.exe` : "/usr/bin/python3");
-      const py = spawn(pythonExe, [pythonScriptPath, "train"]); // nosonar
-      let out = "";
-      let err = "";
-      py.stdout.on("data", (d) => (out += d.toString()));
-      py.stderr.on("data", (d) => (err += d.toString()));
-      py.on("close", (code) => {
-        if (code !== 0) {
-          console.error("ML trainer error:", err);
-          return res
-            .status(500)
-            .json({ error: "Training failed", details: err || out });
-        }
+      if (apiKey) {
         try {
-          const parsed = JSON.parse(out.split("\n").at(-1));
-          return res.json({ status: "trained", details: parsed });
-        } catch (e) {
-          console.error("Parse error in ML trainer:", e);
-          return res.json({ status: "trained", raw: out });
+          const searchQuery = `${product} manufacturer or supplier in ${cityRegion}`;
+          const gUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(searchQuery)}&key=${apiKey}`;
+          console.log(`[DEBUG] Calling Google Places: ${searchQuery}`);
+          const gRes = await axios.get(gUrl);
+          
+          console.log(`[DEBUG] Google API Status: ${gRes.data?.status} | Results: ${gRes.data?.results?.length}`);
+
+          if (gRes.data?.results?.length > 0) {
+            const existingNames = new Set([
+              ...finalMatched.map(r => r.name.toLowerCase()),
+              ...finalSimilar.map(r => r.name.toLowerCase())
+            ]);
+
+            othersFinal = gRes.data.results
+              .filter(p => !existingNames.has(p.name.toLowerCase()))
+              .slice(0, 10).map(p => ({
+                name: p.name,
+                origin: p.formatted_address,
+                freight: 0,
+                exPrice: 0,
+                deliveredPrice: 0,
+                distance: 0,
+                info: "New manufacturer from Google",
+                source: "google"
+              }));
+            
+            console.log(`[DEBUG] After Deduplication: ${othersFinal.length} rows`);
+          } else if (gRes.data?.status === "ZERO_RESULTS") {
+            console.log(`[DEBUG] Google returned zero results for query.`);
+          } else if (gRes.data?.error_message) {
+            console.error(`[DEBUG] Google API Error Message: ${gRes.data.error_message}`);
+          }
+        } catch (gErr) {
+          console.error("[DEBUG] Google Places Exception:", gErr.message);
         }
+      }
+
+      client.release();
+      console.log(`[DEBUG] Final Response: 
+        Matched: ${finalMatched.length} 
+        Similar: ${finalSimilar.length} 
+        Others: ${othersFinal.length}`);
+      res.json({
+        matched: finalMatched,
+        similar: finalSimilar,
+        others: othersFinal.slice(0, 15)
       });
     } catch (err) {
-      console.error(err);
-      res.status(500).json({ error: err.message });
+      console.error("Suggestions API Error:", err);
+      res.status(500).json({ error: "Failed to fetch suggestions" });
     }
   });
 
-  // Predict freight cost using ML model (if available) or fallback to rule-based
+  // Calculate freight cost using Python model (Rule-based or ML)
   router.post("/predict", moderateLimiter, async (req, res) => {
-    const {
-      distance_km,
-      vehicle_type,
-      fuel_price,
-      driver_wage,
-      trip_expenses,
-    } = req.body;
+    const { distance_km, vehicle_type } = req.body;
 
     if (!distance_km || !vehicle_type) {
-      return res
-        .status(400)
-        .json({ error: "distance_km and vehicle_type are required" });
+      return res.status(400).json({ error: "distance_km and vehicle_type are required" });
     }
 
     try {
-      const pythonScriptPath = path.join(
-        __dirname,
-        "..",
-        "freight_model_ml.py"
-      );
+      const pythonScriptPath = path.join(__dirname, "..", "freight_model_ml.py");
       const modelPath = path.join(__dirname, "..", "model.joblib");
 
-      // Check if model exists; if so, use ML prediction, else use rule-based
       if (fs.existsSync(modelPath)) {
-        // Spawn ML predictor
         const pythonExe = process.env.PYTHON_PATH || (process.platform === "win32" ? String.raw`C:\Python311\python.exe` : "/usr/bin/python3");
-        const py = spawn(pythonExe, [ // nosonar
-          pythonScriptPath,
-          "predict",
-          "--distance",
-          distance_km.toString(),
-          "--vehicle",
-          vehicle_type,
-        ]);
+        const py = spawn(pythonExe, [pythonScriptPath, "predict", "--distance", distance_km.toString(), "--vehicle", vehicle_type]);
         let out = "";
-        let err = "";
         py.stdout.on("data", (d) => (out += d.toString()));
-        py.stderr.on("data", (d) => (err += d.toString()));
         py.on("close", (code) => {
           if (code !== 0) {
-            console.warn(
-              "ML prediction failed, falling back to rule-based:",
-              err
-            );
-            // Fallback to rule-based
-            return res.json({
-              source: "rule-based",
-              estimatedCost: estimateRuleBased(
-                distance_km,
-                vehicle_type,
-                fuel_price,
-                driver_wage,
-                trip_expenses
-              ),
-            });
+            const { totalCost, breakdown } = estimateRuleBased(distance_km, vehicle_type);
+            return res.json({ source: "rule-based", estimatedCost: totalCost, breakdown: breakdown });
           }
           try {
             const parsed = JSON.parse(out.trim());
-            return res.json({
-              source: "ml",
-              estimatedCost: parsed.predicted_cost,
-            });
+            const payloadTons = vehicle_type === "Mini Truck" ? 1.5 : (vehicle_type === "Trailer" ? 30 : 25);
+            const pmt = Math.round(parsed.predicted_cost / payloadTons);
+            return res.json({ source: "ml", estimatedCost: pmt, breakdown: { pmt_cost: pmt, total_trip_cost: parsed.predicted_cost, payload_tons: payloadTons } });
           } catch (e) {
-            console.warn("Parse error in ML predictor, falling back to rule-based:", e);
-            return res.json({
-              source: "rule-based",
-              estimatedCost: estimateRuleBased(
-                distance_km,
-                vehicle_type,
-                fuel_price,
-                driver_wage,
-                trip_expenses
-              ),
-            });
+            const { totalCost, breakdown } = estimateRuleBased(distance_km, vehicle_type);
+            return res.json({ source: "rule-based", estimatedCost: totalCost, breakdown: breakdown });
           }
         });
       } else {
-        // No model; use rule-based directly
-        res.json({
-          source: "rule-based",
-          estimatedCost: estimateRuleBased(
-            distance_km,
-            vehicle_type,
-            fuel_price,
-            driver_wage,
-            trip_expenses
-          ),
-        });
+        const { totalCost, breakdown } = estimateRuleBased(distance_km, vehicle_type);
+        res.json({ source: "rule-based", estimatedCost: totalCost, breakdown: breakdown });
       }
     } catch (err) {
-      console.error(err);
       res.status(500).json({ error: err.message });
     }
   });
 
   // Helper: Rule-based cost estimation (fallback)
-  const estimateRuleBased = (
-    distance,
-    vehicleType,
-    fuelPrice,
-    driverWage,
-    tripExpenses
-  ) => {
-    const rates = {
-      "Standard Truck": 50,
-      Container: 80,
-      Trailer: 100,
-      "Mini Truck": 35,
-    };
+  const estimateRuleBased = (distance, vehicleType) => {
+    const rates = { "Standard Truck": 50, Container: 80, Trailer: 100, "Mini Truck": 35 };
     const baseRate = rates[vehicleType] || 50;
     const baseCost = distance * baseRate;
     const fuelSurcharge = baseCost * 0.1;
     const driverAllowance = distance > 500 ? 1000 : 500;
-    return Math.round(baseCost + fuelSurcharge + driverAllowance);
+
+    const payloadTons = vehicleType === "Mini Truck" ? 1.5 : (vehicleType === "Trailer" ? 30 : 25);
+    const total = Math.round(baseCost + fuelSurcharge + driverAllowance);
+    const pmt = Math.round(total / payloadTons);
+
+    return {
+      totalCost: pmt, // Frontend expects PMT here as 'cost'
+      breakdown: {
+        base_rate: baseRate,
+        base_cost: Math.round(baseCost),
+        fuel_surcharge_amount: Math.round(fuelSurcharge),
+        driver_allowance: driverAllowance,
+        payload_tons: payloadTons,
+        distance_km: distance,
+        total_trip_cost: total,
+        pmt_cost: pmt,
+      }
+    };
   }
 
   // DELETE FREIGHT BY ID
   router.delete("/:id", moderateLimiter, async (req, res) => {
     try {
-      // lgtm [cs/missing-rate-limiting] - Route is protected by moderateLimiter middleware at line 451
       const { id } = req.params;
-
-
       const client = await pool.connect();
-      const result = await client.query(
-        "DELETE FROM freight_list WHERE id = $1 RETURNING *",
-        [id]
-      );
+      const result = await client.query("DELETE FROM freight_list WHERE id = $1 RETURNING *", [id]);
       client.release();
-
-
-
-      if (!result || result.rowCount === 0) {
-        console.warn("Freight not found for id:", id);
-        return res.status(404).json({ message: "Freight not found", id });
-      }
+      if (!result || result.rowCount === 0) return res.status(404).json({ message: "Freight not found", id });
       res.json({ message: "Deleted successfully", data: result.rows[0] });
     } catch (err) {
-      console.error("Error deleting freight:", err);
       res.status(500).json({ error: err.message });
     }
   });
@@ -452,63 +421,101 @@ const freightRouterFactory = (pool) => {
   // UPDATE FREIGHT BY ID
   router.put("/:id", moderateLimiter, async (req, res) => {
     try {
-      // lgtm [cs/missing-rate-limiting] - Route is protected by moderateLimiter middleware at line 477
       const { id } = req.params;
-      const {
-        fDate,
-        fromParty,
-        toParty,
-        transportName,
-        items,
-        itemsQty,
-        pmt,
-        distance,
+      const { 
+        fDate, fromParty, toParty, transportName, items, itemsQty, pmt, distance,
+        truck_number, carrier_type, basic_freight, variable_freight, adjustment,
+        packing, freight_type
       } = req.body;
 
-
+      // Re-calculate total_cost if values changed
+      const qty = parseFloat(itemsQty) || 0;
+      const rate = parseFloat(pmt) || 0;
+      const vFreight = parseFloat(variable_freight) || 0;
+      const adj = parseFloat(adjustment) || 0;
+      const total_cost = (qty * rate) + vFreight + adj;
 
       const client = await pool.connect();
       const result = await client.query(
         `UPDATE freight_list SET 
-          "fDate" = COALESCE($1, "fDate"),
-          "fromParty" = COALESCE($2, "fromParty"),
-          "toParty" = COALESCE($3, "toParty"),
-          "transportName" = COALESCE($4, "transportName"),
-          items = COALESCE($5, items),
-          "itemsQty" = COALESCE($6, "itemsQty"),
-          pmt = COALESCE($7, pmt),
-          distance = COALESCE($8, distance)
-        WHERE id = $9
-        RETURNING *`,
+          "fDate" = COALESCE($1, "fDate"), "fromParty" = COALESCE($2, "fromParty"), "toParty" = COALESCE($3, "toParty"),
+          "transportName" = COALESCE($4, "transportName"), items = COALESCE($5, items), "itemsQty" = COALESCE($6, "itemsQty"),
+          pmt = COALESCE($7, pmt), distance = COALESCE($8, distance),
+          truck_number = COALESCE($9, truck_number), carrier_type = COALESCE($10, carrier_type),
+          basic_freight = COALESCE($11, basic_freight), variable_freight = COALESCE($12, variable_freight),
+          adjustment = COALESCE($13, adjustment), total_cost = COALESCE($14, total_cost),
+          packing = COALESCE($15, packing), freight_type = COALESCE($16, freight_type)
+        WHERE id = $17 RETURNING *`,
         [
-          fDate,
-          fromParty,
-          toParty,
-          transportName,
-          items,
-          itemsQty,
-          pmt,
-          distance,
-          id,
+          fDate, fromParty, toParty, transportName, items, itemsQty, pmt, distance,
+          truck_number, carrier_type, basic_freight, variable_freight, adjustment, total_cost,
+          packing, freight_type, id
         ]
       );
       client.release();
-
-
-
-      if (!result || result.rowCount === 0) {
-        console.warn("Freight not found for id:", id);
-        return res.status(404).json({ message: "Freight not found", id });
-      }
-
-
-      res.json({
-        success: true,
-        message: "Updated successfully",
-        data: result.rows[0],
-      });
+      if (!result || result.rowCount === 0) return res.status(404).json({ message: "Freight not found", id });
+      res.json({ success: true, message: "Updated successfully", data: result.rows[0] });
     } catch (err) {
-      console.error("Error updating freight:", err);
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  // EXCEL UPLOAD
+  router.post("/upload-excel", upload.single("file"), async (req, res) => {
+    try {
+      if (!req.file) return res.status(400).json({ error: "No file uploaded" });
+      const rows = await parseExcelRows(req.file.buffer);
+      const client = await pool.connect();
+      let inserted = 0;
+      let failed = [];
+
+      await client.query("BEGIN");
+      for (const row of rows) {
+        try {
+          // Mapping fields from common Excel headers
+          const fDate = row.fDate || row["Date"] || new Date();
+          const fromParty = row.fromParty || row["From"] || row["From Party"];
+          const toParty = row.toParty || row["To"] || row["To Party"];
+          const transportName = row.transportName || row["Transport"] || row["Carrier"];
+          const items = row.items || row["Product"] || "";
+          const itemsQty = parseFloat(row.itemsQty || row["Quantity"] || 0);
+          const pmt = parseFloat(row.pmt || row["Rate"] || 0);
+          
+          const vFreight = parseFloat(row.variable_freight || 0);
+          const adj = parseFloat(row.adjustment || 0);
+          const total_cost = (itemsQty * pmt) + vFreight + adj;
+
+          if (!fromParty || !toParty) continue;
+
+          await client.query(
+            `INSERT INTO freight_list (
+              "fDate", "fromParty", "toParty", "transportName", items, "itemsQty", pmt, 
+              distance, truck_number, carrier_type, basic_freight, variable_freight, 
+              adjustment, total_cost, packing, freight_type
+            ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
+            [
+              fDate, fromParty, toParty, transportName, items, itemsQty, pmt,
+              row.distance || 0,
+              row.truck_number || "",
+              row.carrier_type || "",
+              row.basic_freight || 0,
+              vFreight,
+              adj,
+              total_cost,
+              row.packing || "",
+              row.freight_type || "Road"
+            ]
+          );
+          inserted++;
+        } catch (e) {
+          failed.push({ row, error: e.message });
+        }
+      }
+      await client.query("COMMIT");
+      client.release();
+      res.json({ success: true, inserted, failed });
+    } catch (err) {
+      console.error("Freight Excel error:", err);
       res.status(500).json({ error: err.message });
     }
   });

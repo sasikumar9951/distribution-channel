@@ -75,7 +75,7 @@ export default function MasterDatabasePage() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
           {[
             { id: "freight", label: "📥 Freight List" },
-            { id: "party", label: "📥 Party List" },
+            { id: "party", label: "📥 Main Party List" },
             { id: "plant", label: "📥 Plant List" },
             { id: "transport", label: "📥 Transport List" },
           ].map(({ id, label }) => (
@@ -108,7 +108,7 @@ export default function MasterDatabasePage() {
               className="w-full rounded border border-gray-300 p-2 bg-white dark:bg-gray-800 dark:border-gray-700"
             >
               <option value="freight">Freight List (Rates History)</option>
-              <option value="party">Party List (Customers)</option>
+              <option value="party">Main Party List (Customers)</option>
               <option value="plant">Plant List (Manufacturers)</option>
               <option value="transport">Transport List</option>
             </select>

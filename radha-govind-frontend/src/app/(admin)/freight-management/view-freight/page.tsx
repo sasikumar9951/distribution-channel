@@ -26,19 +26,23 @@ export default function ViewFreightPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editData, setEditData] = useState<Freight | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalRecords, setTotalRecords] = useState(0);
+  const itemsPerPage = 20;
 
   useEffect(() => {
     fetchFreight();
-  }, []);
+  }, [currentPage, query]);
 
   const fetchFreight = async () => {
     setIsLoading(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE}/api/freight`
+        `${process.env.NEXT_PUBLIC_API_BASE}/api/freight?page=${currentPage}&limit=${itemsPerPage}&search=${encodeURIComponent(query)}`
       );
       const data = await res.json();
       setFreight(data.data || []);
+      setTotalRecords(data.total || 0);
     } catch (err) {
       console.error(err);
       alert("Failed to load freight data");
@@ -148,13 +152,13 @@ export default function ViewFreightPage() {
               <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
                 <tr className="text-left text-sm font-medium text-gray-700 dark:text-white">
                   <th className="px-5 py-4">Date</th>
-                  <th className="px-5 py-4">From Party</th>
-                  <th className="px-5 py-4">To Party</th>
+                  <th className="px-5 py-4">From Main Party</th>
+                  <th className="px-5 py-4">To Main Party</th>
                   <th className="px-5 py-4">Transport</th>
                   <th className="px-5 py-4">Items</th>
                   <th className="px-5 py-4">Quantity</th>
                   <th className="px-5 py-4">Distance (Km)</th>
-                  <th className="px-5 py-4">Payment</th>
+                  <th className="px-5 py-4">Pmt</th>
                   <th className="px-5 py-4">Action</th>
                 </tr>
               </thead>
@@ -166,28 +170,7 @@ export default function ViewFreightPage() {
                     </td>
                   </tr>
                 ) : (
-                  (() => {
-                    const q = query.trim().toLowerCase();
-                    const filtered = q
-                      ? freight.filter((f) =>
-                        [f.fromParty, f.toParty, f.transportName, f.items]
-                          .join(" ")
-                          .toLowerCase()
-                          .includes(q)
-                      )
-                      : freight;
-
-                    if (filtered.length === 0) {
-                      return (
-                        <tr>
-                          <td colSpan={9} className="text-center py-10 text-gray-700 dark:text-gray-300">
-                            No freight records matched your search
-                          </td>
-                        </tr>
-                      );
-                    }
-
-                    return filtered.map((f) => (
+                  freight.map((f) => (
                       <tr
                         key={f.id}
                         className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900"
@@ -338,13 +321,36 @@ export default function ViewFreightPage() {
                           </>
                         )}
                       </tr>
-                    ));
-                  })()
+                    ))
                 )}
               </tbody>
             </table>
           </div>
         </ComponentCard>
+
+        {totalRecords > itemsPerPage && (
+          <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-4 rounded-lg border border-gray-200 dark:border-gray-800 shadow-sm mt-4">
+            <div className="text-sm text-gray-500">
+              Showing <span className="font-semibold text-gray-900 dark:text-white">{(currentPage - 1) * itemsPerPage + 1}</span> to <span className="font-semibold text-gray-900 dark:text-white">{Math.min(currentPage * itemsPerPage, totalRecords)}</span> of <span className="font-semibold text-gray-900 dark:text-white">{totalRecords}</span> records
+            </div>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                disabled={currentPage === 1}
+                className="px-4 py-2 border rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 transition-colors"
+              >
+                Previous
+              </button>
+              <button
+                onClick={() => setCurrentPage(prev => Math.min(Math.ceil(totalRecords / itemsPerPage), prev + 1))}
+                disabled={currentPage >= Math.ceil(totalRecords / itemsPerPage)}
+                className="px-4 py-2 border rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 transition-colors"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

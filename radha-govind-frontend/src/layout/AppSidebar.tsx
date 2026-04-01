@@ -37,11 +37,16 @@ const navItems: NavItem[] = [
     path: "/route-planning",
   },
   {
+    icon: <HorizontaLDots />,
+    name: "Overseas Module",
+    path: "/overseas-module",
+  },
+  {
     icon: <PageIcon />,
-    name: "Location Management",
+    name: "Unit Management",
     subItems: [
-      { name: "View Locations", path: "/location-management/view-location", pro: false },
-      { name: "Add Location", path: "/location-management/add-location", pro: false },
+      { name: "View Units", path: "/unit-management/view-unit", pro: false },
+      { name: "Add Unit", path: "/unit-management/add-unit", pro: false },
     ],
   },
   {
@@ -62,17 +67,11 @@ const navItems: NavItem[] = [
   },
   {
     icon: <UserCircleIcon />,
-    name: "Party Management",
+    name: "Main Party Management",
     subItems: [
-      { name: "View Parties", path: "/party-section/view-party", pro: false },
-      { name: "Add Party", path: "/party-section/add-party", pro: false },
+      { name: "View Main Parties", path: "/main-party-management/view-party", pro: false },
+      { name: "Add Main Party", path: "/main-party-management/add-party", pro: false },
     ],
-  },
-
-  {
-    icon: <PlugInIcon />,
-    name: "Saved Routes",
-    path: "/saved-routes",
   },
   {
     icon: <DocsIcon />,
@@ -88,6 +87,11 @@ const navItems: NavItem[] = [
     icon: <TableIcon />,
     name: "Master Database",
     path: "/master-database",
+  },
+  {
+    icon: <GridIcon />,
+    name: "Global Settings",
+    path: "/global-settings",
   },
 ];
 
