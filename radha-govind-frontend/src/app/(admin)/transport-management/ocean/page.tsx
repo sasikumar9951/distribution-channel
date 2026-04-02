@@ -2,8 +2,8 @@
 import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
-import Input from "@/components/ui/input/Input";
-import Label from "@/components/ui/label/Label";
+import Input from "@/components/form/input/InputField";
+import Label from "@/components/form/Label";
 import Button from "@/components/ui/button/Button";
 import Loader from "@/components/ui/loader/Loader";
 
