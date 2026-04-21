@@ -37,6 +37,7 @@ import EyeIconRaw from "./eye.svg";
 import EyeCloseIconRaw from "./eye-close.svg";
 import TimeIcon from "./time.svg";
 import CopyIcon from "./copy.svg";
+import ExternalLinkIcon from "./external-link.svg";
 import ChevronLeftIconRaw from "./chevron-left.svg";
 import UserCircleIcon from "./user-circle.svg";
 import TaskIcon from "./task-icon.svg";
@@ -93,6 +94,7 @@ export {
   EyeCloseIcon,
   TimeIcon,
   CopyIcon,
+  ExternalLinkIcon,
   ChevronLeftIcon,
   UserCircleIcon,
   ListIcon,
