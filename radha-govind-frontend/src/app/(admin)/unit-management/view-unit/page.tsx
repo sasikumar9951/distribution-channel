@@ -3,32 +3,41 @@ import React, { useState, useEffect } from "react";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
 import Button from "@/components/ui/button/Button";
-import Input from "@/components/form/input/InputField";
-import { TrashBinIcon, PencilIcon, CheckLineIcon, CloseLineIcon } from "@/icons";
+import { TrashBinIcon, PencilIcon, CopyIcon, ExternalLinkIcon } from "@/icons";
 import ListSearch from "@/components/common/ListSearch";
+import { useRouter } from "next/navigation";
 
-// Data kaga oru puthu type create pannurom
+// Excel-style Plant Type reflecting the joined backend data
 type Plant = {
-  id?: number;
+  id: number;
   name: string;
-  party: string;
-  gstNo: string;
+  party_name: string;
+  unit_name: string;
   location: string;
   address: string;
-  "Handler Name": string;
-  "Handler Mobile": string;
-  "Handler E-Mail": string;
+  state: string;
+  broker_name: string;
+  unit_group: string;
+  unit_code: string;
+  product_name: string;
+  gstno: string;
+  google_link: string;
+  handlers: Array<{
+    handler_name: string;
+    mobile: string;
+    designation: string;
+    email: string;
+  }>;
 };
 
-export default function LocationManagementPage() {
+export default function UnifiedUnitManagementPage() {
+  const router = useRouter();
   const [plantData, setPlantData] = useState<Plant[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [editData, setEditData] = useState<Plant | null>(null);
-  const rowsPerPage = 100;
+  const rowsPerPage = 50; // Increased for Excel-like view
 
   useEffect(() => {
     setIsLoading(true);
@@ -36,11 +45,9 @@ export default function LocationManagementPage() {
       .then(response => response.json())
       .then(data => {
         if (data.data) {
-          console.log("Plant API response - First row:", data.data[0]);
           setPlantData(data.data);
-          setTotalCount(data.totalCount);
+          setTotalCount(data.totalCount || data.data.length);
         } else {
-          console.error("API Error:", data.message || "Unknown error");
           setPlantData([]);
         }
         setIsLoading(false);
@@ -48,269 +55,112 @@ export default function LocationManagementPage() {
       .catch(error => {
         console.error("Fetch Error:", error);
         setIsLoading(false);
-        setPlantData([]);
       });
   }, [currentPage]);
 
-  const totalPages = Math.ceil(totalCount / rowsPerPage);
+  const totalPages = Math.ceil(totalCount / rowsPerPage) || 1;
 
   const filteredPlants = React.useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return plantData;
     return plantData.filter((p) =>
-      [p.name, p.party, p.location, p.address]
+      [p.name, p.party_name, p.location, p.unit_code, p.broker_name, p.unit_group]
         .join(" ")
         .toLowerCase()
         .includes(q)
     );
   }, [plantData, searchQuery]);
 
-  const handleEdit = (plant: Plant) => {
-    console.log("Editing plant:", plant);
-    setEditingId(plant.id || null);
-    setEditData({ ...plant });
-  };
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (editData) {
-      setEditData({
-        ...editData,
-        [e.target.name]: e.target.value,
-      });
-    }
-  };
-
-  const handleSaveEdit = async () => {
-    if (!editData || !editingId) return;
-
+  const handleDelete = async (id: number) => {
+    if (!confirm("Are you sure you want to delete this unit?")) return;
     try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE}/api/plant/${editingId}`,
-        {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(editData),
-        }
-      );
-
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/plant/${id}`, { method: "DELETE" });
       if (res.ok) {
-        alert("Plant updated successfully!");
-        setEditingId(null);
-        setEditData(null);
-        setCurrentPage(1);
-      } else {
-        const errorText = await res.text();
-        console.error("Update error:", errorText);
-        alert("Failed to update plant");
+        alert("Deleted successfully");
+        setPlantData(prev => prev.filter(p => p.id !== id));
       }
     } catch (err) {
       console.error(err);
-      alert("Error updating plant");
     }
-  };
-
-  const handleDelete = async (plantId: number | undefined) => {
-    if (!plantId || !confirm("Delete this plant?")) return;
-
-    try {
-      const deleteUrl = `${process.env.NEXT_PUBLIC_API_BASE}/api/plant/${plantId}`;
-      console.log("Deleting plant with ID:", plantId, "URL:", deleteUrl);
-      const res = await fetch(deleteUrl, { method: "DELETE" });
-      console.log("Delete response status:", res.status, res.statusText);
-
-      if (res.ok) {
-        alert("Plant deleted successfully!");
-        setCurrentPage(1);
-      } else {
-        let errorMessage = "Unknown error";
-        try {
-          const errData = await res.json();
-          errorMessage = errData.message || errData.error || JSON.stringify(errData);
-        } catch (e) {
-          console.warn("Parse error:", e);
-          errorMessage = `Server error: ${res.status} ${res.statusText}`;
-        }
-        console.error("Delete failed:", errorMessage);
-        alert(`Delete failed: ${errorMessage}`);
-      }
-    } catch (err) {
-      console.error("Delete error:", err);
-      alert(`Delete failed: ${err instanceof Error ? err.message : String(err)}`);
-    }
-  };
-
-  const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-  };
-
-  const handlePreviousPage = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
   };
 
   return (
-    <div>
-      <PageBreadcrumb pageTitle="Location (Plant List)" />
-      <div className="space-y-6">
-        <ComponentCard title="All Plants">
-          <div className="mb-4">
-            <div className="flex-1">
-              <ListSearch value={searchQuery} onChange={setSearchQuery} placeholder="Search plants by name, party, or location" />
+    <div className="max-w-full overflow-hidden">
+      <PageBreadcrumb pageTitle="Unified Unit & Party Management" />
+      
+      <div className="space-y-4">
+        <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div className="w-full md:w-96">
+                <ListSearch value={searchQuery} onChange={setSearchQuery} placeholder="Search by name, party, group, or city..." />
             </div>
-          </div>
+            <div className="flex gap-2">
+                <Button size="sm" variant="outline" onClick={() => router.push('/unit-management/add-unit')}>+ Add New Unit</Button>
+                <Button size="sm" onClick={() => window.print()} variant="outline">Export PDF</Button>
+            </div>
+        </div>
 
-          <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-800">
-            <table className="w-full min-w-[1400px] table-auto">
-              {/* Table Header */}
-              <thead className="border-b border-gray-200 dark:border-gray-800">
-                <tr className="bg-gray-50 text-left text-sm font-medium text-gray-700 dark:bg-gray-900 dark:text-white/90">
-                  <th className="px-5 py-4">Plant Name</th>
-                  <th className="px-5 py-4">Main Party</th>
-                  <th className="px-5 py-4">Unit</th>
-                  <th className="px-5 py-4">Unit Address</th>
-                  <th className="px-5 py-4">Handler</th>
-                  <th className="px-5 py-4">Mobile</th>
-                  <th className="px-5 py-4">Email</th>
-                  <th className="px-5 py-4">Action</th>
+        <ComponentCard title="Unit Data Master (High Density View)">
+          <div className="overflow-x-auto border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm">
+            <table className="w-full table-auto border-collapse text-[11px]">
+              <thead>
+                <tr className="bg-gray-100 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 font-bold uppercase tracking-tight">
+                  <th className="px-3 py-3 text-left sticky left-0 bg-gray-100 dark:bg-gray-900 z-10 border-r border-gray-200 dark:border-gray-800">Main Party</th>
+                  <th className="px-3 py-3 text-left">State</th>
+                  <th className="px-3 py-3 text-left">Unit Nick Name</th>
+                  <th className="px-3 py-3 text-left">Unit Location</th>
+                  <th className="px-3 py-3 text-left">Broker Name</th>
+                  <th className="px-3 py-3 text-left">Group</th>
+                  <th className="px-3 py-3 text-left">Handler Details</th>
+                  <th className="px-3 py-3 text-left">Main Items</th>
+                  <th className="px-3 py-3 text-center">Unit Code</th>
+                  <th className="px-3 py-3 text-center sticky right-0 bg-gray-100 dark:bg-gray-900 z-10 border-l border-gray-200 dark:border-gray-800">Actions</th>
                 </tr>
               </thead>
-              {/* Table Body */}
-              <tbody>
-                {isLoading && (
-                  <tr>
-                    <td colSpan={8} className="text-center py-10 text-gray-700 dark:text-gray-300">Loading data...</td>
-                  </tr>
-                )}
-                {!isLoading && filteredPlants.length === 0 && (
-                  <tr>
-                    <td colSpan={8} className="text-center py-10 text-gray-700 dark:text-gray-300">No plants found</td>
-                  </tr>
-                )}
-                {!isLoading && filteredPlants.length > 0 && (
-                  filteredPlants.map((plant) => (
-                    <tr
-                      key={plant.id}
-                      className="border-b border-gray-200 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900/50"
-                    >
-                      {editingId === plant.id ? (
-                        <>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="name"
-                              value={editData?.name || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="party"
-                              value={editData?.party || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="location"
-                              value={editData?.location || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="address"
-                              value={editData?.address || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="Handler Name"
-                              value={editData?.["Handler Name"] || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="Handler Mobile"
-                              value={editData?.["Handler Mobile"] || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4">
-                            <Input
-                              type="text"
-                              name="Handler E-Mail"
-                              value={editData?.["Handler E-Mail"] || ""}
-                              onChange={handleInputChange}
-                            />
-                          </td>
-                          <td className="px-5 py-4 flex gap-2 whitespace-nowrap">
-                            <button
-                              type="button"
-                              onClick={handleSaveEdit}
-                              className="inline-flex items-center justify-center px-3 py-2 rounded text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
-                              title="Save"
-                            >
-                              <CheckLineIcon className="w-5 h-5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingId(null);
-                                setEditData(null);
-                              }}
-                              className="inline-flex items-center justify-center px-3 py-2 rounded text-gray-600 hover:bg-gray-50 dark:hover:bg-gray-900/20 transition-colors"
-                              title="Cancel"
-                            >
-                              <CloseLineIcon className="w-5 h-5" />
-                            </button>
-                          </td>
-                        </>
-                      ) : (
-                        <>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant.name || "-"}</td>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant.party || "-"}</td>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant.location || "-"}</td>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant.address || "-"}</td>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant["Handler Name"] || "-"}</td>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant["Handler Mobile"] || "-"}</td>
-                          <td className="px-5 py-4 text-sm text-gray-700 dark:text-gray-200">{plant["Handler E-Mail"] || "-"}</td>
-                          <td className="px-5 py-4 flex gap-2 whitespace-nowrap items-center">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                handleEdit(plant);
-                              }}
-                              className="inline-flex items-center justify-center px-3 py-2 rounded text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
-                              title="Edit"
-                            >
-                              <PencilIcon className="w-5 h-5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                if (plant.id) {
-                                  handleDelete(plant.id);
-                                }
-                              }}
-                              disabled={!plant.id}
-                              className="inline-flex items-center justify-center px-3 py-2 rounded text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                              title={plant.id ? "Delete" : "ID not available"}
-                            >
-                              <TrashBinIcon className="w-5 h-5" />
-                            </button>
-                          </td>
-                        </>
-                      )}
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {isLoading ? (
+                  <tr><td colSpan={10} className="py-20 text-center text-gray-400 italic">Synchronizing with central database...</td></tr>
+                ) : filteredPlants.length === 0 ? (
+                  <tr><td colSpan={10} className="py-20 text-center text-gray-400">No records found Matching your criteria.</td></tr>
+                ) : (
+                  filteredPlants.map((p) => (
+                    <tr key={p.id} className="hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-colors group">
+                      <td className="px-3 py-2 font-bold text-gray-900 dark:text-white sticky left-0 bg-white dark:bg-gray-950 group-hover:bg-blue-50/50 dark:group-hover:bg-blue-900/10 border-r border-gray-100 dark:border-gray-800">
+                        {p.party_name || "N/A"}
+                      </td>
+                      <td className="px-3 py-2">
+                        <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-[10px] font-medium uppercase tracking-tighter">
+                            {p.state || "N/A"}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2 text-gray-700 dark:text-gray-300">{p.name}</td>
+                      <td className="px-3 py-2 text-gray-600 dark:text-gray-400 italic">
+                        <div className="flex items-center gap-1">
+                            {p.location}
+                            {p.google_link && <a href={p.google_link} target="_blank" className="text-blue-500 hover:text-blue-700"><ExternalLinkIcon size={12} /></a>}
+                        </div>
+                      </td>
+                      <td className="px-3 py-2 text-orange-600 dark:text-orange-400 font-medium">{p.broker_name || "-"}</td>
+                      <td className="px-3 py-2 text-gray-500 dark:text-gray-500 font-mono">{p.unit_group || "-"}</td>
+                      <td className="px-3 py-2 min-w-[150px]">
+                        {p.handlers && p.handlers.length > 0 ? (
+                            <div className="flex flex-col">
+                                <span className="font-bold text-gray-800 dark:text-gray-200">{p.handlers[0].handler_name}</span>
+                                <span className="text-[10px] text-gray-500">{p.handlers[0].mobile}</span>
+                            </div>
+                        ) : "-"}
+                      </td>
+                      <td className="px-3 py-2">
+                         <span className="text-blue-600 dark:text-blue-400">{p.product_name || "All Products"}</span>
+                      </td>
+                      <td className="px-3 py-2 text-center text-gray-400 font-mono tracking-widest uppercase">
+                        {p.unit_code || "-"}
+                      </td>
+                      <td className="px-3 py-2 text-center sticky right-0 bg-white dark:bg-gray-950 group-hover:bg-blue-50/50 dark:group-hover:bg-blue-900/10 border-l border-gray-100 dark:border-gray-800">
+                        <div className="flex items-center justify-center gap-1">
+                            <button onClick={() => router.push(`/unit-management/add-unit?id=${p.id}`)} className="p-1.5 text-blue-600 hover:bg-blue-100 dark:hover:bg-blue-900/30 rounded transition-all"><PencilIcon size={14} /></button>
+                            <button onClick={() => handleDelete(p.id)} className="p-1.5 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/30 rounded transition-all"><TrashBinIcon size={14} /></button>
+                        </div>
+                      </td>
                     </tr>
                   ))
                 )}
@@ -318,23 +168,16 @@ export default function LocationManagementPage() {
             </table>
           </div>
 
-          {/* --- Pagination --- */}
-          <div className="flex items-center justify-between mt-4">
-            <div>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Page {currentPage} of {totalPages}
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <Button size="sm" variant="outline" onClick={handlePreviousPage} disabled={currentPage === 1}>
-                Previous
-              </Button>
-              <Button size="sm" variant="outline" onClick={handleNextPage} disabled={currentPage === totalPages}>
-                Next
-              </Button>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+            <div>Displaying {(currentPage - 1) * rowsPerPage + 1} to {Math.min(currentPage * rowsPerPage, totalCount)} of {totalCount} records</div>
+            <div className="flex items-center gap-1">
+                <Button size="sm" variant="outline" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1}>Previous</Button>
+                {[...Array(totalPages)].map((_, i) => (
+                    <button key={i} onClick={() => setCurrentPage(i + 1)} className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${currentPage === i + 1 ? 'bg-blue-600 text-white font-bold' : 'hover:bg-gray-100 dark:hover:bg-gray-800'}`}>{i + 1}</button>
+                ))}
+                <Button size="sm" variant="outline" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}>Next</Button>
             </div>
           </div>
-
         </ComponentCard>
       </div>
     </div>

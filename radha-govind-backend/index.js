@@ -27,7 +27,12 @@ if (!process.env.DATABASE_URL) {
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false },
-  connectionTimeoutMillis: 10000,
+  connectionTimeoutMillis: 30000, // Increased for Neon cold starts
+});
+
+// Add error listener to prevent crashes on transient connection drops
+pool.on("error", (err) => {
+  console.error("Unexpected error on idle database client", err);
 });
 
 app.get("/api/debug-schema", async (req, res) => {
@@ -103,10 +108,14 @@ app.use("/api/twilio", twilioWebhookRouter);
 app.use("/api/product-prices", productPricesRouter);
 app.use("/api/international-logistics", internationalRouter);
 
-initializeReminderScheduler(pool);
-await loadScheduledJobsFromDatabase(pool);
-console.log("✅ Quotation scheduler initialized on startup");
+  // Background tasks are now moved into app.listen
 
 app.listen(port, () => {
   console.log("Backend server is running on http://localhost:5001");
+  
+  // Initialize background tasks
+  initializeReminderScheduler(pool);
+  loadScheduledJobsFromDatabase(pool)
+    .then(() => console.log("✅ Quotation scheduler initialized"))
+    .catch(err => console.error("⚠️ Failed to load scheduled jobs:", err.message));
 });

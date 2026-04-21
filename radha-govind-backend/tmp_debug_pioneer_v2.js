@@ -1,30 +1,31 @@
-import pkg from 'pg';
-const { Pool } = pkg;
-import dotenv from 'dotenv';
-dotenv.config();
+import axios from 'axios';
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-});
-
-async function findPioneer() {
+async function debugSuggestions() {
+  const baseUrl = 'http://127.0.0.1:5001';
+  const product = 'Soy Doc';
+  const destination = 'PIONEER INDUSTRIES PRIVATE LTD';
+  
   try {
-    const client = await pool.connect();
-    const res = await client.query("SELECT bname, city, state, address FROM main_party_list WHERE bname ILIKE '%PIONEER%'");
-    console.log("Pioneer results in main_party_list:");
-    console.log(JSON.stringify(res.rows, null, 2));
+    const url = `${baseUrl}/api/freight/suggestions?product=${encodeURIComponent(product)}&destination=${encodeURIComponent(destination)}`;
+    console.log(`Calling: ${url}`);
     
-    const res2 = await client.query("SELECT DISTINCT \"fromParty\" FROM freight_list WHERE \"fromParty\" ILIKE '%PIONEER%'");
-    console.log("Pioneer results in freight_list:");
-    console.log(JSON.stringify(res2.rows, null, 2));
+    const res = await axios.get(url);
+    const data = res.data;
+    
+    const matched = data.matched || [];
+    console.log(`API returned ${matched.length} matched results.`);
+    
+    matched.forEach((r, i) => {
+      console.log(`Rank #${i+1}:`);
+      console.log(`  Name: "${r.name}"`);
+      console.log(`  Key: "${r.name.trim().toLowerCase()}"`);
+      console.log(`  Date (info): ${r.info}`);
+      console.log(`  fDate (hidden): ${r.fDate}`);
+    });
 
-    client.release();
   } catch (err) {
-    console.error(err);
-  } finally {
-    await pool.end();
+    console.error("Debug failed:", err.message);
   }
 }
 
-findPioneer();
+debugSuggestions();

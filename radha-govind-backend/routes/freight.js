@@ -114,7 +114,7 @@ const freightRouterFactory = (pool) => {
   });
 
   router.get("/suggestions", lenientLimiter, async (req, res) => {
-    console.log("Suggestions API hit with query:", req.query);
+    console.log("Suggestions API hit (V2-DISTINCT-ON) with query:", req.query);
     const { product, destination, is_sea } = req.query;
 
     if (!product || !destination) {
@@ -161,6 +161,11 @@ const freightRouterFactory = (pool) => {
           f."fromParty" as name,
           COALESCE(NULLIF(u.address, ''), u.unit_name, f."fromParty") as origin_raw,
           f.pmt as road_freight_pmt,
+          f.basic_freight,
+          f.variable_freight,
+          f.adjustment,
+          f."itemsQty",
+          f.items,
           COALESCE(u.ocean_freight, 0) as ocean_freight_usd,
           COALESCE(u.cha_charges, 0) as cha_charges_unit,
           COALESCE(lp.price, p.price) as ex_price,
@@ -172,8 +177,8 @@ const freightRouterFactory = (pool) => {
           u.foreign_port,
           u.address as unit_address,
           u.unit_name,
-          op.city as origin_city,
-          op.state as origin_state,
+          COALESCE(op.city, u.unit_name) as origin_city,
+          COALESCE(op.state, u.state) as origin_state,
           tp.city as to_city,
           tp.state as to_state
         FROM freight_list f
@@ -181,17 +186,17 @@ const freightRouterFactory = (pool) => {
         LEFT JOIN unit_list u ON (
           TRIM(u.name) ILIKE '%' || TRIM(f."fromParty") || '%'
           OR TRIM(f."fromParty") ILIKE '%' || TRIM(u.name) || '%'
-          OR TRIM(regexp_replace(f."fromParty", '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(u.name, '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) || '%'
+          OR TRIM(regexp_replace(f."fromParty", '(?i)\s+(PRIVATE LIMITED|PVT LTD|PVT\.? LTD\.?|LIMITED|LTD|CO|CORP|INC|TRADING|COMPANY|EXTRACTIONS|INDUSTRIES|SOLUTIONS|PRODUCT|VENTURES|BIOPRODUCTS|BIOFUEL|AGRO|REFINERY|HOSPITALITY)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(u.name, '(?i)\s+(PRIVATE LIMITED|PVT LTD|PVT\.? LTD\.?|LIMITED|LTD|CO|CORP|INC|TRADING|COMPANY|EXTRACTIONS|INDUSTRIES|SOLUTIONS|PRODUCT|VENTURES|BIOPRODUCTS|BIOFUEL|AGRO|REFINERY|HOSPITALITY)\.?$', '', 'g')) || '%'
         )
         LEFT JOIN main_party_list op ON (
           TRIM(op.bname) ILIKE '%' || TRIM(f."fromParty") || '%'
           OR TRIM(f."fromParty") ILIKE '%' || TRIM(op.bname) || '%'
-          OR TRIM(regexp_replace(f."fromParty", '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(op.bname, '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) || '%'
+          OR TRIM(regexp_replace(f."fromParty", '(?i)\s+(PRIVATE LIMITED|PVT LTD|PVT\.? LTD\.?|LIMITED|LTD|CO|CORP|INC|TRADING|COMPANY|EXTRACTIONS|INDUSTRIES|SOLUTIONS|PRODUCT|VENTURES|BIOPRODUCTS|BIOFUEL|AGRO|REFINERY|HOSPITALITY)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(op.bname, '(?i)\s+(PRIVATE LIMITED|PVT LTD|PVT\.? LTD\.?|LIMITED|LTD|CO|CORP|INC|TRADING|COMPANY|EXTRACTIONS|INDUSTRIES|SOLUTIONS|PRODUCT|VENTURES|BIOPRODUCTS|BIOFUEL|AGRO|REFINERY|HOSPITALITY)\.?$', '', 'g')) || '%'
         )
         LEFT JOIN main_party_list tp ON (
           TRIM(tp.bname) ILIKE '%' || TRIM(f."toParty") || '%'
           OR TRIM(f."toParty") ILIKE '%' || TRIM(tp.bname) || '%'
-          OR TRIM(regexp_replace(f."toParty", '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(tp.bname, '(?i)\s+(PRIVATE LTD|PVT LTD|LIMITED|LTD|CO|CORP|INC)\.?$', '', 'g')) || '%'
+          OR TRIM(regexp_replace(f."toParty", '(?i)\s+(PRIVATE LIMITED|PVT LTD|PVT\.? LTD\.?|LIMITED|LTD|CO|CORP|INC|TRADING|COMPANY|EXTRACTIONS|INDUSTRIES|SOLUTIONS|PRODUCT|VENTURES|BIOPRODUCTS|BIOFUEL|AGRO|REFINERY|HOSPITALITY)\.?$', '', 'g')) ILIKE '%' || TRIM(regexp_replace(tp.bname, '(?i)\s+(PRIVATE LIMITED|PVT LTD|PVT\.? LTD\.?|LIMITED|LTD|CO|CORP|INC|TRADING|COMPANY|EXTRACTIONS|INDUSTRIES|SOLUTIONS|PRODUCT|VENTURES|BIOPRODUCTS|BIOFUEL|AGRO|REFINERY|HOSPITALITY)\.?$', '', 'g')) || '%'
         )
         LEFT JOIN (
            SELECT DISTINCT ON (unit_id, product_id) unit_id, price, created_at
@@ -204,6 +209,7 @@ const freightRouterFactory = (pool) => {
             f."toParty" ILIKE $3 
             OR f."toParty" ILIKE ANY($4::text[])
           )
+        ORDER BY f."fDate" DESC
       `;
       
       const sourcingRes = await client.query(sourcingQ, [
@@ -232,15 +238,12 @@ const freightRouterFactory = (pool) => {
         const rGrade = r.product_grade || "";
         const pGrade = productData.grade || "";
         
-        // Match Type Logic: 
-        // 1. Exact Match If namePattern matches toParty
-        // 2. Regional Match otherwise
+        // Match Type Logic
         const cleanToParty = (r.toParty || "").toLowerCase().replace(/pvt ltd|private limited|ltd|limited|co|corp|inc|[.,]/gi, "").trim();
         const cleanSearchName = coreName.toLowerCase().replace(/[.,]/g, "").trim();
-        
         const isExactName = cleanToParty.includes(cleanSearchName) || cleanSearchName.includes(cleanToParty);
 
-        // ENRICH ORIGIN ADDRESS
+        // ENRICH ORIGIN ADDRESS & PARSE CITY/STATE
         let originAddress = r.origin_raw;
         const partyContext = [r.origin_city, r.origin_state].filter(Boolean).join(', ');
         
@@ -250,30 +253,118 @@ const freightRouterFactory = (pool) => {
           originAddress = r.unit_address;
         }
 
-        // Add party context (city/state) if it's missing from the current address
+        // Add party context if missing
         if (partyContext && !originAddress.toLowerCase().includes((r.origin_city || "").toLowerCase())) {
           originAddress = `${originAddress}, ${partyContext}`;
         }
 
+        // --- SMART GEOGRAPHIC PARSING ---
+        let city = r.origin_city;
+        let state = r.origin_state;
+
+        // If city/state are still null or N/A, try to extract from unit_name or originAddress
+        const fullAddr = (r.unit_name || originAddress || "").trim();
+        const addrParts = fullAddr.split(",").map(p => p.trim());
+        
+        if (!city || city === "N/A") {
+          // If u.unit_name looks like "City, Local, State", first part is city
+          if (addrParts.length > 0 && addrParts[0]) {
+             city = addrParts[0];
+          }
+        }
+
+        if (!state || state === "N/A") {
+          // Look for state in the last parts of the address
+          const stateDict = {
+            "AP": "Andhra Pradesh", "AR": "Arunachal Pradesh", "AS": "Assam", "BR": "Bihar", "CT": "Chhattisgarh",
+            "GA": "Goa", "GJ": "Gujarat", "HR": "Haryana", "HP": "Himachal Pradesh", "JH": "Jharkhand",
+            "KA": "Karnataka", "KL": "Kerala", "MP": "Madhya Pradesh", "MH": "Maharashtra", "MN": "Manipur",
+            "ML": "Meghalaya", "MZ": "Mizoram", "NL": "Nagaland", "OR": "Odisha", "OD": "Odisha", "PB": "Punjab",
+            "RJ": "Rajasthan", "SK": "Sikkim", "TN": "Tamil Nadu", "TG": "Telangana", "TR": "Tripura",
+            "UP": "Uttar Pradesh", "UK": "Uttarakhand", "WB": "West Bengal"
+          };
+          
+          // Try to find a state name or code in the address
+          for (const segment of addrParts.reverse()) {
+            // Check for direct matches in our dictionary codes
+            const codeMatch = segment.match(/\b(AP|AR|AS|BR|CT|GA|GJ|HR|HP|JH|KA|KL|MP|MH|MN|ML|MZ|NL|OR|OD|PB|RJ|SK|TN|TG|TR|UP|UK|WB)\b/i);
+            if (codeMatch) {
+              state = stateDict[codeMatch[1].toUpperCase()];
+              break;
+            }
+            // Check for full state name matches
+            for (const fullName of Object.values(stateDict)) {
+              if (segment.toLowerCase().includes(fullName.toLowerCase())) {
+                state = fullName;
+                break;
+              }
+            }
+            if (state && state !== "N/A") break;
+          }
+        }
+
+        // Construct the final detailed origin address
+        let finalOrigin = originAddress;
+        if (city && city !== "N/A" && !finalOrigin.toLowerCase().includes(city.toLowerCase())) {
+          finalOrigin = `${finalOrigin}, ${city}`;
+        }
+        if (state && state !== "N/A" && !finalOrigin.toLowerCase().includes(state.toLowerCase())) {
+          finalOrigin = `${finalOrigin}, ${state}`;
+        }
+
         return {
           name: r.name,
-          origin: isSea ? (r.foreign_port || originAddress) : originAddress,
+          origin: isSea ? (r.foreign_port || finalOrigin) : finalOrigin,
+          city: city || "N/A", // Keep for internal use if needed
+          state: state || "N/A",
           freight: freight,
           exPrice: r.ex_price,
           deliveredPrice: deliveredPrice,
           distance: r.distance,
           info: `Grade: ${r.product_grade || 'All'} | Mode: ${isSea ? 'Sea' : 'Road'} | Last quoted: ${new Date(r.fDate).toLocaleDateString()}`,
+          item: r.items,
+          destination: r.toParty,
           source: "intelligent-sourcing",
           gradeMatch: (rGrade === pGrade || (!rGrade && !pGrade)) ? 1 : 0,
-          isExactName: isExactName
+          isExactName: isExactName,
+          fDate: r.fDate,
+          breakdown: {
+            pmt_cost: r.road_freight_pmt,
+            basic_freight: Number(r.basic_freight || 0) || (Number(r.road_freight_pmt || 0) * Number(r.itemsQty || 0)),
+            variable_freight: r.variable_freight || 0,
+            adjustment: r.adjustment || 0,
+            items_qty: r.itemsQty,
+            payload_tons: r.itemsQty, 
+            distance_km: r.distance || 0,
+            total_trip_cost: (Number(r.road_freight_pmt || 0) * Number(r.itemsQty || 0)) + Number(r.variable_freight || 0) + Number(r.adjustment || 0)
+          }
         };
       });
 
-      // Sort by Delivered Price
-      scoredResults.sort((a, b) => a.deliveredPrice - b.deliveredPrice);
+      // Deduplicate - keep only the latest record for each distinct manufacturer + terminal (origin)
+      const uniqueResultsMap = new Map();
+      scoredResults.forEach(item => {
+        const nameKey = (item.name || "").trim().toLowerCase();
+        const originKey = (item.origin || "").trim().toLowerCase();
+        // The composite key defines a "terminal"
+        const compositeKey = `${nameKey}|${originKey}`;
+        
+        const existing = uniqueResultsMap.get(compositeKey);
+        const currentDate = item.fDate ? new Date(item.fDate) : null;
+        const existingDate = (existing && existing.fDate) ? new Date(existing.fDate) : null;
+        
+        // Pick the record with the most recent fDate for this terminal
+        if (!existing || (currentDate && (!existingDate || currentDate > existingDate))) {
+          uniqueResultsMap.set(compositeKey, item);
+        }
+      });
+      const deDupedResults = Array.from(uniqueResultsMap.values());
 
-      let finalMatched = scoredResults.filter(r => r.isExactName).slice(0, 10);
-      let finalSimilar = scoredResults.filter(r => !r.isExactName).slice(0, 10);
+      // Sort by Delivered Price
+      deDupedResults.sort((a, b) => a.deliveredPrice - b.deliveredPrice);
+
+      let finalMatched = deDupedResults.filter(r => r.isExactName).slice(0, 10);
+      let finalSimilar = deDupedResults.filter(r => !r.isExactName).slice(0, 10);
 
       // 4. Fallback/Others (Google Places ONLY as requested)
       let othersFinal = [];
@@ -284,39 +375,49 @@ const freightRouterFactory = (pool) => {
       if (apiKey) {
         try {
           const searchQuery = `${product} manufacturer or supplier in ${cityRegion}`;
-          const gUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(searchQuery)}&key=${apiKey}`;
-          console.log(`[DEBUG] Calling Google Places: ${searchQuery}`);
-          const gRes = await axios.get(gUrl);
+          const gUrl = "https://places.googleapis.com/v1/places:searchText";
           
-          console.log(`[DEBUG] Google API Status: ${gRes.data?.status} | Results: ${gRes.data?.results?.length}`);
+          console.log(`[DEBUG] Calling New Google Places (searchText): ${searchQuery}`);
+          
+          const gRes = await axios.post(gUrl, {
+            textQuery: searchQuery,
+            maxResultCount: 15
+          }, {
+            headers: {
+              "Content-Type": "application/json",
+              "X-Goog-Api-Key": apiKey,
+              "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.internationalPhoneNumber,places.websiteUri"
+            }
+          });
+          
+          console.log(`[DEBUG] New Google API Results: ${gRes.data?.places?.length || 0}`);
 
-          if (gRes.data?.results?.length > 0) {
+          if (gRes.data?.places?.length > 0) {
             const existingNames = new Set([
               ...finalMatched.map(r => r.name.toLowerCase()),
               ...finalSimilar.map(r => r.name.toLowerCase())
             ]);
 
-            othersFinal = gRes.data.results
-              .filter(p => !existingNames.has(p.name.toLowerCase()))
-              .slice(0, 10).map(p => ({
-                name: p.name,
-                origin: p.formatted_address,
+            othersFinal = gRes.data.places
+              .filter(p => !existingNames.has(p.displayName?.text?.toLowerCase()))
+              .slice(0, 15).map(p => ({
+                name: p.displayName?.text || "Unknown Manufacturer",
+                origin: p.formattedAddress,
                 freight: 0,
                 exPrice: 0,
                 deliveredPrice: 0,
                 distance: 0,
+                phone: p.internationalPhoneNumber || "N/A",
+                website: p.websiteUri || "",
                 info: "New manufacturer from Google",
                 source: "google"
               }));
             
             console.log(`[DEBUG] After Deduplication: ${othersFinal.length} rows`);
-          } else if (gRes.data?.status === "ZERO_RESULTS") {
-            console.log(`[DEBUG] Google returned zero results for query.`);
-          } else if (gRes.data?.error_message) {
-            console.error(`[DEBUG] Google API Error Message: ${gRes.data.error_message}`);
           }
         } catch (gErr) {
           console.error("[DEBUG] Google Places Exception:", gErr.message);
+          if (gErr.response) console.error("[DEBUG] Google API Error Details:", JSON.stringify(gErr.response.data));
         }
       }
 

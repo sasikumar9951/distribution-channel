@@ -1,0 +1,20 @@
+Total unique manufacturers returned by SQL: 7
+Duplicate counts in SQL result:
+{
+  "AADITYAA PROTEIN PVT LTD": 1,
+  "GOYAL PROTEINS LTD": 1,
+  "GRAINSPAN NUTRIENTS PVT LTD": 1,
+  "M S SOLVEX PVT LTD": 1,
+  "Mittal Soya Protein Pvt Ltd": 1,
+  "SOYAPLUS REFINERY PVT LTD": 1,
+  "SURYA FOOD PRODUCT MANDSAUR": 1
+}
+
+Rows for Mittal Soya:
+[
+  {
+    "name": "Mittal Soya Protein Pvt Ltd",
+    "fDate": "2024-10-07T18:30:00.000Z",
+    "toParty": "INDIAN PORT"
+  }
+]

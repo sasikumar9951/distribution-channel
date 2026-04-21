@@ -42,7 +42,11 @@ export default function AddLocationPage() {
     coords: "",
     google_link: "",
     designation: "",
-    item_id: "" as number | ""
+    item_id: "" as number | "",
+    broker_name: "",
+    unit_group: "",
+    comments: "",
+    state: ""
   });
   const [handlers, setHandlers] = useState<Handler[]>([
     { handler_name: "", designation: "", mobile: "", email: "" }
@@ -246,10 +250,44 @@ export default function AddLocationPage() {
                     <Label>Unit Address*</Label>
                     <Input type="text" placeholder="Select from map or enter address" value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})} />
                   </div>
-                  <div>
-                    <Label>City / Unit*</Label>
-                    <Input type="text" placeholder="E.g., Jabalpur" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} />
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label>City / Unit*</Label>
+                      <Input type="text" placeholder="E.g., Jabalpur" value={formData.location} onChange={(e) => setFormData({...formData, location: e.target.value})} />
+                    </div>
+                    <div>
+                      <Label>State*</Label>
+                      <Input type="text" placeholder="E.g., Madhya Pradesh" value={formData.state} onChange={(e) => setFormData({...formData, state: e.target.value})} />
+                    </div>
                   </div>
+                </div>
+              </div>
+
+              {/* Advanced Unit Details */}
+              <div className="border-t border-gray-100 dark:border-gray-800 pt-6">
+                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-6">Unit Profiling</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div>
+                    <Label>Broker Name</Label>
+                    <Input type="text" placeholder="E.g., Sharma Logistics" value={formData.broker_name} onChange={(e) => setFormData({...formData, broker_name: e.target.value})} />
+                  </div>
+                  <div>
+                    <Label>Unit Group</Label>
+                    <Input type="text" placeholder="E.g., North Region" value={formData.unit_group} onChange={(e) => setFormData({...formData, unit_group: e.target.value})} />
+                  </div>
+                  <div>
+                    <Label>GST Number</Label>
+                    <Input type="text" placeholder="22AAAAA0000A1Z5" value={formData.gst_no} onChange={(e) => setFormData({...formData, gst_no: e.target.value})} />
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <Label>Comments / Internal Notes</Label>
+                  <textarea 
+                    value={formData.comments} 
+                    onChange={(e) => setFormData({...formData, comments: e.target.value})}
+                    placeholder="Add any specific instructions or notes for this unit..."
+                    className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 dark:border-gray-700 min-h-[100px]"
+                  />
                 </div>
               </div>
 
@@ -300,7 +338,19 @@ export default function AddLocationPage() {
                     </div>
                     <div>
                       <Label>Designation</Label>
-                      <Input type="text" value={handler.designation} onChange={(e) => updateHandler(index, "designation", e.target.value)} />
+                      <select 
+                        value={handler.designation} 
+                        onChange={(e) => updateHandler(index, "designation", e.target.value)}
+                        className="w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 dark:border-gray-700 h-[50px] text-sm"
+                      >
+                        <option value="">Select Role</option>
+                        <option value="Logistics Manager">Logistics Manager</option>
+                        <option value="Procurement Head">Procurement Head</option>
+                        <option value="Unit In-charge">Unit In-charge</option>
+                        <option value="Plant Head">Plant Head</option>
+                        <option value="Accountant">Accountant</option>
+                        <option value="Sales Rep">Sales Rep</option>
+                      </select>
                     </div>
                     <div>
                       <Label>Mobile</Label>

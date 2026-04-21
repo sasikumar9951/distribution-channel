@@ -179,8 +179,12 @@ const plantRouterFactory = (pool) => {
 
       const data = await client.query(
         `SELECT u.*, 
+                p.bname as party_name,
+                pr.name as product_name,
                 (SELECT json_agg(uh.*) FROM unit_handlers uh WHERE uh.unit_id = u.id) as handlers
          FROM unit_list u 
+         LEFT JOIN main_party_list p ON u.party_id = p.id
+         LEFT JOIN products pr ON u.item_id = pr.id
          ORDER BY u.name ASC`
       );
       client.release();
@@ -209,6 +213,10 @@ const plantRouterFactory = (pool) => {
         google_link,
         designation,
         item_id,
+        broker_name,
+        unit_group,
+        comments,
+        state,
         handlers // Array of {handler_name, designation, mobile, email}
       } = req.body;
 
@@ -228,14 +236,16 @@ const plantRouterFactory = (pool) => {
         INSERT INTO unit_list (
           name, party_id, unit_name, address, gstno, coords, 
           is_overseas, foreign_port, ocean_freight, cha_charges,
-          unit_code, google_link, designation, item_id
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+          unit_code, google_link, designation, item_id,
+          broker_name, unit_group, comments, state
+        ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
         RETURNING *
       `;
       const result = await client.query(query, [
         name, party_id, location, address, gst_no, coords, 
         is_overseas || false, foreign_port, ocean_freight || 0, cha_charges || 0,
-        unit_code, google_link, designation, item_id
+        unit_code, google_link, designation, item_id,
+        broker_name, unit_group, comments, state
       ]);
       
       const unitId = result.rows[0].id;
@@ -298,6 +308,10 @@ const plantRouterFactory = (pool) => {
         google_link,
         designation,
         item_id,
+        broker_name,
+        unit_group,
+        comments,
+        state,
         handlers
       } = req.body;
 
@@ -318,13 +332,18 @@ const plantRouterFactory = (pool) => {
           cha_charges = COALESCE($10, cha_charges),
           google_link = COALESCE($11, google_link),
           designation = COALESCE($12, designation),
-          item_id = COALESCE($13, item_id)
-        WHERE id = $14
+          item_id = COALESCE($13, item_id),
+          broker_name = COALESCE($14, broker_name),
+          unit_group = COALESCE($15, unit_group),
+          comments = COALESCE($16, comments),
+          state = COALESCE($17, state)
+        WHERE id = $18
         RETURNING *`,
         [
           name, party_id, location, address, gst_no, coords,
           is_overseas, foreign_port, ocean_freight, cha_charges,
-          google_link, designation, item_id, id
+          google_link, designation, item_id, 
+          broker_name, unit_group, comments, state, id
         ]
       );
 
