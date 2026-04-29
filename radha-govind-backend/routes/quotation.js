@@ -397,13 +397,22 @@ const quotationRouterFactory = (pool) => {
     }
   );
 
-  // List quotations (basic)
+  // List quotations with recipient name (for Recent Quotes display)
   router.get("/", lenientLimiter, async (req, res) => {
     try {
-      // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 231
-      const result = await pool.query(
-        "SELECT * FROM quotations ORDER BY created_at DESC"
-      );
+      const result = await pool.query(`
+        SELECT q.*,
+          COALESCE(q.party_name, r.recipient_name, r.recipient_email) AS customer_name
+        FROM quotations q
+        LEFT JOIN LATERAL (
+          SELECT recipient_name, recipient_email
+          FROM quotation_recipients
+          WHERE quotation_id = q.id
+          ORDER BY id ASC
+          LIMIT 1
+        ) r ON true
+        ORDER BY q.created_at DESC
+      `);
       res.json({ data: result.rows });
     } catch (err) {
       console.error(err);
@@ -575,6 +584,16 @@ const quotationRouterFactory = (pool) => {
         const vehicle = req.body.vehicle || null;
         const price_given_by = req.body.price_given_by || null;
 
+        // New display fields sent by the quotation page
+        const quote_no    = req.body.quote_no    || null;
+        const quote_type  = req.body.quote_type  || null;
+        const rate_type   = req.body.rate_type   || null;
+        const item        = req.body.item        || null;
+        const grade       = req.body.grade       || null;
+        const party_name  = req.body.party_name  || clientName || null;
+        const quote_date  = req.body.date        || null;
+        const price_inr   = req.body.price       || null;
+
         // Parse recipients
         const parsedRecipients =
           typeof recipients === "string"
@@ -620,9 +639,10 @@ const quotationRouterFactory = (pool) => {
 
         const r = await client.query(
           `INSERT INTO quotations(
-            subject, body, from_email, status, 
-            origin, destination, vehicle, total_cost, distance, product_id, price_given_by
-          ) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING *`,
+            subject, body, from_email, status,
+            origin, destination, vehicle, total_cost, distance, product_id, price_given_by,
+            quote_no, quote_type, rate_type, item, grade, party_name, quote_date, price_inr
+          ) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19) RETURNING *`,
           [
             subject,
             body,
@@ -635,6 +655,14 @@ const quotationRouterFactory = (pool) => {
             distance,
             product_id,
             price_given_by,
+            quote_no,
+            quote_type,
+            rate_type,
+            item,
+            grade,
+            party_name,
+            quote_date,
+            price_inr,
           ]
         );
         const quotation = r.rows[0];

@@ -262,8 +262,8 @@ export default function FreightManagementPage() {
                   >
                     <td className="px-4 py-3 text-sm font-medium">#{order.id}</td>
                     <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">
-                      {order.source_party.substring(0, 20)}... →{" "}
-                      {order.destination_party.substring(0, 20)}...
+                      {(order.source_party || "Unknown").substring(0, 22)}{(order.source_party || "").length > 22 ? "…" : ""} →{" "}
+                      {(order.destination_party || "Unknown").substring(0, 22)}{(order.destination_party || "").length > 22 ? "…" : ""}
                     </td>
                     <td className="px-4 py-3 text-sm">{order.product_name}</td>
                     <td className="px-4 py-3 text-sm">

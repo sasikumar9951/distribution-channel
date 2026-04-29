@@ -194,6 +194,71 @@ const masterDataRouterFactory = (pool) => {
     }
   });
 
+  // ===== DROPDOWN OPTIONS MANAGEMENT =====
+
+  // GET: All dropdown options, optionally by category
+  router.get("/dropdown-options", lenientLimiter, async (req, res) => {
+    try {
+      const { category } = req.query;
+      const client = await pool.connect();
+      let query = "SELECT * FROM dropdown_options WHERE is_active = true";
+      const params = [];
+      if (category) {
+        params.push(category);
+        query += ` AND category = $1`;
+      }
+      query += " ORDER BY category, sort_order, label";
+      const result = await client.query(query, params);
+      client.release();
+
+      // Group by category for easier frontend consumption
+      const grouped = {};
+      result.rows.forEach(r => {
+        if (!grouped[r.category]) grouped[r.category] = [];
+        grouped[r.category].push(r);
+      });
+      res.json({ data: result.rows, grouped });
+    } catch (err) {
+      console.error("Dropdown options error:", err);
+      res.status(500).json({ error: "Failed to fetch dropdown options" });
+    }
+  });
+
+  // POST: Add dropdown option
+  router.post("/dropdown-options", moderateLimiter, async (req, res) => {
+    const { category, label, value, sort_order } = req.body;
+    if (!category || !label || !value) {
+      return res.status(400).json({ error: "category, label, and value are required" });
+    }
+    try {
+      const client = await pool.connect();
+      const result = await client.query(
+        `INSERT INTO dropdown_options (category, label, value, sort_order)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (category, value) DO UPDATE SET label = $2, sort_order = $4, is_active = true
+         RETURNING *`,
+        [category, label, value, sort_order || 0]
+      );
+      client.release();
+      res.status(201).json({ data: result.rows[0] });
+    } catch (err) {
+      console.error("Add dropdown option error:", err);
+      res.status(500).json({ error: "Failed to add dropdown option" });
+    }
+  });
+
+  // DELETE: Soft-delete dropdown option
+  router.delete("/dropdown-options/:id", moderateLimiter, async (req, res) => {
+    try {
+      const client = await pool.connect();
+      await client.query("UPDATE dropdown_options SET is_active = false WHERE id = $1", [req.params.id]);
+      client.release();
+      res.json({ message: "Deleted" });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
   return router;
 };
 

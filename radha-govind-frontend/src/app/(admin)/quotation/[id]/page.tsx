@@ -104,9 +104,9 @@ export default function QuotationDetailsPage() {
   };
 
   return (
-    <div>
+    <div className="w-full pb-10">
       <PageBreadcrumb pageTitle="Quotation Details" />
-      <div className="grid grid-cols-12 gap-6 px-4">
+      <div className="grid grid-cols-12 gap-6 px-2">
         {/* Quotation Details */}
         <div className="col-span-12 lg:col-span-8">
           <ComponentCard title="📋 Quotation Information">
@@ -159,8 +159,8 @@ export default function QuotationDetailsPage() {
           {/* Recipients List */}
           <ComponentCard title="👥 Recipients" className="mt-6">
             {quotation && feedback && (
-              <div className="p-6">
-                <table className="w-full border-collapse">
+              <div className="overflow-x-auto">
+                <table className="w-full border-collapse min-w-[560px]">
                   <thead>
                     <tr className="bg-gray-100 dark:bg-gray-800">
                       <th className="border px-4 py-3 text-left font-semibold">Email</th>

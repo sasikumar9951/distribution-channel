@@ -1,530 +1,420 @@
 "use client";
-import React, { useState, Suspense, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import React, { useState, useEffect, Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
 import PageBreadcrumb from "@/components/common/PageBreadCrumb";
 import ComponentCard from "@/components/common/ComponentCard";
-import Loader from "@/components/ui/loader/Loader";
 import Button from "@/components/ui/button/Button";
-import Label from "@/components/form/Label";
 import Input from "@/components/form/input/InputField";
-import TextArea from "@/components/form/input/TextArea";
-import Select from "@/components/form/Select";
-import { PaperPlaneIcon } from "@/icons";
+import Label from "@/components/form/Label";
 
-function QuotationContent() {
-  const searchParams = useSearchParams();
+const API = process.env.NEXT_PUBLIC_API_BASE;
+const sel = "w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2.5 px-4 text-sm outline-none focus:border-blue-500 transition-all";
 
-  const origin = searchParams.get("origin") || "";
-  const destination = searchParams.get("destination") || "";
-  const cost = searchParams.get("cost") || "0";
-  const distance = searchParams.get("distance") || "";
-  const initialVehicle = searchParams.get("vehicle") || "Standard Truck";
-  const productId = searchParams.get("product") || "";
-  const initialPriceGivenBy = searchParams.get("price_given_by") || "Manufacturer";
+type Party = { id: number; pname: string; email?: string; pemail?: string; city?: string; state?: string };
+type Product = { id: number; name: string; grade?: string };
 
-  // Form States
-  const [clientName, setClientName] = useState("");
-  const [toEmail, setToEmail] = useState("");
-  const [message, setMessage] = useState(
-    "Please find the quotation details attached."
-  );
-  const [file, setFile] = useState<File | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [vehicle, setVehicle] = useState<string>(initialVehicle);
-  const [product] = useState<string>(productId);
-  const [priceGivenBy, setPriceGivenBy] = useState<string>(initialPriceGivenBy);
+// Auto-increment quote number
+function genQuoteNo() {
+  return `QT-${new Date().getFullYear()}-${String(Date.now()).slice(-5)}`;
+}
 
-  // Schedule States
-  const [scheduleType, setScheduleType] = useState<
-    "immediate" | "once" | "weekly" | "monthly" | "custom"
-  >("immediate");
-  const [scheduleCron, setScheduleCron] = useState("");
-  const [scheduleDate, setScheduleDate] = useState("");
-  const [scheduleTime, setScheduleTime] = useState("");
-
-  // Feedback & Reminder States
-  const [sendReminder, setSendReminder] = useState(false);
-  const [reminderType, setReminderType] = useState("pending_quote");
-  const [reminderDays, setReminderDays] = useState(1);
-
-  // WhatsApp States
-  const [sendViaWhatsApp, setSendViaWhatsApp] = useState(false);
-  const [whatsappPhone, setWhatsappPhone] = useState("");
-
-  // Recent Quotations
-  const [recentQuotations, setRecentQuotations] = useState<any[]>([]);
-  const [loadingRecent, setLoadingRecent] = useState(false);
-
-  // Load recent quotations on mount
-  useEffect(() => {
-    const fetchRecentQuotations = async () => {
-      setLoadingRecent(true);
-      try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/api/quotation`);
-        if (res.ok) {
-          const data = await res.json();
-          setRecentQuotations(data.data?.slice(0, 5) || []);
-        }
-      } catch (err) {
-        console.error("Error fetching recent quotations:", err);
-      }
-      setLoadingRecent(false);
-    };
-    fetchRecentQuotations();
-  }, []);
-
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case "Sent": return "bg-blue-100 text-blue-800";
-      case "Failed": return "bg-red-100 text-red-800";
-      case "Partial Send": return "bg-yellow-100 text-yellow-800";
-      default: return "bg-gray-100 text-gray-800";
-    }
-  };
-
-  const handleSendQuote = async () => {
-    if (!toEmail || !clientName) {
-      alert("Please fill Client Name and Email");
-      return;
-    }
-
-    setLoading(true);
-
-    const formData = new FormData();
-    const subject = `Quotation for ${clientName}`;
-    formData.append("clientName", clientName);
-    formData.append("clientEmail", toEmail);
-    // include subject and body so backend stores the quotation content
-    formData.append("subject", subject);
-    formData.append("body", message);
-    formData.append("origin", origin);
-    formData.append("destination", destination);
-    formData.append("price", cost);
-    formData.append("vehicle", vehicle || "Standard Truck");
-    if (product) {
-      formData.append("product_id", product);
-    }
-    formData.append("price_given_by", priceGivenBy);
-
-    if (file) {
-      formData.append("attachments", file);
-    }
-
-    // Add schedule info if not immediate
-    if (scheduleType !== "immediate") {
-      const nextRun = new Date(
-        `${scheduleDate}T${scheduleTime}`
-      ).toISOString();
-
-      formData.append("schedule_type", scheduleType);
-      if (scheduleType === "custom") {
-        formData.append("schedule_cron", scheduleCron);
-      }
-      formData.append("next_run", nextRun);
-    }
-
-    try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE}/api/quotation/send`,
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
-
-      const data = await response.json();
-
-      if (response.ok) {
-        const quotationId = data.quotation_id;
-
-        // Send reminder if enabled
-        if (sendReminder && quotationId) {
-          const reminderTime = new Date();
-          reminderTime.setDate(reminderTime.getDate() + reminderDays);
-
-          await fetch(
-            `${process.env.NEXT_PUBLIC_API_BASE}/api/quotation/${quotationId}/send-reminder`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                reminder_type: reminderType,
-                recipient_email: toEmail,
-                recipient_type: "client",
-                scheduled_for: reminderTime.toISOString(),
-              }),
-            }
-          );
-        }
-
-        // Send WhatsApp if enabled
-        if (sendViaWhatsApp && whatsappPhone && quotationId) {
-          await fetch(
-            `${process.env.NEXT_PUBLIC_API_BASE}/api/quotation/${quotationId}/send-whatsapp`,
-            {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                recipient_phone: whatsappPhone,
-                recipient_name: clientName,
-                recipient_email: toEmail,
-                quotation_link: globalThis.location.origin,
-              }),
-            }
-          );
-        }
-
-        alert("✅ Quotation sent successfully!");
-        // Reset form
-        setClientName("");
-        setToEmail("");
-        setFile(null);
-        setScheduleType("immediate");
-      } else {
-        alert("⚠️ Error: " + (data.error || "Failed"));
-      }
-    } catch (error) {
-      console.error(error);
-      alert("❌ Server Connection Failed");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+// Default export wraps in Suspense (required by Next.js App Router for useSearchParams)
+export default function QuotationPage() {
   return (
-    <div className="grid grid-cols-12 gap-6">
-      {/* Main Form */}
-      <div className="col-span-12 xl:col-span-8">
-        <ComponentCard title="Create New Quotation">
-          <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label>Client Name</Label>
-                <Input
-                  type="text"
-                  placeholder="Enter Name"
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                />
-              </div>
-              <div>
-                <Label>Email Address</Label>
-                <Input
-                  type="email"
-                  placeholder="client@example.com"
-                  value={toEmail}
-                  onChange={(e) => setToEmail(e.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label>Vehicle Type</Label>
-                <select value={vehicle} onChange={(e) => setVehicle(e.target.value)} className="w-full rounded-lg border border-gray-300 py-2 px-3">
-                  <option value="Standard Truck">Standard Truck</option>
-                  <option value="Container">Container</option>
-                  <option value="Trailer">Trailer</option>
-                  <option value="Mini Truck">Mini Truck</option>
-                </select>
-              </div>
-              <div>
-                <Label>Price Given By</Label>
-                <select value={priceGivenBy} onChange={(e) => setPriceGivenBy(e.target.value)} className="w-full rounded-lg border border-gray-300 py-2 px-3">
-                  <option value="Manufacturer">Manufacturer</option>
-                  <option value="Market">Market</option>
-                  <option value="Self">Self</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <Label>Attach File (PDF/Image - Optional)</Label>
-              <input
-                type="file"
-                className="w-full p-2 border border-gray-300 rounded text-sm mt-1 bg-white dark:bg-gray-800 dark:border-gray-700"
-                onChange={(e) =>
-                  setFile(e.target.files ? e.target.files[0] : null)
-                }
-              />
-            </div>
-
-            <div>
-              <Label>Message</Label>
-              <TextArea
-                rows={3}
-                value={message}
-                onChange={(val) => setMessage(val)}
-              />
-            </div>
-
-            {/* Schedule Section */}
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded border border-blue-200 dark:border-blue-800">
-              <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-3">
-                📅 Schedule Options
-              </h4>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label>Send Type</Label>
-                  <Select
-                    options={[
-                      { label: "Send Immediately", value: "immediate" },
-                      { label: "Send Once", value: "once" },
-                      { label: "Weekly", value: "weekly" },
-                      { label: "Monthly", value: "monthly" },
-                      { label: "Custom (Cron)", value: "custom" },
-                    ]}
-                    value={scheduleType}
-                    onChange={(e) => setScheduleType(e.target.value as any)}
-                  />
-                </div>
-
-                {scheduleType !== "immediate" && (
-                  <>
-                    <div>
-                      <Label>Date</Label>
-                      <Input
-                        type="date"
-                        value={scheduleDate}
-                        onChange={(e) => setScheduleDate(e.target.value)}
-                      />
-                    </div>
-                    <div>
-                      <Label>Time</Label>
-                      <Input
-                        type="time"
-                        value={scheduleTime}
-                        onChange={(e) => setScheduleTime(e.target.value)}
-                      />
-                    </div>
-                  </>
-                )}
-
-                {scheduleType === "custom" && (
-                  <div className="col-span-2">
-                    <Label>Cron Expression</Label>
-                    <Input
-                      type="text"
-                      placeholder="0 9 * * MON (Every Monday at 9 AM)"
-                      value={scheduleCron}
-                      onChange={(e) => setScheduleCron(e.target.value)}
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Reminders Section */}
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded border border-yellow-200 dark:border-yellow-800">
-              <h4 className="font-semibold text-yellow-900 dark:text-yellow-100 mb-3">
-                🔔 Reminders
-              </h4>
-              <div className="space-y-3">
-                <div className="flex items-center">
-                  <input
-                    id="send-reminder"
-                    type="checkbox"
-                    checked={sendReminder}
-                    onChange={(e) => setSendReminder(e.target.checked)}
-                    className="rounded"
-                  />
-                  <label htmlFor="send-reminder" className="ml-2">Send Reminder</label>
-                </div>
-
-                {sendReminder && (
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label>Reminder Type</Label>
-                      <Select
-                        options={[
-                          { label: "Pending Quote", value: "pending_quote" },
-                          {
-                            label: "Pending Feedback",
-                            value: "pending_feedback",
-                          },
-                          { label: "Follow-up", value: "follow_up" },
-                        ]}
-                        value={reminderType}
-                        onChange={(e) => setReminderType(e.target.value)}
-                      />
-                    </div>
-                    <div>
-                      <Label>Remind after (days)</Label>
-                      <Input
-                        type="number"
-                        min="1"
-                        value={reminderDays}
-                        onChange={(e) =>
-                          setReminderDays(Number.parseInt(e.target.value))
-                        }
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* WhatsApp Section */}
-            <div className="bg-green-50 dark:bg-green-900/20 p-4 rounded border border-green-200 dark:border-green-800">
-              <h4 className="font-semibold text-green-900 dark:text-green-100 mb-3">
-                💬 WhatsApp (Optional)
-              </h4>
-              <div className="space-y-3">
-                <div className="flex items-center">
-                  <input
-                    id="send-whatsapp"
-                    type="checkbox"
-                    checked={sendViaWhatsApp}
-                    onChange={(e) => setSendViaWhatsApp(e.target.checked)}
-                    className="rounded"
-                  />
-                  <label htmlFor="send-whatsapp" className="ml-2">Send via WhatsApp</label>
-                </div>
-
-                {sendViaWhatsApp && (
-                  <div>
-                    <Label>WhatsApp Phone Number</Label>
-                    <Input
-                      type="tel"
-                      placeholder="+1234567890"
-                      value={whatsappPhone}
-                      onChange={(e) => setWhatsappPhone(e.target.value)}
-                    />
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Send Button */}
-            <div className="flex justify-end gap-2">
-              <Button size="sm" variant="outline" onClick={() => { }}>
-                Save as Draft
-              </Button>
-              <Button
-                size="sm"
-                startIcon={<PaperPlaneIcon />}
-                onClick={handleSendQuote}
-                disabled={loading}
-              >
-                {loading ? "Sending..." : "Send Quotation 📧"}
-              </Button>
-            </div>
-          </form>
-        </ComponentCard>
-      </div>
-
-      {/* Summary Sidebar */}
-      <div className="col-span-12 xl:col-span-4">
-        <ComponentCard title="Summary">
-          <div className="space-y-4 p-4 bg-gray-50 dark:bg-gray-800 rounded">
-            <p className="font-bold">
-              {origin} ➝ {destination}
-            </p>
-            <p className="text-sm text-gray-500">Distance: {distance}</p>
-            <div className="border-t border-gray-200 pt-2 mt-2">
-              <p className="text-2xl font-bold text-green-600">₹{cost}</p>
-            </div>
-
-            {/* Schedule Summary */}
-            {scheduleType !== "immediate" && (
-              <div className="border-t pt-2 mt-2">
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  📅 {scheduleType.toUpperCase()} send
-                </p>
-                {scheduleDate && <p className="text-xs">{scheduleDate}</p>}
-              </div>
-            )}
-
-            {/* Reminders Summary */}
-            {sendReminder && (
-              <div className="border-t pt-2 mt-2">
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  🔔 Reminder in {reminderDays} day(s)
-                </p>
-              </div>
-            )}
-
-            {/* WhatsApp Summary */}
-            {sendViaWhatsApp && (
-              <div className="border-t pt-2 mt-2">
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  💬 + WhatsApp
-                </p>
-              </div>
-            )}
-          </div>
-        </ComponentCard>
-      </div>
-
-      {/* Recent Quotations */}
-      <div className="col-span-12 mt-8">
-        <ComponentCard title="📨 Recent Quotations & Feedback">
-          {loadingRecent && (
-            <div className="p-8 flex flex-col items-center justify-center min-h-[300px] text-gray-500">
-              <Loader size="md" />
-              <p className="mt-4 text-sm">Loading recent quotations...</p>
-            </div>
-          )}
-
-          {!loadingRecent && recentQuotations.length === 0 && (
-            <div className="p-8 text-center text-gray-500">No quotations sent yet</div>
-          )}
-
-          {!loadingRecent && recentQuotations.length > 0 && (
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse">
-                <thead>
-                  <tr className="bg-gray-100 dark:bg-gray-800">
-                    <th className="border px-4 py-3 text-left font-semibold text-sm">Subject</th>
-                    <th className="border px-4 py-3 text-left font-semibold text-sm">Status</th>
-                    <th className="border px-4 py-3 text-left font-semibold text-sm">Created</th>
-                    <th className="border px-4 py-3 text-center font-semibold text-sm">Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {recentQuotations.map((q: any) => (
-                    <tr key={q.id} className="hover:bg-gray-50 dark:hover:bg-gray-800 border-b">
-                      <td className="border px-4 py-3 text-sm font-medium">{q.subject}</td>
-                      <td className="border px-4 py-3 text-sm">
-                        <span className={`px-2 py-1 rounded text-xs font-semibold ${getStatusClass(q.status)}`}>
-                          {q.status}
-                        </span>
-                      </td>
-                      <td className="border px-4 py-3 text-sm text-gray-600">
-                        {new Date(q.created_at).toLocaleDateString("en-IN", {
-                          month: "short",
-                          day: "numeric",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </td>
-                      <td className="border px-4 py-3 text-center">
-                        <Link href={`/quotation/${q.id}`}>
-                          <Button size="sm" variant="outline">
-                            View Feedback 📊
-                          </Button>
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </ComponentCard>
-      </div>
-    </div>
+    <Suspense fallback={<div className="p-10 text-center text-gray-400 animate-pulse">Loading quotation form...</div>}>
+      <QuotationContent />
+    </Suspense>
   );
 }
 
-export default function QuotationPage() {
+function QuotationContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [quoteType, setQuoteType] = useState<"Overseas" | "Domestic">("Overseas");
+  const [rateType, setRateType] = useState("FOB");
+  const [parties, setParties] = useState<Party[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [quotes, setQuotes] = useState<any[]>([]);
+  const [loadingQuotes, setLoadingQuotes] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [quoteNo] = useState(genQuoteNo());
+
+  // Extra dynamic columns (e.g. COC for Kenya)
+  const [extraCols, setExtraCols] = useState<{ label: string; value: number }[]>([]);
+
+  // Row form
+  const [row, setRow] = useState({
+    customer_id: "", date: new Date().toISOString().split("T")[0],
+    item: "", grade: "",
+    destination: "", load_unit: "", party_name: "",
+    ex_price: 0, freight: 0, cha: 0, of: 0,
+    additional_cost: 0, margin: 0,
+    exchange_rate: 84, tax_rate: 0,
+  });
+
+  const rateTypeOptions = quoteType === "Overseas"
+    ? ["FOB", "CFR", "CIF"]
+    : ["EX", "FOR"];
+
+  useEffect(() => {
+    if (!rateTypeOptions.includes(rateType)) setRateType(rateTypeOptions[0]);
+  }, [quoteType]);
+
+  // Pre-fill from Route Planning URL params
+  useEffect(() => {
+    const origin = searchParams.get("origin") || "";
+    const destination = searchParams.get("destination") || "";
+    const cost = Number(searchParams.get("cost") || 0);
+    const distance = searchParams.get("distance") || "";
+    const vehicle = searchParams.get("vehicle") || "";
+    const productId = searchParams.get("product") || "";
+    const isSea = searchParams.get("is_sea") === "true";
+
+    // Only auto-fill if we have meaningful params from route planning
+    if (origin || destination || cost) {
+      // Set quote type based on sea route
+      if (isSea) {
+        setQuoteType("Overseas");
+        setRateType("FOB");
+      } else {
+        setQuoteType("Domestic");
+        setRateType("EX");
+      }
+
+      setRow(prev => ({
+        ...prev,
+        load_unit: origin,
+        destination: destination,
+        ex_price: cost,
+        freight: 0, // user can adjust
+      }));
+
+      // Match product name from products list by ID
+      if (productId && products.length > 0) {
+        const found = products.find(p => String(p.id) === productId);
+        if (found) {
+          setRow(prev => ({ ...prev, item: found.name, grade: found.grade || "" }));
+        }
+      }
+    }
+  }, [searchParams, products]);
+
+  useEffect(() => {
+    // Fetch ALL parties by paginating (API returns max 500 per page)
+    const fetchAllParties = async () => {
+      let all: any[] = [];
+      let page = 1;
+      while (true) {
+        try {
+          const res = await fetch(`${API}/api/party?page=${page}&limit=500`);
+          const d = await res.json();
+          const batch = d.data || [];
+          all = [...all, ...batch];
+          if (batch.length < 500) break; // no more pages
+          page++;
+        } catch { break; }
+      }
+      setParties(all);
+    };
+    fetchAllParties();
+    fetch(`${API}/api/products?limit=200`).then(r => r.json()).then(d => setProducts(d.data || [])).catch(() => {});
+    fetchQuotes();
+  }, []);
+
+  const fetchQuotes = async () => {
+    setLoadingQuotes(true);
+    try {
+      const res = await fetch(`${API}/api/quotation`);
+      const d = await res.json();
+      setQuotes(d.data || []);
+    } catch { setQuotes([]); }
+    finally { setLoadingQuotes(false); }
+  };
+
+  // Parse legacy subject strings like:
+  // "Domestic EX Quote [EX] — Iron Ore → Chennai, Tamil Nadu, India | QT-2026-12345"
+  // "Overseas Quote [FOB] — Rice DDGS [Grade A] → HCMC | QT-2026-00001"
+  function parseSubject(subject: string) {
+    if (!subject) return {};
+    const quoteNoMatch = subject.match(/\|\s*(QT-[\w-]+)/);
+    const rateTypeMatch = subject.match(/\[([A-Z]{2,4})\]/);
+    const itemMatch = subject.match(/—\s*([^\[\u2192]+?)(?:\s*\[|\s*→)/);
+    const typeMatch = subject.match(/^(Overseas|Domestic)/);
+    return {
+      parsed_quote_no: quoteNoMatch?.[1] || "",
+      parsed_rate_type: rateTypeMatch?.[1] || "",
+      parsed_item: itemMatch?.[1]?.trim() || "",
+      parsed_quote_type: typeMatch?.[1] || "",
+    };
+  }
+
+  // Calculations
+  const extraTotal = extraCols.reduce((s, c) => s + (Number(c.value) || 0), 0);
+  const priceINR = quoteType === "Overseas"
+    ? row.ex_price + row.freight + row.cha + row.of + row.additional_cost + extraTotal + row.margin
+    : row.ex_price + row.freight + row.additional_cost + extraTotal + row.margin;
+  const priceUSD = priceINR / (row.exchange_rate || 1);
+  const priceTax = priceINR * (1 + row.tax_rate / 100);
+
+  const handleSave = async () => {
+    if (!row.item || !row.destination) return alert("Please fill Item and Destination");
+    setSaving(true);
+    try {
+      // Build subject for backend (required field)
+      const subject = `${quoteType} Quote [${rateType}] — ${row.item}${row.grade ? ` ${row.grade}` : ""} → ${row.destination} | ${quoteNo}`;
+      const body = `Price: ₹${priceINR.toLocaleString()}${quoteType === "Overseas" ? ` / $${priceUSD.toFixed(2)}` : ""}. Route: ${row.load_unit || "TBD"} → ${row.destination}. Customer: ${row.party_name || "—"}.`;
+
+      const fd = new FormData();
+      fd.append("subject", subject);
+      fd.append("body", body);
+      fd.append("quote_no", quoteNo);
+      fd.append("quote_type", quoteType);
+      fd.append("rate_type", rateType);
+      fd.append("item", row.item);
+      fd.append("grade", row.grade || "");
+      fd.append("party_name", row.party_name || "");
+      fd.append("date", row.date);
+      fd.append("origin", row.load_unit);
+      fd.append("destination", row.destination);
+      fd.append("price", String(priceINR));
+      fd.append("price_given_by", "Self");
+      // Always send at least a placeholder recipient so the backend doesn't reject
+      const selectedParty = parties.find(p => String(p.id) === row.customer_id);
+      const recipientEmail = selectedParty?.email || selectedParty?.pemail || "";
+      fd.append("recipients", JSON.stringify([{ email: recipientEmail || "noreply@placeholder.local", name: row.party_name || "" }]));
+
+      const res = await fetch(`${API}/api/quotation/send`, { method: "POST", body: fd });
+      const d = await res.json();
+      if (res.ok) { alert(`Quote #${quoteNo} saved! ID: ${d.quotation_id}`); fetchQuotes(); }
+      else alert("Failed: " + (d.error || "unknown error"));
+    } catch { alert("Connection error"); }
+    finally { setSaving(false); }
+  };
+
+  const handleBulkSend = async () => {
+    if (!row.item) return alert("Please select an item first");
+    const emails = prompt("Enter customer emails (comma-separated) to bulk send this quote:");
+    if (!emails) return;
+    const recipients = emails.split(",").map(e => ({ email: e.trim() })).filter(r => r.email);
+    if (recipients.length === 0) return alert("No valid emails entered");
+    try {
+      const subject = `${quoteType} Quote [${rateType}] — ${row.item}${row.grade ? ` ${row.grade}` : ""} → ${row.destination} | ${quoteNo}`;
+      const body = `Price: ₹${priceINR.toLocaleString()}${quoteType === "Overseas" ? ` / $${priceUSD.toFixed(2)}` : ""}. Route: ${row.load_unit || "TBD"} → ${row.destination}.`;
+      const fd = new FormData();
+      fd.append("subject", subject);
+      fd.append("body", body);
+      fd.append("recipients", JSON.stringify(recipients));
+      fd.append("origin", row.load_unit);
+      fd.append("destination", row.destination);
+      fd.append("price", String(priceINR));
+      const res = await fetch(`${API}/api/quotation/send`, { method: "POST", body: fd });
+      const d = await res.json();
+      alert(res.ok ? `✅ Bulk quote sent to ${recipients.length} recipient(s)!` : `Error: ${d.error}`);
+    } catch { alert("Error sending"); }
+  };
+
   return (
-    <div>
-      <PageBreadcrumb pageTitle="Quotation & Email" />
-      <Suspense fallback={<div className="p-8 flex flex-col items-center justify-center min-h-[300px]"><Loader size="md" /><p className="mt-4 text-gray-600">Loading...</p></div>}>
-        <QuotationContent />
-      </Suspense>
+    <div className="w-full">
+      <PageBreadcrumb pageTitle="Quote Management" />
+      <div className="space-y-6">
+
+        {/* Type Switch */}
+        <div className="flex items-center gap-4 flex-wrap">
+          <div className="flex gap-2">
+            {(["Overseas", "Domestic"] as const).map(t => (
+              <button key={t} onClick={() => setQuoteType(t)}
+                className={`px-5 py-2.5 rounded-xl font-semibold text-sm transition-all ${quoteType === t ? "bg-blue-600 text-white shadow" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200"}`}>
+                {t === "Overseas" ? "🌍 Overseas" : "🏠 Domestic"}
+              </button>
+            ))}
+          </div>
+          <div className="flex gap-2">
+            {rateTypeOptions.map(rt => (
+              <button key={rt} onClick={() => setRateType(rt)}
+                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${rateType === rt ? "bg-indigo-600 text-white" : "bg-gray-100 dark:bg-gray-800 text-gray-500 hover:bg-gray-200"}`}>
+                {rt}
+              </button>
+            ))}
+          </div>
+          <span className="ml-auto text-xs text-gray-400 font-mono bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-lg">
+            Quote# {quoteNo}
+          </span>
+        </div>
+
+        <ComponentCard title={`New ${quoteType} Quote — ${rateType}`}>
+          <div className="space-y-5">
+            {/* Row 1 */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div>
+                <Label>Date</Label>
+                <Input type="date" value={row.date} onChange={e => setRow({ ...row, date: e.target.value })} />
+              </div>
+              <div>
+                <Label>Customer / Party</Label>
+                <select value={row.customer_id} onChange={e => {
+                  const p = parties.find(x => String(x.id) === e.target.value);
+                  setRow({ ...row, customer_id: e.target.value, party_name: p?.pname || "" });
+                }} className={sel}>
+                  <option value="">— Select Customer —</option>
+                  {parties.map(p => <option key={p.id} value={p.id}>{p.pname}{p.city ? ` (${p.city})` : ""}</option>)}
+                </select>
+              </div>
+              <div>
+                <Label>Product / Item</Label>
+                <select value={row.item} onChange={e => setRow({ ...row, item: e.target.value })} className={sel}>
+                  <option value="">— Select Item —</option>
+                  {products.map(p => <option key={p.id} value={p.name}>{p.name}{p.grade ? ` [${p.grade}]` : ""}</option>)}
+                </select>
+              </div>
+              <div>
+                <Label>Grade</Label>
+                <Input type="text" value={row.grade} onChange={e => setRow({ ...row, grade: e.target.value })} placeholder="e.g. 45%" />
+              </div>
+            </div>
+
+            {/* Row 2 */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div>
+                <Label>{quoteType === "Overseas" ? "Destination Port" : "Destination Unit"}</Label>
+                <Input type="text" value={row.destination} onChange={e => setRow({ ...row, destination: e.target.value })} placeholder={quoteType === "Overseas" ? "e.g. HCMC, Colombo" : "e.g. Baramati, MH"} />
+              </div>
+              <div>
+                <Label>Load Unit / Port</Label>
+                <Input type="text" value={row.load_unit} onChange={e => setRow({ ...row, load_unit: e.target.value })} placeholder="e.g. Vizag, Sankili" />
+              </div>
+              <div>
+                <Label>Party Name (Origin)</Label>
+                <Input type="text" value={row.party_name} onChange={e => setRow({ ...row, party_name: e.target.value })} placeholder="e.g. EID Parry" />
+              </div>
+            </div>
+
+            {/* Row 3: Pricing */}
+            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+              <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Pricing Breakdown</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div><Label>Ex Price (₹)</Label>
+                  <Input type="number" value={row.ex_price} onChange={e => setRow({ ...row, ex_price: Number(e.target.value) })} /></div>
+                <div><Label>Freight (₹)</Label>
+                  <Input type="number" value={row.freight} onChange={e => setRow({ ...row, freight: Number(e.target.value) })} /></div>
+                {quoteType === "Overseas" && <>
+                  <div><Label>CHA (₹)</Label>
+                    <Input type="number" value={row.cha} onChange={e => setRow({ ...row, cha: Number(e.target.value) })} /></div>
+                  <div><Label>Ocean Freight (₹)</Label>
+                    <Input type="number" value={row.of} onChange={e => setRow({ ...row, of: Number(e.target.value) })} /></div>
+                </>}
+                <div><Label>Additional Cost (₹)</Label>
+                  <Input type="number" value={row.additional_cost} onChange={e => setRow({ ...row, additional_cost: Number(e.target.value) })} /></div>
+                <div><Label>Margin (₹)</Label>
+                  <Input type="number" value={row.margin} onChange={e => setRow({ ...row, margin: Number(e.target.value) })} /></div>
+                {quoteType === "Overseas"
+                  ? <div><Label>Exchange Rate (₹/USD)</Label>
+                      <Input type="number" value={row.exchange_rate} onChange={e => setRow({ ...row, exchange_rate: Number(e.target.value) })} /></div>
+                  : <div><Label>Tax Rate (%)</Label>
+                      <Input type="number" value={row.tax_rate} onChange={e => setRow({ ...row, tax_rate: Number(e.target.value) })} /></div>
+                }
+
+                {/* Dynamic extra columns */}
+                {extraCols.map((c, i) => (
+                  <div key={i}>
+                    <div className="flex items-center gap-1 mb-1">
+                      <input value={c.label} onChange={e => { const n = [...extraCols]; n[i].label = e.target.value; setExtraCols(n); }}
+                        className="text-xs font-medium text-gray-600 dark:text-gray-400 bg-transparent border-b border-dashed border-gray-300 outline-none w-full" placeholder="Column name" />
+                      <button onClick={() => setExtraCols(extraCols.filter((_, j) => j !== i))} className="text-red-400 hover:text-red-600 text-xs">✕</button>
+                    </div>
+                    <Input type="number" value={c.value} onChange={e => { const n = [...extraCols]; n[i].value = Number(e.target.value); setExtraCols(n); }} />
+                  </div>
+                ))}
+              </div>
+              <button onClick={() => setExtraCols([...extraCols, { label: "New Column", value: 0 }])}
+                className="mt-3 text-xs text-blue-600 hover:text-blue-800 underline">+ Add Custom Column (e.g. COC)</button>
+            </div>
+
+            {/* Totals */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border border-blue-100 dark:border-blue-800">
+                <p className="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase">Price (INR)</p>
+                <p className="text-2xl font-black text-blue-700 dark:text-blue-300">₹{priceINR.toLocaleString(undefined, { maximumFractionDigits: 2 })}</p>
+              </div>
+              {quoteType === "Overseas" && (
+                <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-4 border border-green-100 dark:border-green-800">
+                  <p className="text-[10px] font-bold text-green-600 dark:text-green-400 uppercase">Price (USD)</p>
+                  <p className="text-2xl font-black text-green-700 dark:text-green-300">${priceUSD.toFixed(2)}</p>
+                </div>
+              )}
+              {quoteType === "Domestic" && (
+                <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-4 border border-amber-100 dark:border-amber-800">
+                  <p className="text-[10px] font-bold text-amber-600 dark:text-amber-400 uppercase">Price incl. Tax</p>
+                  <p className="text-2xl font-black text-amber-700 dark:text-amber-300">₹{priceTax.toLocaleString(undefined, { maximumFractionDigits: 2 })}</p>
+                </div>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <Button variant="outline" onClick={handleBulkSend}>📤 Bulk Send</Button>
+              <Button onClick={handleSave} disabled={saving}>
+                {saving ? "Saving..." : "💾 Save Quote"}
+              </Button>
+            </div>
+          </div>
+        </ComponentCard>
+
+        {/* Recent Quotes */}
+        <ComponentCard title="📋 Recent Quotes">
+          <div className="overflow-x-auto overflow-y-auto rounded-lg border border-gray-200 dark:border-gray-800 scrollbar scrollbar-thumb-gray-400 scrollbar-track-gray-100 dark:scrollbar-thumb-gray-500 dark:scrollbar-track-gray-700 max-h-[500px]">
+            <table className="w-full min-w-[900px] text-sm">
+              <thead className="bg-gray-50 dark:bg-gray-900 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">
+                <tr>
+                  <th className="px-4 py-3 text-left">Quote #</th>
+                  <th className="px-4 py-3 text-left">Type</th>
+                  <th className="px-4 py-3 text-left">Customer</th>
+                  <th className="px-4 py-3 text-left">Item</th>
+                  <th className="px-4 py-3 text-left">Destination</th>
+                  <th className="px-4 py-3 text-right">Price (₹)</th>
+                  <th className="px-4 py-3 text-left">Date</th>
+                  <th className="px-4 py-3 text-center">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                {loadingQuotes ? (
+                  <tr><td colSpan={8} className="text-center py-10 text-gray-400">Loading...</td></tr>
+                ) : quotes.length === 0 ? (
+                  <tr><td colSpan={8} className="text-center py-10 text-gray-400 italic">No quotes yet</td></tr>
+                ) : quotes.map((q: any, i: number) => {
+                  const p = parseSubject(q.subject || "");
+                  const displayQuoteNo = q.quote_no || p.parsed_quote_no || "—";
+                  const displayType = q.quote_type || p.parsed_quote_type || "Domestic";
+                  const displayRateType = q.rate_type || p.parsed_rate_type || "";
+                  const displayItem = q.item || p.parsed_item || "—";
+                  const displayCustomer = q.party_name || q.customer_name || "—";
+                  return (
+                  <tr key={i} className="hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
+                    <td className="px-4 py-3 font-mono text-xs text-blue-600 dark:text-blue-400 font-semibold">{displayQuoteNo}</td>
+                    <td className="px-4 py-3">
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${displayType === "Overseas" ? "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300" : "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300"}`}>
+                        {displayType} {displayRateType ? `· ${displayRateType}` : ""}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 font-medium text-gray-800 dark:text-white">{displayCustomer}</td>
+                    <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{displayItem}{q.grade ? ` [${q.grade}]` : ""}</td>
+                    <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{q.destination || "—"}</td>
+                    <td className="px-4 py-3 text-right font-bold text-gray-900 dark:text-white">₹{Number(q.price_inr || q.total_cost || 0).toLocaleString()}</td>
+                    <td className="px-4 py-3 text-gray-500 text-xs">{q.quote_date ? new Date(q.quote_date).toLocaleDateString("en-IN") : (q.created_at ? new Date(q.created_at).toLocaleDateString("en-IN") : "—")}</td>
+                    <td className="px-4 py-3 text-center">
+                      <button
+                        onClick={() => router.push(`/quotation/${q.id}`)}
+                        className="px-3 py-1 text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:hover:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 rounded-lg transition-colors"
+                      >
+                        👁 View
+                      </button>
+                    </td>
+                  </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </ComponentCard>
+      </div>
     </div>
   );
 }

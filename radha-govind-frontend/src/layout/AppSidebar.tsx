@@ -34,7 +34,10 @@ const navItems: NavItem[] = [
   {
     icon: <PlugInIcon />,
     name: "Route Planning",
-    path: "/route-planning",
+    subItems: [
+      { name: "Plan Route", path: "/route-planning", pro: false },
+      { name: "Sea Route Comparison", path: "/route-planning/sea-compare", pro: false, new: true },
+    ],
   },
   {
     icon: <HorizontaLDots />,
@@ -63,6 +66,7 @@ const navItems: NavItem[] = [
     subItems: [
       { name: "View Transport", path: "/transport-management/view-transport", pro: false },
       { name: "Add Transport", path: "/transport-management/add-transport", pro: false },
+      { name: "Search Transport", path: "/transport-management/search", pro: false, new: true },
     ],
   },
   {

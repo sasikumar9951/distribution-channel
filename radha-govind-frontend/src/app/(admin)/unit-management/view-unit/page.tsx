@@ -12,8 +12,8 @@ type Plant = {
   id: number;
   name: string;
   party_name: string;
-  unit_name: string;
   location: string;
+  unit_name: string;
   address: string;
   state: string;
   broker_name: string;
@@ -22,6 +22,9 @@ type Plant = {
   product_name: string;
   gstno: string;
   google_link: string;
+  legacy_handler_name?: string;
+  legacy_handler_mobile?: string;
+  legacy_handler_designation?: string;
   handlers: Array<{
     handler_name: string;
     mobile: string;
@@ -142,10 +145,15 @@ export default function UnifiedUnitManagementPage() {
                       <td className="px-3 py-2 text-orange-600 dark:text-orange-400 font-medium">{p.broker_name || "-"}</td>
                       <td className="px-3 py-2 text-gray-500 dark:text-gray-500 font-mono">{p.unit_group || "-"}</td>
                       <td className="px-3 py-2 min-w-[150px]">
-                        {p.handlers && p.handlers.length > 0 ? (
+                        {(p.handlers && p.handlers.length > 0) ? (
                             <div className="flex flex-col">
                                 <span className="font-bold text-gray-800 dark:text-gray-200">{p.handlers[0].handler_name}</span>
                                 <span className="text-[10px] text-gray-500">{p.handlers[0].mobile}</span>
+                            </div>
+                        ) : (p.legacy_handler_name && p.legacy_handler_name !== 'NAME') ? (
+                            <div className="flex flex-col">
+                                <span className="font-bold text-gray-800 dark:text-gray-200">{p.legacy_handler_name}</span>
+                                <span className="text-[10px] text-gray-500">{p.legacy_handler_mobile}</span>
                             </div>
                         ) : "-"}
                       </td>

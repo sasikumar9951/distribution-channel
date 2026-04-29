@@ -36,7 +36,7 @@ const partyRouterFactory = (pool) => {
     try {
       // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 12
       const page = Number.parseInt(req.query.page) || 1;
-      const limit = 100;
+      const limit = Math.min(Number.parseInt(req.query.limit) || 100, 1000);
       const offset = (page - 1) * limit;
       const client = await pool.connect();
       const dataQuery = `
@@ -63,6 +63,55 @@ const partyRouterFactory = (pool) => {
     }
   });
 
+  // GET Party with all its units (Party → Units view)
+  router.get("/:id/units", lenientLimiter, async (req, res) => {
+    try {
+      const client = await pool.connect();
+      const partyRes = await client.query("SELECT * FROM main_party_list WHERE id = $1", [req.params.id]);
+      if (partyRes.rows.length === 0) {
+        client.release();
+        return res.status(404).json({ error: "Party not found" });
+      }
+      const unitsRes = await client.query(
+        `SELECT u.*, 
+          (SELECT json_agg(uh.*) FROM unit_handlers uh WHERE uh.unit_id = u.id) as handlers
+         FROM unit_list u WHERE u.party_id = $1 ORDER BY u.name`,
+        [req.params.id]
+      );
+      client.release();
+      res.json({ party: partyRes.rows[0], units: unitsRes.rows, unitCount: unitsRes.rowCount });
+    } catch (err) {
+      console.error("Party units error:", err);
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  // GET: Check for duplicate/similar party names (fuzzy)
+  router.get("/check-duplicate", lenientLimiter, async (req, res) => {
+    const { name } = req.query;
+    if (!name) return res.status(400).json({ error: "name is required" });
+    try {
+      const client = await pool.connect();
+      // Strip common suffixes for fuzzy matching
+      const cleaned = name.replace(/\s*(pvt\.?\s*ltd\.?|private\s*limited|ltd\.?|limited|co\.?|corp\.?|inc\.?)\s*$/gi, "").trim();
+      const result = await client.query(
+        `SELECT id, pname, city, state FROM main_party_list 
+         WHERE pname ILIKE $1 OR pname ILIKE $2
+         ORDER BY pname LIMIT 5`,
+        [`%${cleaned}%`, `%${name}%`]
+      );
+      client.release();
+      res.json({
+        hasDuplicates: result.rows.length > 0,
+        matches: result.rows,
+        message: result.rows.length > 0 
+          ? `Warning: ${result.rows.length} similar party name(s) found` 
+          : "No duplicates found"
+      });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
   // Suggest manufacturers using 3-tier logic: history -> DB -> Google Places
   router.get("/suggest-manufacturer", lenientLimiter, async (req, res) => {
     // lgtm [cs/missing-rate-limiting] - Route is protected by lenientLimiter middleware at line 43

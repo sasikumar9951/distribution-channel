@@ -175,25 +175,43 @@ const plantRouterFactory = (pool) => {
   // --- OTHER ROUTES (Keep POST/GET as is) ---
   router.get("/", lenientLimiter, async (req, res) => {
     try {
+      const page = parseInt(req.query.page) || 1;
+      const limit = parseInt(req.query.limit) || 100;
+      const offset = (page - 1) * limit;
       const client = await pool.connect();
 
       const data = await client.query(
-        `SELECT u.*, 
-                p.bname as party_name,
-                pr.name as product_name,
-                (SELECT json_agg(uh.*) FROM unit_handlers uh WHERE uh.unit_id = u.id) as handlers
-         FROM unit_list u 
+        `SELECT u.*,
+                COALESCE(p.bname, p.pname, u.party) AS party_name,
+                u.unit_name AS location,
+                pr.name AS product_name,
+                (
+                  SELECT json_agg(json_build_object(
+                    'handler_name', uh.handler_name,
+                    'mobile', uh.mobile,
+                    'designation', uh.designation,
+                    'email', uh.email
+                  ))
+                  FROM unit_handlers uh WHERE uh.unit_id = u.id
+                ) AS handlers,
+                -- legacy flat handler columns as fallback
+                u."Handler Name" AS legacy_handler_name,
+                u."Handler Mobile" AS legacy_handler_mobile,
+                u."Handler Designation" AS legacy_handler_designation,
+                u."Handler E-Mail" AS legacy_handler_email
+         FROM unit_list u
          LEFT JOIN main_party_list p ON u.party_id = p.id
          LEFT JOIN products pr ON u.item_id = pr.id
-         ORDER BY u.name ASC`
+         ORDER BY u.name ASC
+         LIMIT $1 OFFSET $2`,
+        [limit, offset]
       );
+      const countRes = await client.query('SELECT COUNT(*) FROM unit_list');
       client.release();
-      res.json({ data: data.rows, totalCount: data?.rowCount });
+      res.json({ data: data.rows, totalCount: parseInt(countRes.rows[0].count) });
     } catch (err) {
       console.error("Plant GET error:", err.message);
-      res
-        .status(500)
-        .json({ error: "Failed to fetch plants", details: err.message });
+      res.status(500).json({ error: "Failed to fetch plants", details: err.message });
     }
   });
 

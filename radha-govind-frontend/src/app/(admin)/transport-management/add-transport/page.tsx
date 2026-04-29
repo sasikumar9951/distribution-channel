@@ -7,9 +7,13 @@ import Label from "@/components/form/Label";
 import Input from "@/components/form/input/InputField";
 import { useRouter } from "next/navigation";
 
+const API = process.env.NEXT_PUBLIC_API_BASE;
+const selectClass = "w-full rounded-lg border border-gray-300 bg-transparent py-3 px-5 outline-none focus:border-blue-500 transition-all dark:bg-gray-800 dark:border-gray-600";
+
 export default function AddTransportPage() {
   const router = useRouter();
   const [isSaving, setIsSaving] = useState(false);
+  const [ddOptions, setDdOptions] = useState<Record<string, any[]>>({});
   const [formData, setFormData] = useState({
     tname: "",
     tnickname: "",
@@ -23,7 +27,19 @@ export default function AddTransportPage() {
     nick_name: "",
     handler_name: "",
     email: "",
+    carrier_type_category: "",
+    operating_regions: "",
+    complete_address: "",
   });
+
+  React.useEffect(() => {
+    fetch(`${API}/api/master-data/dropdown-options`)
+      .then(res => res.json())
+      .then(data => { if (data?.grouped) setDdOptions(data.grouped); })
+      .catch(() => {});
+  }, []);
+
+  const getOpts = (cat: string) => ddOptions[cat] || [];
 
   const [contacts, setContacts] = useState([
     { name: "", mobile: "", designation: "" }
@@ -61,7 +77,7 @@ export default function AddTransportPage() {
     setIsSaving(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_BASE}/api/transport`,
+        `${API}/api/transport`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -145,6 +161,14 @@ export default function AddTransportPage() {
               </div>
 
               <div>
+                <Label>Carrier Category</Label>
+                <select name="carrier_type_category" value={formData.carrier_type_category} onChange={handleInputChange} className={selectClass}>
+                  <option value="">-- Select Carrier Category --</option>
+                  {getOpts("transport_carrier_type").map((o: any) => <option key={o.id} value={o.value}>{o.label}</option>)}
+                </select>
+              </div>
+
+              <div>
                 <Label>Email</Label>
                 <Input
                   type="email"
@@ -153,6 +177,29 @@ export default function AddTransportPage() {
                   onChange={handleInputChange}
                 />
               </div>
+
+              <div className="col-span-1 md:col-span-2">
+                <Label>Complete Address</Label>
+                <Input
+                  type="text"
+                  name="complete_address"
+                  value={formData.complete_address}
+                  onChange={handleInputChange}
+                  placeholder="Full registered address"
+                />
+              </div>
+
+              <div className="col-span-1 md:col-span-2">
+                <Label>Operating Regions</Label>
+                <Input
+                  type="text"
+                  name="operating_regions"
+                  value={formData.operating_regions}
+                  onChange={handleInputChange}
+                  placeholder="E.g., Rajasthan, Gujarat, Maharashtra"
+                />
+              </div>
+
 
               <div className="col-span-1 md:col-span-2">
                  <Label>Service Areas (Destinations)</Label>

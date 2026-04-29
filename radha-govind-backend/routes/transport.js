@@ -29,6 +29,53 @@ const transportRouterFactory = (pool) => {
   const lenientLimiter = limiters.lenient();
   const moderateLimiter = limiters.moderate();
 
+  // SEARCH transporters by region/route
+  router.get("/search", lenientLimiter, async (req, res) => {
+    const { region, route, carrier_type } = req.query;
+    if (!region && !route && !carrier_type) {
+      return res.status(400).json({ error: "At least one search param required: region, route, or carrier_type" });
+    }
+    try {
+      const client = await pool.connect();
+      let query = `SELECT * FROM transport_list WHERE 1=1`;
+      const params = [];
+      if (region) {
+        params.push(`%${region}%`);
+        query += ` AND (city ILIKE $${params.length} OR loadings ILIKE $${params.length} OR destinations ILIKE $${params.length} OR operating_regions ILIKE $${params.length} OR address ILIKE $${params.length})`;
+      }
+      if (route) {
+        params.push(`%${route}%`);
+        query += ` AND (loadings ILIKE $${params.length} OR destinations ILIKE $${params.length})`;
+      }
+      if (carrier_type) {
+        params.push(carrier_type);
+        query += ` AND carrier_type_category = $${params.length}`;
+      }
+      query += ` ORDER BY tname LIMIT 50`;
+      const result = await client.query(query, params);
+
+      // Also find transporters who have historical freight on similar routes
+      let historicalTransporters = [];
+      if (region) {
+        const histRes = await client.query(
+          `SELECT DISTINCT f."transportName", COUNT(*) as trip_count 
+           FROM freight_list f 
+           WHERE f."fromParty" ILIKE $1 OR f."toParty" ILIKE $1
+           GROUP BY f."transportName" 
+           ORDER BY trip_count DESC LIMIT 10`,
+          [`%${region}%`]
+        );
+        historicalTransporters = histRes.rows;
+      }
+
+      client.release();
+      res.json({ data: result.rows, historicalTransporters, total: result.rowCount });
+    } catch (err) {
+      console.error("Transport search error:", err);
+      res.status(500).json({ error: err.message });
+    }
+  });
+
   // 1. GET ALL TRANSPORTERS
   router.get("/", lenientLimiter, async (req, res) => {
     try {

@@ -133,7 +133,7 @@ function MailMonitoringContent() {
                       {mail.subject}
                     </p>
                     <p className="text-xs text-gray-500 mt-1">
-                      {new Date(mail.received_at).toLocaleString()}
+                      {mail.received_at ? new Date(mail.received_at).toLocaleString() : "—"}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -188,14 +188,14 @@ function MailMonitoringContent() {
                 </p>
               </div>
 
-              <div className="mt-4">
-                <p className="text-xs text-gray-600 dark:text-gray-400">
-                  Received
-                </p>
-                <p className="text-sm">
-                  {new Date(selectedMail.received_at).toLocaleString()}
-                </p>
-              </div>
+                <div className="mt-4">
+                  <p className="text-xs text-gray-600 dark:text-gray-400">
+                    Received
+                  </p>
+                  <p className="text-sm">
+                    {selectedMail.received_at ? new Date(selectedMail.received_at).toLocaleString() : "—"}
+                  </p>
+                </div>
             </div>
 
             {/* Status Update Form */}

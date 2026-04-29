@@ -23,6 +23,7 @@ interface Product {
   price_given_by?: string;
   domestic_tax?: number;
   overseas_tax?: number;
+  unit_of_measurement?: string;
   created_at: string;
   updated_at: string;
 }
@@ -63,6 +64,7 @@ export default function ProductsPage() {
     price_given_by: "Manufacturer",
     domestic_tax: 0,
     overseas_tax: 0,
+    unit_of_measurement: "MT",
     spec_list: [] as { key: string; value: string }[]
   });
 
@@ -121,6 +123,7 @@ export default function ProductsPage() {
       price_given_by: product.price_given_by || "Manufacturer",
       domestic_tax: product.domestic_tax || 0,
       overseas_tax: product.overseas_tax || 0,
+      unit_of_measurement: product.unit_of_measurement || "MT",
       parameters: "",
       description: product.description || "",
       spec_list: product.parameters ? Object.entries(product.parameters).map(([k, v]) => ({ key: k, value: String(v) })) : []
@@ -196,6 +199,7 @@ export default function ProductsPage() {
           price_given_by: "Manufacturer",
           domestic_tax: 0,
           overseas_tax: 0,
+          unit_of_measurement: "MT",
           spec_list: []
         });
         setFiles(null);
@@ -363,6 +367,7 @@ export default function ProductsPage() {
                 price_given_by: "Manufacturer",
                 domestic_tax: 0,
                 overseas_tax: 0,
+                unit_of_measurement: "MT",
                 spec_list: [],
               });
               setIsModalOpen(true);
@@ -500,6 +505,9 @@ export default function ProductsPage() {
             </>
           )}
         </ComponentCard>
+
+        {/* Daily Price History */}
+        <PriceHistoryManager products={products} />
       </div>
 
       {/* Create/Edit Modal */}
@@ -610,6 +618,21 @@ export default function ProductsPage() {
                     onChange={(e) => setFormData({ ...formData, price: Number(e.target.value) })}
                     placeholder="e.g. 45000"
                   />
+               </div>
+               <div>
+                  <Label>Unit of Measurement</Label>
+                  <select
+                    value={formData.unit_of_measurement}
+                    onChange={(e) => setFormData({ ...formData, unit_of_measurement: e.target.value })}
+                    className="w-full rounded border border-gray-300 p-2 bg-white dark:bg-gray-800 dark:border-gray-700"
+                  >
+                    <option value="MT">MT (Metric Tons)</option>
+                    <option value="Tons">Tons</option>
+                    <option value="KG">KG</option>
+                    <option value="Packages">Packages</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Jumbo Bags">Jumbo Bags</option>
+                  </select>
                </div>
                <div>
                   <Label>Domestic Tax (%)</Label>
@@ -813,5 +836,181 @@ export default function ProductsPage() {
         </div>
       </Modal>
     </div>
+  );
+}
+
+// ===== DAILY PRICE HISTORY MANAGER =====
+function PriceHistoryManager({ products }: { products: Product[] }) {
+  const API = process.env.NEXT_PUBLIC_API_BASE;
+  const [selectedProductId, setSelectedProductId] = React.useState("");
+  const [history, setHistory] = React.useState<any[]>([]);
+  const [loading, setLoading] = React.useState(false);
+  const [parties, setParties] = React.useState<any[]>([]);
+  const [priceForm, setPriceForm] = React.useState({
+    price: 0, grade: "", unit_name: "", price_date: new Date().toISOString().split('T')[0],
+    price_given_by_type: "Manufacturer", price_given_by_id: "", price_given_by_name: ""
+  });
+  const [saving, setSaving] = React.useState(false);
+
+  const brokers = React.useMemo(() => parties.filter((p: any) => p.party_type === 'Broker' || p.businesstype === 'Broker'), [parties]);
+
+  React.useEffect(() => {
+    fetch(`${API}/api/party`).then(r => r.json()).then(d => setParties(d.data || [])).catch(() => {});
+  }, []);
+
+  const fetchHistory = async (id: string) => {
+    if (!id) return;
+    setLoading(true);
+    try {
+      const res = await fetch(`${API}/api/product-prices?product_id=${id}&limit=50`);
+      const data = await res.json();
+      setHistory(data.data || []);
+    } catch { setHistory([]); }
+    finally { setLoading(false); }
+  };
+
+  const handleAdd = async () => {
+    if (!selectedProductId) return alert("Select a product");
+    if (!priceForm.price) return alert("Enter a price");
+    setSaving(true);
+    try {
+      const payload = {
+        product_id: Number(selectedProductId),
+        price: priceForm.price,
+        grade: priceForm.grade,
+        unit_name: priceForm.unit_name,
+        price_date: priceForm.price_date,
+        price_given_by: priceForm.price_given_by_type === "Broker" || priceForm.price_given_by_type === "Employee"
+          ? (priceForm.price_given_by_name || priceForm.price_given_by_type)
+          : priceForm.price_given_by_type
+      };
+      const res = await fetch(`${API}/api/product-prices`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        setPriceForm({ price: 0, grade: "", unit_name: "", price_date: new Date().toISOString().split('T')[0], price_given_by_type: "Manufacturer", price_given_by_id: "", price_given_by_name: "" });
+        fetchHistory(selectedProductId);
+      } else alert("Failed to save price");
+    } catch { alert("Error"); }
+    finally { setSaving(false); }
+  };
+
+  return (
+    <ComponentCard title="📈 Daily Price History">
+      <div className="space-y-5 p-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="md:col-span-1">
+            <label className="block mb-1 text-xs font-semibold text-gray-500 uppercase">Select Product</label>
+            <select
+              value={selectedProductId}
+              onChange={e => { setSelectedProductId(e.target.value); fetchHistory(e.target.value); }}
+              className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm"
+            >
+              <option value="">— Select Product —</option>
+              {products.map(p => <option key={p.id} value={p.id}>{p.name}{p.grade ? ` [${p.grade}]` : ""}</option>)}
+            </select>
+          </div>
+        </div>
+
+        {selectedProductId && (
+          <>
+            {/* Add new price */}
+            <div className="bg-green-50/50 dark:bg-green-900/10 rounded-xl p-4 border border-green-100 dark:border-green-800 space-y-3">
+              <p className="text-xs font-bold text-green-700 dark:text-green-300 uppercase">Add Today's Price</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Date</label>
+                  <input type="date" value={priceForm.price_date} onChange={e => setPriceForm({ ...priceForm, price_date: e.target.value })}
+                    className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm outline-none" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Price (₹)</label>
+                  <input type="number" value={priceForm.price} onChange={e => setPriceForm({ ...priceForm, price: Number(e.target.value) })}
+                    placeholder="e.g. 21000" className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm outline-none" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Grade (optional)</label>
+                  <input type="text" value={priceForm.grade} onChange={e => setPriceForm({ ...priceForm, grade: e.target.value })}
+                    placeholder="e.g. 45%" className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm outline-none" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Origin / Unit</label>
+                  <input type="text" value={priceForm.unit_name} onChange={e => setPriceForm({ ...priceForm, unit_name: e.target.value })}
+                    placeholder="e.g. IGL KASHIPUR" className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm outline-none" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Price Given By</label>
+                  <select value={priceForm.price_given_by_type} onChange={e => setPriceForm({ ...priceForm, price_given_by_type: e.target.value, price_given_by_id: "", price_given_by_name: "" })}
+                    className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm">
+                    <option value="Manufacturer">Manufacturer</option>
+                    <option value="Market">Market</option>
+                    <option value="Broker">Broker</option>
+                    <option value="Employee">Employee (Self)</option>
+                  </select>
+                </div>
+                {priceForm.price_given_by_type === "Broker" && (
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Select Broker</label>
+                    <select value={priceForm.price_given_by_name} onChange={e => setPriceForm({ ...priceForm, price_given_by_name: e.target.value })}
+                      className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm">
+                      <option value="">— Select Broker —</option>
+                      {brokers.map((b: any) => <option key={b.id} value={b.pname}>{b.pname}{b.city ? ` (${b.city})` : ""}</option>)}
+                      {brokers.length === 0 && <option disabled>No brokers found (add parties with type=Broker)</option>}
+                    </select>
+                  </div>
+                )}
+                {priceForm.price_given_by_type === "Employee" && (
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Employee Name</label>
+                    <input type="text" value={priceForm.price_given_by_name} onChange={e => setPriceForm({ ...priceForm, price_given_by_name: e.target.value })}
+                      placeholder="Enter employee name" className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 py-2 px-3 text-sm outline-none" />
+                  </div>
+                )}
+              </div>
+              <div className="flex justify-end">
+                <button onClick={handleAdd} disabled={saving}
+                  className="px-5 py-2 rounded-lg bg-green-600 text-white text-sm font-semibold hover:bg-green-700 disabled:opacity-50 transition">
+                  {saving ? "Saving..." : "+ Add Price Entry"}
+                </button>
+              </div>
+            </div>
+
+            {/* Price history table */}
+            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-800">
+              <table className="w-full text-sm">
+                <thead className="bg-gray-50 dark:bg-gray-900 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">
+                  <tr>
+                    <th className="px-4 py-2 text-left">Date</th>
+                    <th className="px-4 py-2 text-right">Price (₹)</th>
+                    <th className="px-4 py-2 text-left">Grade</th>
+                    <th className="px-4 py-2 text-left">Origin / Unit</th>
+                    <th className="px-4 py-2 text-left">Price Given By</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                  {loading ? (
+                    <tr><td colSpan={5} className="text-center py-8 text-gray-400">Loading...</td></tr>
+                  ) : history.length === 0 ? (
+                    <tr><td colSpan={5} className="text-center py-8 text-gray-400 italic">No price history yet</td></tr>
+                  ) : history.map((h: any, i: number) => (
+                    <tr key={i} className={`hover:bg-gray-50 dark:hover:bg-gray-900 ${i === 0 ? "bg-green-50/50 dark:bg-green-900/10" : ""}`}>
+                      <td className="px-4 py-2">{h.price_date ? new Date(h.price_date).toLocaleDateString('en-IN') : '-'}</td>
+                      <td className="px-4 py-2 text-right font-bold text-gray-900 dark:text-white">₹{Number(h.price || 0).toLocaleString()}</td>
+                      <td className="px-4 py-2 text-gray-600 dark:text-gray-400">{h.grade || '-'}</td>
+                      <td className="px-4 py-2 text-gray-600 dark:text-gray-400">{h.unit_name || '-'}</td>
+                      <td className="px-4 py-2">
+                        <span className="inline-block bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                          {h.price_given_by || 'Manufacturer'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </div>
+    </ComponentCard>
   );
 }

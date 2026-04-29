@@ -68,6 +68,8 @@ const adminPricingModule = await import("./routes/admin-pricing.js");
 const twilioWebhookModule = await import("./routes/twilio-webhook.js");
 const productPricesModule = await import("./routes/product-prices.js");
 const internationalModule = await import("./routes/international-logistics.js");
+const oceanChaModule = await import("./routes/ocean-cha.js");
+const seaCompareModule = await import("./routes/sea-compare.js");
 
 const freightRouter = freightModule.default(pool);
 const partyRouter = partyModule.default(pool);
@@ -88,6 +90,8 @@ const twilioWebhookRouter = twilioWebhookModule.default(pool);
 const productPricesRouter = productPricesModule.default(pool);
 
 const internationalRouter = internationalModule.default(pool);
+const oceanChaRouter = oceanChaModule.default(pool);
+const seaCompareRouter = seaCompareModule.default(pool);
 
 app.use("/api/freight", freightRouter);
 app.use("/api/party", partyRouter);
@@ -107,8 +111,29 @@ app.use("/api/admin", adminPricingRouter);
 app.use("/api/twilio", twilioWebhookRouter);
 app.use("/api/product-prices", productPricesRouter);
 app.use("/api/international-logistics", internationalRouter);
+app.use("/api/ocean-cha", oceanChaRouter);
+app.use("/api/sea-compare", seaCompareRouter);
 
-  // Background tasks are now moved into app.listen
+// Health check endpoint
+app.get("/api/health", async (req, res) => {
+  try {
+    const client = await pool.connect();
+    await client.query("SELECT 1");
+    client.release();
+    res.json({ status: "ok", db: "connected", uptime: process.uptime(), timestamp: new Date().toISOString() });
+  } catch (err) {
+    res.status(503).json({ status: "error", db: "disconnected", error: err.message });
+  }
+});
+
+// 404 handler for unmatched API routes
+app.use("/api", (req, res) => {
+  res.status(404).json({ success: false, error: `Route ${req.method} ${req.originalUrl} not found` });
+});
+
+// Global error handler (must be last middleware)
+const { globalErrorHandler } = await import("./utils/error-handler.js");
+app.use(globalErrorHandler);
 
 app.listen(port, () => {
   console.log("Backend server is running on http://localhost:5001");

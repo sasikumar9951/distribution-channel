@@ -34,7 +34,7 @@ interface Plant {
   lng: number;
   distanceKm: string;
   pmt?: string;
-  source: "DB" | "Google" | "History";
+  source: "DB" | "Google" | "History" | "intelligent-sourcing" | "google";
   category?: "matched" | "similar" | "others";
   origin?: string;
   item?: string;
@@ -47,6 +47,14 @@ interface Plant {
   website?: string;
   city?: string;
   state?: string;
+  freightAgeDays?: number;
+  priceAgeDays?: number;
+  priceAgeLabel?: string;
+  freightRecordId?: number;
+  unitId?: number;
+  matchMethod?: string;
+  fDate?: string;
+  distance?: number;
   breakdown?: {
     pmt_cost: number;
     basic_freight: number;
@@ -56,6 +64,9 @@ interface Plant {
     payload_tons: number;
     distance_km?: number;
     total_trip_cost: number;
+    match_method?: string;
+    freight_record_id?: number;
+    unit_id?: number;
   };
 }
 
@@ -163,7 +174,7 @@ const SupplyTable = ({
 
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm">
+      <div className="overflow-x-auto overflow-y-auto rounded-2xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100 dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-800 max-h-[600px]">
         <table className="w-full text-left border-collapse min-w-[800px]">
           <thead className="bg-gray-50/50 dark:bg-gray-900/30 border-b border-gray-100 dark:border-gray-700">
             <tr>
@@ -178,6 +189,8 @@ const SupplyTable = ({
                   <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Freight (₹/MT)</th>
                   <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right">Ex-Price (₹/MT)</th>
                   <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-right text-green-600 dark:text-green-400">Delivered (₹/MT)</th>
+                  <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-center">Freight Date</th>
+                  <th className="p-4 text-[10px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-center">Price Age</th>
                 </>
               )}
               {isGoogle && (
@@ -256,10 +269,10 @@ const SupplyTable = ({
                       </div>
                     </td>
                     <td className="p-4 text-sm text-gray-700 dark:text-gray-300">
-                      {p.city || <span className="text-gray-300">N/A</span>}
+                      {p.city && p.city.toLowerCase() !== 'na' ? p.city : <span className="text-gray-300">N/A</span>}
                     </td>
                     <td className="p-4 text-sm text-gray-700 dark:text-gray-300">
-                      {p.state || <span className="text-gray-300">N/A</span>}
+                      {p.state && p.state.toLowerCase() !== 'na' ? p.state : <span className="text-gray-300">N/A</span>}
                     </td>
                     {!isGoogle ? (
                       <>
@@ -290,6 +303,21 @@ const SupplyTable = ({
                           >
                             {p.source === 'google' ? <span className="text-gray-400 text-sm font-normal">Pricing N/A</span> : `₹${p.deliveredPrice?.toLocaleString() || 0}`}
                           </button>
+                        </td>
+                        <td className="p-4 text-center text-[11px]">
+                          {p.fDate ? (
+                            <div className="flex flex-col items-center gap-0.5">
+                              <span className="text-gray-700 dark:text-gray-300">{new Date(p.fDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: '2-digit' })}</span>
+                              <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full ${(p.freightAgeDays || 0) > 30 ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400' : (p.freightAgeDays || 0) > 7 ? 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400'}`}>
+                                {p.freightAgeDays !== undefined ? `${p.freightAgeDays}d ago` : '—'}
+                              </span>
+                            </div>
+                          ) : <span className="text-gray-300">—</span>}
+                        </td>
+                        <td className="p-4 text-center text-[11px]">
+                          <span className={`px-2 py-1 rounded-full font-bold ${(p.priceAgeDays || 999) > 30 ? 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400' : (p.priceAgeDays || 999) > 7 ? 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400' : 'bg-green-100 text-green-600 dark:bg-green-900/30 dark:text-green-400'}`}>
+                            {p.priceAgeLabel || 'No price'}
+                          </span>
                         </td>
                       </>
                     ) : (
@@ -340,7 +368,7 @@ const SupplyTable = ({
                 );
               })
             ) : (
-              <tr><td colSpan={isGoogle ? 8 : 11} className="p-12 text-center text-gray-500 text-sm">{(emptyMsg || "No records found.")}</td></tr>
+              <tr><td colSpan={isGoogle ? 8 : 13} className="p-12 text-center text-gray-500 text-sm">{(emptyMsg || "No records found.")}</td></tr>
             )}
           </tbody>
         </table>
@@ -379,6 +407,7 @@ export default function RoutePlanningPage() {
   const [manufacturers, setManufacturers] = useState<Plant[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<string>("");
+  const [stateFilter, setStateFilter] = useState<string>("");
   const [toasts, setToasts] = useState<ToastType[]>([]);
   const [isCalculating, setIsCalculating] = useState(false);
   const [isFetchingManufacturers, setIsFetchingManufacturers] = useState(false);
@@ -531,6 +560,15 @@ export default function RoutePlanningPage() {
     setIsFetchingManufacturers(false);
   }
 
+  // Apply state filter client-side to the suggestions list
+  const filteredManufacturers = React.useMemo(() => {
+    if (!stateFilter) return manufacturers;
+    return manufacturers.filter(m =>
+      m.state?.toLowerCase().includes(stateFilter.toLowerCase()) ||
+      m.city?.toLowerCase().includes(stateFilter.toLowerCase())
+    );
+  }, [manufacturers, stateFilter]);
+
   const createQuote = (overrideData?: { origin?: string; cost?: number; distance?: string }) => {
     const params = new URLSearchParams({
       origin: overrideData?.origin ?? originRef.current?.value ?? "",
@@ -570,7 +608,7 @@ export default function RoutePlanningPage() {
   if (!isLoaded) return <div className="p-10 text-center animate-pulse">Loading Map Infrastructure...</div>;
 
   return (
-    <div className="pb-10">
+    <div className="pb-10 min-w-full overflow-x-scroll scrollbar scrollbar-thumb-gray-500 scrollbar-track-gray-200 dark:scrollbar-thumb-gray-400 dark:scrollbar-track-gray-700">
       <PageBreadcrumb pageTitle="Route Planning" />
 
       {/* Toast Notifications */}
@@ -580,7 +618,7 @@ export default function RoutePlanningPage() {
         ))}
       </div>
 
-      <div className="space-y-6">
+      <div className="space-y-6 min-w-full">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
           <div><h1 className="text-2xl font-bold text-gray-900 dark:text-white">Route & Freight Planning</h1><p className="text-sm text-gray-500">Calculate costs and find suppliers based on history</p></div>
           <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700">
@@ -611,8 +649,11 @@ export default function RoutePlanningPage() {
                         <option value="Mini Truck">Mini Truck (1.5 MT)</option>
                         <option value="Container">Container (25 MT)</option>
                       </select>
-                      <button onClick={() => setIsSeaRoute(!isSeaRoute)} className={`px-4 rounded-xl border flex items-center gap-2 transition-all ${isSeaRoute ? "bg-blue-600 text-white border-blue-600" : "bg-gray-50 dark:bg-gray-900 text-gray-400 border-gray-200 dark:border-gray-700"}`}>
-                        <FiAnchor /> <span className="text-[10px] font-bold uppercase italic">Sea</span>
+                      <button
+                        onClick={() => router.push("/route-planning/sea-compare")}
+                        className="px-4 rounded-xl border flex items-center gap-2 transition-all bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600"
+                      >
+                        <FiAnchor /> <span className="text-[10px] font-bold uppercase italic">Sea Route</span>
                       </button>
                     </div>
                   </div>
@@ -639,6 +680,17 @@ export default function RoutePlanningPage() {
                 </div>
                 <div className="md:col-span-2 flex flex-wrap gap-3">
                   <Button onClick={() => calculateRoute()} disabled={isCalculating} className="flex-1 bg-blue-600 text-white h-14 rounded-xl font-bold shadow-lg shadow-blue-500/20 active:scale-95 transition-transform">{isCalculating ? "Calculating Optimal Route..." : "Calculate Route"}</Button>
+                  <select
+                    value={stateFilter}
+                    onChange={e => setStateFilter(e.target.value)}
+                    className="h-14 px-4 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-700 dark:text-white"
+                    title="Filter suggestions by state"
+                  >
+                    <option value="">All States</option>
+                    {[...new Set(manufacturers.map(m => m.state).filter(Boolean))].sort().map(s => (
+                      <option key={s} value={s!}>{s}</option>
+                    ))}
+                  </select>
                   <Button onClick={clearRoute} className="px-8 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-white rounded-xl font-bold border border-gray-200 dark:border-gray-700">Clear</Button>
                   <Button onClick={() => createQuote()} disabled={!cost} className="px-8 bg-indigo-600 text-white rounded-xl font-bold shadow-lg shadow-indigo-500/20 disabled:opacity-50">Create Quote</Button>
                 </div>
@@ -666,18 +718,24 @@ export default function RoutePlanningPage() {
             )}
 
             <div className="space-y-10 mt-10">
-              <SectionHeader emoji="🎯" title="Exact Matched Terminals" sub="Historical routes matching product & destination" count={manufacturers.filter(p => p.category === 'matched').length} color="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300" />
-              <SupplyTable plants={manufacturers.filter(p => p.category === 'matched')} emptyMsg="No exact historical matching found for this specific destination." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} setCostBreakdown={setCostBreakdown} setShowBreakdownModal={setShowBreakdownModal} isSeaRoute={isSeaRoute} setIsSeaRoute={setIsSeaRoute} onCreateQuote={(p) => {
+              {stateFilter && (
+                <div className="flex items-center gap-2 text-xs text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 px-4 py-2 rounded-xl">
+                  🔍 Filtering by: <strong>{stateFilter}</strong>
+                  <button onClick={() => setStateFilter("")} className="ml-auto text-blue-600 hover:underline font-bold">Clear filter</button>
+                </div>
+              )}
+              <SectionHeader emoji="🎯" title="Exact Matched Terminals" sub="Historical routes matching product & destination" count={filteredManufacturers.filter(p => p.category === 'matched').length} color="bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300" />
+              <SupplyTable plants={filteredManufacturers.filter(p => p.category === 'matched')} emptyMsg="No exact historical matching found for this specific destination." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} setCostBreakdown={setCostBreakdown} setShowBreakdownModal={setShowBreakdownModal} isSeaRoute={isSeaRoute} setIsSeaRoute={setIsSeaRoute} onCreateQuote={(p) => {
                 createQuote({ origin: p.origin, cost: p.freight, distance: `${p.distance || 0} km` });
               }} />
 
-              <SectionHeader emoji="🏢" title="Regional Supply Suggestions" sub="Same state/region historical pricing" count={manufacturers.filter(p => p.category === 'similar').length} color="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300" />
-              <SupplyTable plants={manufacturers.filter(p => p.category === 'similar')} emptyMsg="No regional supply suggestions available." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} setCostBreakdown={setCostBreakdown} setShowBreakdownModal={setShowBreakdownModal} isSeaRoute={isSeaRoute} setIsSeaRoute={setIsSeaRoute} onCreateQuote={(p) => {
+              <SectionHeader emoji="🏢" title="Regional Supply Suggestions" sub="Same state/region historical pricing" count={filteredManufacturers.filter(p => p.category === 'similar').length} color="bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300" />
+              <SupplyTable plants={filteredManufacturers.filter(p => p.category === 'similar')} emptyMsg="No regional supply suggestions available." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} setCostBreakdown={setCostBreakdown} setShowBreakdownModal={setShowBreakdownModal} isSeaRoute={isSeaRoute} setIsSeaRoute={setIsSeaRoute} onCreateQuote={(p) => {
                 createQuote({ origin: p.origin, cost: p.freight, distance: `${p.distance || 0} km` });
               }} />
 
-              <SectionHeader emoji="🔍" title="Other Potential Manufacturers" sub="Nearby plants, suppliers and Google predictions" count={manufacturers.filter(p => p.category === 'others').length} color="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300" />
-              <SupplyTable isGoogle={true} plants={manufacturers.filter(p => p.category === 'others')} emptyMsg="No other manufacturers found nearby." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} setCostBreakdown={setCostBreakdown} setShowBreakdownModal={setShowBreakdownModal} isSeaRoute={isSeaRoute} setIsSeaRoute={setIsSeaRoute} onCreateQuote={(p) => {
+              <SectionHeader emoji="🔍" title="Other Potential Manufacturers" sub="Nearby plants, suppliers and Google predictions" count={filteredManufacturers.filter(p => p.category === 'others').length} color="bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300" />
+              <SupplyTable isGoogle={true} plants={filteredManufacturers.filter(p => p.category === 'others')} emptyMsg="No other manufacturers found nearby." originRef={originRef} setCost={setCost} setDistance={setDistance} setCostSource={setCostSource} showToast={showToast} isFetchingManufacturers={isFetchingManufacturers} calculateRoute={calculateRoute} setCostBreakdown={setCostBreakdown} setShowBreakdownModal={setShowBreakdownModal} isSeaRoute={isSeaRoute} setIsSeaRoute={setIsSeaRoute} onCreateQuote={(p) => {
                 createQuote({ origin: p.origin, cost: p.freight, distance: `${p.distance || 0} km` });
               }} />
             </div>
@@ -727,6 +785,16 @@ export default function RoutePlanningPage() {
               </div>
               <FiCheck className="text-green-600" size={30} />
             </div>
+            {(costBreakdown.freight_record_id || costBreakdown.match_method) && (
+              <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 space-y-2">
+                <p className="text-[10px] font-bold text-blue-700 dark:text-blue-300 uppercase flex items-center gap-1"><FiInfo size={12} /> Calculation Source</p>
+                <div className="grid grid-cols-2 gap-2 text-[10px]">
+                  {costBreakdown.freight_record_id && <div className="text-gray-500">Freight Record: <span className="font-bold text-gray-800 dark:text-gray-200">#{costBreakdown.freight_record_id}</span></div>}
+                  {costBreakdown.unit_id && <div className="text-gray-500">Unit ID: <span className="font-bold text-gray-800 dark:text-gray-200">#{costBreakdown.unit_id}</span></div>}
+                  {costBreakdown.match_method && <div className="text-gray-500">Match: <span className={`font-bold px-1.5 py-0.5 rounded ${costBreakdown.match_method === 'unit_fk' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>{costBreakdown.match_method === 'unit_fk' ? '✓ Unit FK' : '~ Fuzzy'}</span></div>}
+                </div>
+              </div>
+            )}
             <Button onClick={() => setShowBreakdownModal(false)} className="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl py-3 font-bold">Close Details</Button>
           </div>
         </div>

@@ -50,18 +50,22 @@ export default function AdminLayout({
 
   // Token iruntha mattum, main layout ah kaatu
   return (
-    <div className="min-h-screen xl:flex overflow-x-hidden">
+    <div className="h-screen flex bg-gray-50 dark:bg-gray-900">
       {/* Sidebar and Backdrop */}
       <AppSidebar />
       <Backdrop />
       {/* Main Content Area */}
       <div
-        className={`flex-1 transition-all  duration-300 ease-in-out ${mainContentMargin}`}
+        className={`flex-1 flex flex-col h-full transition-all duration-300 ease-in-out ${mainContentMargin} min-w-0 overflow-hidden`}
       >
         {/* Header */}
         <AppHeader />
-        {/* Page Content */}
-        <div className="p-4 md:p-6">{children}</div>
+        {/* Page Content — vertically scrollable, horizontally auto */}
+        <div className="flex-1 overflow-y-auto overflow-x-auto p-4 md:p-6">
+          <div className="w-full">
+            {children}
+          </div>
+        </div>
       </div>
     </div>
   );
